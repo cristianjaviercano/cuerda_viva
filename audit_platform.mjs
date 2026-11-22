@@ -48,6 +48,7 @@ import {
 } from './js/user-store.js';
 import {
   createUserDatabase,
+  createCompositionsDatabase,
   createRequestHandler
 } from './server.js';
 import {
@@ -1114,6 +1115,27 @@ async function runAudit() {
   const pdfText = new TextDecoder('latin1').decode(pdfBytes);
   assert(pdfBytes instanceof Uint8Array && pdfBytes.length > 1000, `buildSongPdfBytes genera PDF binario válido (${pdfBytes.length} bytes)`);
   assert(pdfText.startsWith('%PDF-1.4') && pdfText.includes('%%EOF'), 'PDF generado cumple estructura %PDF-1.4 ... %%EOF');
+
+  // Persistencia de composiciones en base de datos atómica de server.js
+  const tmpCompFile = path.join('/tmp', `cuerdaviva_test_comp_${Date.now()}.json`);
+  try {
+    const compDb = createCompositionsDatabase(tmpCompFile);
+    const saved = compDb.upsert({
+      title: 'Mi Alabanza Propia',
+      author: 'Cristian Cano',
+      key: 'G',
+      beatId: 'beat_pop_balada',
+      content: 'VERSO 1\n[SOL]Gracias Señor por tu [RE]luz'
+    });
+    assert(saved.created && saved.composition.id, 'createCompositionsDatabase guarda una nueva composición atómicamente');
+    assert(compDb.list().compositions.length === 1, 'createCompositionsDatabase lista la composición guardada');
+    const compDbReload = createCompositionsDatabase(tmpCompFile);
+    assert(compDbReload.list().compositions[0]?.title === 'Mi Alabanza Propia', 'Composición persiste en disco tras recargar');
+    const del = compDb.remove(saved.composition.id);
+    assert(del.ok && compDb.list().compositions.length === 0, 'createCompositionsDatabase elimina composición correctamente');
+  } finally {
+    if (fs.existsSync(tmpCompFile)) fs.unlinkSync(tmpCompFile);
+  }
 
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);

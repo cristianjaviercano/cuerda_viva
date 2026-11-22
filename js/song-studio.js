@@ -112,6 +112,16 @@ export class SongStudio {
     this.selectSong(songObj.id);
   }
 
+  syncCustomCompositions(songPayloads = []) {
+    if (!Array.isArray(songPayloads)) return;
+    const baseSongs = this.songs.filter(s => !s.isUserComposition);
+    const custom = songPayloads.map(p => ({ ...p, isUserComposition: true }));
+    this.songs = [...custom, ...baseSongs];
+    if (this.container && this.container.classList.contains('active')) {
+      this.render();
+    }
+  }
+
   _getCurrentProgressionLoop() {
     const s = this.selectedSong;
     if (s.progressionLoop && s.progressionLoop.length > 0) {

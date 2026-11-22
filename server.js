@@ -12,6 +12,9 @@ const PORT = Number(process.env.PORT || 8080);
 const DEFAULT_DB_FILE = process.env.VERCEL
   ? path.join('/tmp', 'users_db.json')
   : path.join(__dirname, 'data', 'users_db.json');
+const DEFAULT_COMP_FILE = process.env.VERCEL
+  ? path.join('/tmp', 'compositions_db.json')
+  : path.join(__dirname, 'data', 'compositions_db.json');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
@@ -352,15 +355,93 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-export function createRequestHandler({ rootDir = __dirname, dbFile = DEFAULT_DB_FILE } = {}) {
+export function createCompositionsDatabase(compFile = DEFAULT_COMP_FILE) {
+  let cache = null;
+
+  function load() {
+    if (cache) return cache;
+    try {
+      if (fs.existsSync(compFile)) {
+        const parsed = JSON.parse(fs.readFileSync(compFile, 'utf8'));
+        if (parsed && Array.isArray(parsed.compositions)) {
+          cache = parsed;
+          return cache;
+        }
+      }
+    } catch (_) {}
+    cache = { compositions: [] };
+    return cache;
+  }
+
+  function save() {
+    if (!cache) return;
+    try {
+      const dir = path.dirname(compFile);
+      fs.mkdirSync(dir, { recursive: true });
+      const tmp = `${compFile}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify(cache, null, 2), 'utf8');
+      fs.renameSync(tmp, compFile);
+    } catch (_) {}
+  }
+
+  function list() {
+    return { compositions: load().compositions };
+  }
+
+  function upsert(item) {
+    if (!item || typeof item !== 'object') {
+      return { error: 'Composición inválida.', status: 400 };
+    }
+    const db = load();
+    const now = new Date().toISOString();
+    const id = String(item.id || makeId('cmp')).trim();
+    const record = {
+      id,
+      title: String(item.title || 'Mi Composición sin Título').trim().slice(0, 120),
+      author: String(item.author || 'Estudiante Principal').trim().slice(0, 80),
+      key: String(item.key || 'C').trim(),
+      notation: String(item.notation || 'latin').trim(),
+      beatId: String(item.beatId || 'beat_pop_balada').trim(),
+      beatName: String(item.beatName || '').trim(),
+      bpm: Number(item.bpm) || 92,
+      meter: String(item.meter || '4/4').trim(),
+      declaredOriginal: item.declaredOriginal !== false,
+      content: String(item.content || ''),
+      createdAt: item.createdAt || now,
+      updatedAt: item.updatedAt || now
+    };
+    const idx = db.compositions.findIndex(c => c.id === id);
+    const created = idx === -1;
+    if (created) db.compositions.unshift(record);
+    else db.compositions[idx] = record;
+    save();
+    return { composition: record, created };
+  }
+
+  function remove(id) {
+    const db = load();
+    const before = db.compositions.length;
+    db.compositions = db.compositions.filter(c => c.id !== id);
+    if (db.compositions.length === before) {
+      return { error: 'Composición no encontrada.', status: 404 };
+    }
+    save();
+    return { ok: true, deletedId: id };
+  }
+
+  return { load, list, upsert, remove };
+}
+
+export function createRequestHandler({ rootDir = __dirname, dbFile = DEFAULT_DB_FILE, compFile = DEFAULT_COMP_FILE } = {}) {
   const userDb = createUserDatabase(dbFile);
+  const compDb = createCompositionsDatabase(compFile);
 
   return async function handleRequest(req, res) {
     const rawUrl = req.url || '/';
     const reqPath = decodeURIComponent(rawUrl.split('?')[0]);
     const method = (req.method || 'GET').toUpperCase();
     const cleanPath = reqPath.startsWith('/api') ? (reqPath.slice(4) || '/') : reqPath;
-    const isApi = reqPath.startsWith('/api') || cleanPath === '/health' || cleanPath.startsWith('/users');
+    const isApi = reqPath.startsWith('/api') || cleanPath === '/health' || cleanPath.startsWith('/users') || cleanPath.startsWith('/compositions');
 
     // ==================== API REST: REGISTRO DE USUARIOS Y BITÁCORA ====================
     if (isApi) {
@@ -432,6 +513,24 @@ export function createRequestHandler({ rootDir = __dirname, dbFile = DEFAULT_DB_
             if (result.error) return sendJson(res, result.status || 404, { error: result.error });
             return sendJson(res, 200, result);
           }
+        }
+
+        if (method === 'GET' && cleanPath === '/compositions') {
+          return sendJson(res, 200, compDb.list());
+        }
+
+        if (method === 'POST' && cleanPath === '/compositions') {
+          const body = await readJsonBody(req);
+          const result = compDb.upsert(body);
+          if (result.error) return sendJson(res, result.status || 400, { error: result.error });
+          return sendJson(res, result.created ? 201 : 200, result);
+        }
+
+        const compMatch = cleanPath.match(/^\/compositions\/([^/]+)$/);
+        if (compMatch && method === 'DELETE') {
+          const result = compDb.remove(compMatch[1]);
+          if (result.error) return sendJson(res, result.status || 404, { error: result.error });
+          return sendJson(res, 200, result);
         }
 
         return sendJson(res, 404, { error: 'Endpoint API no encontrado.' });

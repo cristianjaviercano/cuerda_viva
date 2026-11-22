@@ -232,6 +232,9 @@ class CuerdaVivaApp {
         onAwardXP: (pts, reason) => this.awardXP(pts, reason),
         onOpenChordModal: (ch) => this.openChordDetailModal(ch),
         getAuthorDefault: () => userStore.getActiveUser()?.name || 'Estudiante Principal',
+        onCompositionsChanged: (songPayloads) => {
+          if (this.songStudio) this.songStudio.syncCustomCompositions(songPayloads);
+        },
         onSendToSongStudio: (songObj) => {
           this.switchView('songs');
           if (this.songStudio) this.songStudio.addOrSelectCustomSong(songObj);

@@ -35,6 +35,7 @@ import {
 import { downloadSongAsPdf, openPrintableSongSheet } from './pdf-exporter.js';
 
 const COMPOSITIONS_STORAGE_KEY = 'cuerdaviva_compositions_v1';
+const DRAFT_STORAGE_KEY = 'cuerdaviva_composer_draft_v1';
 
 const AVAILABLE_KEYS = [
   { val: 'C',   label: 'Do Mayor (C)' },
@@ -65,6 +66,7 @@ export class ComposerStudio {
     this.onAwardXP = callbacks.onAwardXP || null;
     this.onOpenChordModal = callbacks.onOpenChordModal || null;
     this.onSendToSongStudio = callbacks.onSendToSongStudio || null;
+    this.onCompositionsChanged = callbacks.onCompositionsChanged || null;
     this.getAuthorDefault = callbacks.getAuthorDefault || (() => 'Estudiante Principal');
 
     this.activeTab = 'editor'; // 'editor' | 'library' | 'theory'
@@ -72,7 +74,8 @@ export class ComposerStudio {
     this.showExtraChords = false;
 
     this.compositions = this._loadCompositions();
-    this.draft = this._createDefaultDraft();
+    this.draft = this._loadDraft() || this._createDefaultDraft();
+    this.lastSaveMessage = '';
 
     // Estado del reproductor de prueba (Beat + Guitarra)
     this.isPlaying = false;
@@ -128,9 +131,106 @@ export class ComposerStudio {
     } catch (_) {}
   }
 
+  _loadDraft() {
+    try {
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(DRAFT_STORAGE_KEY) : null;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && typeof parsed.content === 'string') {
+          return { ...this._createDefaultDraft(), ...parsed };
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  _persistDraft() {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(this.draft));
+      }
+    } catch (_) {}
+  }
+
+  _syncDraftFromDOM() {
+    if (!this.container) return;
+    const titleEl = this.container.querySelector('#cmp-title-input');
+    const authorEl = this.container.querySelector('#cmp-author-input');
+    const keyEl = this.container.querySelector('#cmp-key-select');
+    const notationEl = this.container.querySelector('#cmp-notation-select');
+    const lyricsEl = this.container.querySelector('#cmp-lyrics-textarea');
+    const declEl = this.container.querySelector('#cmp-declare-check');
+    const bpmEl = this.container.querySelector('#cmp-bpm-range');
+
+    if (titleEl) this.draft.title = titleEl.value;
+    if (authorEl) this.draft.author = authorEl.value;
+    if (keyEl) this.draft.key = keyEl.value;
+    if (notationEl) this.draft.notation = notationEl.value;
+    if (lyricsEl) this.draft.content = lyricsEl.value;
+    if (declEl) this.draft.declaredOriginal = Boolean(declEl.checked);
+    if (bpmEl) this.draft.bpm = Number(bpmEl.value) || this.draft.bpm;
+    this._persistDraft();
+  }
+
+  _notifyCompositionsChanged() {
+    if (this.onCompositionsChanged) {
+      const payloads = this.compositions.map(c => this.toSongStudioPayload(c));
+      this.onCompositionsChanged(payloads);
+    }
+  }
+
+  async _syncWithServer() {
+    if (typeof fetch !== 'function' || typeof window === 'undefined' || !/^https?:/.test(window.location?.protocol || '')) {
+      return;
+    }
+    try {
+      const res = await fetch('/api/compositions', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const remoteList = Array.isArray(data.compositions) ? data.compositions : [];
+
+      // Fusionar local + servidor conservando la versión más reciente por updatedAt
+      const mergedMap = new Map();
+      for (const item of remoteList) {
+        if (item?.id) mergedMap.set(item.id, item);
+      }
+      const localOnly = [];
+      for (const item of this.compositions) {
+        if (!item?.id) continue;
+        const existing = mergedMap.get(item.id);
+        if (!existing || String(item.updatedAt || '') > String(existing.updatedAt || '')) {
+          mergedMap.set(item.id, item);
+          localOnly.push(item);
+        }
+      }
+
+      const merged = Array.from(mergedMap.values()).sort((a, b) =>
+        String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))
+      );
+
+      this.compositions = merged;
+      this._persistCompositions();
+      this._notifyCompositionsChanged();
+      if (this.container) this.render();
+
+      // Subir al servidor cualquier composición que solo existía localmente
+      for (const item of localOnly) {
+        fetch('/api/compositions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(item)
+        }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   init() {
-    this.draft.author = this.getAuthorDefault() || this.draft.author;
+    if (!this.draft.author) {
+      this.draft.author = this.getAuthorDefault() || 'Estudiante Principal';
+    }
+    this._notifyCompositionsChanged();
     this.render();
+    this._syncWithServer();
   }
 
   getSavedCompositions() {
@@ -273,6 +373,7 @@ export class ComposerStudio {
     const after = ta.value.slice(end);
     ta.value = before + textToInsert + after;
     this.draft.content = ta.value;
+    this._persistDraft();
     const nextPos = start + textToInsert.length;
     ta.focus();
     ta.setSelectionRange(nextPos, nextPos);
@@ -307,11 +408,45 @@ export class ComposerStudio {
   }
 
   // ==================== GUARDADO Y EXPORTACIÓN ====================
+  toSongStudioPayload(target) {
+    const beat = COMPOSER_BEATS[target.beatId] || COMPOSER_BEATS.beat_pop_balada;
+    const rhythmMap = {
+      beat_cumbia: 'cumbia',
+      beat_porro: 'porro_colombiano',
+      beat_paseo_vallenato: 'paseo_vallenato',
+      beat_merengue_vallenato: 'merengue_vallenato',
+      beat_son_vallenato: 'son_vallenato',
+      beat_pop_moderno: 'pop_folk',
+      beat_pop_balada: 'balada_pop',
+      beat_alabanza_alegre: 'pop_apagado',
+      beat_pasillo_vals: 'pasillo_colombiano',
+      beat_adoracion_68: 'seis_ocho'
+    };
+    return {
+      id: target.id || `cmp_custom_${Date.now()}`,
+      title: `✍️ ${target.title}`,
+      author: `${target.author} (Composición Propia ©)`,
+      category: beat.style === 'vallenato' || beat.style === 'cumbia' || beat.style === 'porro' || beat.style === 'pasillo' ? 'vallenato' : 'catolica',
+      liturgicalType: 'Composición Propia',
+      key: target.key || 'C',
+      rhythmId: rhythmMap[target.beatId] || 'pop_folk',
+      bpm: target.bpm || beat.bpm,
+      difficulty: 1,
+      featured: true,
+      isUserComposition: true,
+      theoryNote: `Obra original declarada por ${target.author}. Compás ${beat.meter} · ${beat.name}.`,
+      progressionLoop: extractSongChords(target.content || '', 0).slice(0, 8),
+      content: target.content || ''
+    };
+  }
+
   saveCurrentComposition() {
+    this._syncDraftFromDOM();
     const title = (this.draft.title || '').trim() || 'Mi Composición sin Título';
     const author = (this.draft.author || '').trim() || this.getAuthorDefault();
     if (!this.draft.declaredOriginal) {
       this.statusBanner = '⚠️ Marca la casilla de Declaración de Autoría Original para registrar esta canción como tuya.';
+      this.lastSaveMessage = this.statusBanner;
       this.render();
       return null;
     }
@@ -338,11 +473,24 @@ export class ComposerStudio {
 
     this.draft = { ...record };
     this._persistCompositions();
+    this._persistDraft();
+    this._notifyCompositionsChanged();
+
+    // Sincronizar también con el servidor (/api/compositions) sin bloquear la UI
+    if (typeof fetch === 'function' && typeof window !== 'undefined' && /^https?:/.test(window.location?.protocol || '')) {
+      fetch('/api/compositions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record)
+      }).catch(() => {});
+    }
+
     audioEngine.playSuccess();
     if (this.onAwardXP) {
       this.onAwardXP(20, `Composición guardada: "${title}"`);
     }
-    this.statusBanner = `✅ ¡Canción "${title}" guardada en Mis Composiciones con declaración de autoría de ${author}!`;
+    this.statusBanner = `✅ ¡Canción "${title}" guardada en Mis Composiciones (${this.compositions.length}) y añadida al Cancionero con autoría de ${author}!`;
+    this.lastSaveMessage = `✅ Guardada correctamente (${now.slice(11, 16)}) · Ya disponible en "Mis Composiciones (${this.compositions.length})" y en "🎶 Canciones".`;
     this.render();
     return record;
   }
@@ -351,8 +499,13 @@ export class ComposerStudio {
     this.compositions = this.compositions.filter(c => c.id !== id);
     if (this.draft.id === id) {
       this.draft.id = null;
+      this._persistDraft();
     }
     this._persistCompositions();
+    this._notifyCompositionsChanged();
+    if (typeof fetch === 'function' && typeof window !== 'undefined' && /^https?:/.test(window.location?.protocol || '')) {
+      fetch(`/api/compositions/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
+    }
     this.render();
   }
 
@@ -361,12 +514,66 @@ export class ComposerStudio {
     if (!found) return;
     this.stop();
     this.draft = { ...found };
+    this._persistDraft();
     this.activeTab = 'editor';
     this.statusBanner = `✏️ Editando tu composición "${found.title}".`;
+    this.lastSaveMessage = '';
     this.render();
   }
 
+  exportBackupJSON() {
+    const payload = {
+      app: 'CuerdaViva!',
+      exportedAt: new Date().toISOString(),
+      compositions: this.compositions
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cuerdaviva_composiciones_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    this.statusBanner = `⬇️ Respaldo descargado con ${this.compositions.length} composición(es).`;
+    this._refreshStatusBanner();
+  }
+
+  importBackupJSON(jsonText) {
+    try {
+      const parsed = JSON.parse(jsonText);
+      const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.compositions) ? parsed.compositions : []);
+      if (!list.length) {
+        this.statusBanner = '⚠️ El archivo no contiene composiciones válidas.';
+        this.render();
+        return;
+      }
+      let added = 0;
+      for (const item of list) {
+        if (!item || typeof item !== 'object') continue;
+        const id = item.id || `cmp_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+        const idx = this.compositions.findIndex(c => c.id === id);
+        const normalized = { ...this._createDefaultDraft(), ...item, id };
+        if (idx === -1) {
+          this.compositions.unshift(normalized);
+          added++;
+        } else {
+          this.compositions[idx] = normalized;
+        }
+      }
+      this._persistCompositions();
+      this._notifyCompositionsChanged();
+      this.statusBanner = `✅ Respaldo importado con éxito (${added} nueva(s), total ${this.compositions.length}).`;
+      this.render();
+    } catch (_) {
+      this.statusBanner = '⚠️ No se pudo leer el archivo JSON. Verifica que sea un respaldo válido de CuerdaViva!';
+      this.render();
+    }
+  }
+
   exportPdf(songObj = null) {
+    if (!songObj) this._syncDraftFromDOM();
     const target = songObj || {
       ...this.draft,
       beatName: (COMPOSER_BEATS[this.draft.beatId] || COMPOSER_BEATS.beat_pop_balada).name
@@ -381,6 +588,7 @@ export class ComposerStudio {
   }
 
   openPrintable(songObj = null) {
+    if (!songObj) this._syncDraftFromDOM();
     const target = songObj || {
       ...this.draft,
       beatName: (COMPOSER_BEATS[this.draft.beatId] || COMPOSER_BEATS.beat_pop_balada).name
@@ -391,34 +599,7 @@ export class ComposerStudio {
   sendToSongStudio(songObj = null) {
     const target = songObj || this.saveCurrentComposition();
     if (!target || !this.onSendToSongStudio) return;
-    const beat = COMPOSER_BEATS[target.beatId] || COMPOSER_BEATS.beat_pop_balada;
-    const rhythmMap = {
-      beat_cumbia: 'cumbia',
-      beat_porro: 'porro_colombiano',
-      beat_paseo_vallenato: 'paseo_vallenato',
-      beat_merengue_vallenato: 'merengue_vallenato',
-      beat_son_vallenato: 'son_vallenato',
-      beat_pop_moderno: 'pop_folk',
-      beat_pop_balada: 'balada_pop',
-      beat_alabanza_alegre: 'pop_apagado',
-      beat_pasillo_vals: 'pasillo_colombiano',
-      beat_adoracion_68: 'seis_ocho'
-    };
-    const songPayload = {
-      id: target.id || `cmp_custom_${Date.now()}`,
-      title: `✍️ ${target.title}`,
-      author: `${target.author} (Composición Propia ©)`,
-      category: beat.style === 'vallenato' || beat.style === 'cumbia' || beat.style === 'porro' || beat.style === 'pasillo' ? 'vallenato' : 'catolica',
-      liturgicalType: 'Composición Propia',
-      key: target.key || 'C',
-      rhythmId: rhythmMap[target.beatId] || 'pop_folk',
-      bpm: target.bpm || beat.bpm,
-      difficulty: 1,
-      featured: true,
-      theoryNote: `Obra original declarada por ${target.author}. Compás ${beat.meter} · ${beat.name}.`,
-      progressionLoop: extractSongChords(target.content || '', 0).slice(0, 8),
-      content: target.content || ''
-    };
+    const songPayload = this.toSongStudioPayload(target);
     this.stop();
     this.onSendToSongStudio(songPayload);
   }
@@ -700,6 +881,12 @@ export class ComposerStudio {
             <button class="duo-btn btn-outline" id="cmp-btn-print">🖨️ PDF con Diagramas</button>
             <button class="duo-btn btn-blue" id="cmp-btn-send-studio">🎶 Probar en Canciones</button>
           </div>
+          ${this.lastSaveMessage ? `
+            <div class="cmp-status-banner" style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span>${escapeHTML(this.lastSaveMessage)}</span>
+              <button class="duo-btn btn-blue btn-sm" data-cmptab="library">📚 Ver Mis Composiciones (${this.compositions.length})</button>
+            </div>
+          ` : ''}
         </div>
 
         <div class="duo-card cmp-preview-pane">
@@ -812,8 +999,25 @@ export class ComposerStudio {
   }
 
   _renderLibraryTab() {
+    const backupBar = `
+      <div class="duo-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <strong>☁️ Respaldo de Mis Composiciones (${this.compositions.length})</strong>
+          <small class="muted-hint" style="display:block;">Se guardan automáticamente en este dispositivo y en el servidor local. También puedes exportar/importar tu respaldo .json para llevarlas a otro equipo o celular.</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${this.compositions.length ? '<button class="duo-btn btn-outline btn-sm" id="cmp-btn-export-json">⬇️ Respaldar (.json)</button>' : ''}
+          <label class="duo-btn btn-blue btn-sm" style="cursor:pointer;">
+            ⬆️ Importar (.json)
+            <input type="file" id="cmp-input-import-json" accept="application/json,.json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+    `;
+
     if (!this.compositions.length) {
       return `
+        ${backupBar}
         <div class="duo-card cmp-empty-lib">
           <div style="font-size:3rem;">✍️</div>
           <h3>Aún no has guardado composiciones propias</h3>
@@ -824,6 +1028,7 @@ export class ComposerStudio {
     }
 
     return `
+      ${backupBar}
       <div class="cmp-library-grid">
         ${this.compositions.map(song => {
           const beat = COMPOSER_BEATS[song.beatId] || COMPOSER_BEATS.beat_pop_balada;
@@ -935,22 +1140,27 @@ export class ComposerStudio {
 
     c.querySelector('#cmp-title-input')?.addEventListener('input', (e) => {
       this.draft.title = e.target.value;
+      this._persistDraft();
     });
     c.querySelector('#cmp-author-input')?.addEventListener('input', (e) => {
       this.draft.author = e.target.value;
+      this._persistDraft();
     });
     c.querySelector('#cmp-key-select')?.addEventListener('change', (e) => {
       this.draft.key = e.target.value;
       this.focusedChord = this.draft.key;
+      this._persistDraft();
       audioEngine.strumChord(this.draft.key, 'down', 0);
       this.render();
     });
     c.querySelector('#cmp-notation-select')?.addEventListener('change', (e) => {
       this.draft.notation = e.target.value;
+      this._persistDraft();
       this.render();
     });
     c.querySelector('#cmp-declare-check')?.addEventListener('change', (e) => {
       this.draft.declaredOriginal = e.target.checked;
+      this._persistDraft();
     });
 
     // Selección de Beats
@@ -961,6 +1171,7 @@ export class ComposerStudio {
         this.draft.beatId = b.id;
         this.draft.bpm = b.bpm;
         this.draft.meter = b.meter;
+        this._persistDraft();
         if (this.isPlaying) {
           this.activeStep = 0;
         }
@@ -984,6 +1195,8 @@ export class ComposerStudio {
         meter: b.meter,
         content: tpl.content
       };
+      this._persistDraft();
+      this.lastSaveMessage = '';
       this.statusBanner = `📋 Plantilla "${tpl.name}" cargada. ¡Edítala a tu gusto y hazla tuya!`;
       this.render();
     });
@@ -996,6 +1209,8 @@ export class ComposerStudio {
         title: 'Mi Nueva Canción',
         content: 'VERSO 1\n\n\nCORO\n'
       };
+      this._persistDraft();
+      this.lastSaveMessage = '';
       this.statusBanner = '📄 Lienzo en blanco listo para tu nueva composición.';
       this.render();
     });
@@ -1086,6 +1301,7 @@ export class ComposerStudio {
     // Editor de letra en tiempo real
     c.querySelector('#cmp-lyrics-textarea')?.addEventListener('input', (e) => {
       this.draft.content = e.target.value;
+      this._persistDraft();
       this._refreshPreviewOnly();
     });
 
@@ -1098,6 +1314,14 @@ export class ComposerStudio {
 
   _bindLibraryEvents() {
     const c = this.container;
+    c.querySelector('#cmp-btn-export-json')?.addEventListener('click', () => this.exportBackupJSON());
+    c.querySelector('#cmp-input-import-json')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => this.importBackupJSON(String(reader.result || ''));
+      reader.readAsText(file, 'utf8');
+    });
     c.querySelectorAll('[data-lib-edit]').forEach(btn => {
       btn.addEventListener('click', () => this.loadCompositionIntoEditor(btn.dataset.libEdit));
     });

@@ -355,6 +355,45 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
+const BLOB_COMPOSITIONS_PATH = 'cuerdaviva/compositions_db.json';
+
+async function readCloudCompositions() {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return null;
+  try {
+    const { list } = await import('@vercel/blob');
+    const res = await list({ prefix: BLOB_COMPOSITIONS_PATH, limit: 5 });
+    const exact = res.blobs.find(b => b.pathname === BLOB_COMPOSITIONS_PATH) || res.blobs[0];
+    if (!exact) return { compositions: [] };
+    const sep = exact.url.includes('?') ? '&' : '?';
+    const resp = await fetch(`${exact.url}${sep}t=${Date.now()}`, { cache: 'no-store' });
+    if (!resp.ok) return { compositions: [] };
+    const parsed = await resp.json();
+    if (parsed && Array.isArray(parsed.compositions)) return parsed;
+    return { compositions: [] };
+  } catch (err) {
+    console.warn('Cloud compositions read warning:', err?.message || err);
+    return null;
+  }
+}
+
+async function writeCloudCompositions(data) {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return false;
+  try {
+    const { put } = await import('@vercel/blob');
+    await put(BLOB_COMPOSITIONS_PATH, JSON.stringify(data, null, 2), {
+      access: 'public',
+      allowOverwrite: true,
+      addRandomSuffix: false,
+      contentType: 'application/json',
+      cacheControlMaxAge: 0
+    });
+    return true;
+  } catch (err) {
+    console.warn('Cloud compositions write warning:', err?.message || err);
+    return false;
+  }
+}
+
 export function createCompositionsDatabase(compFile = DEFAULT_COMP_FILE) {
   let cache = null;
 
@@ -384,18 +423,10 @@ export function createCompositionsDatabase(compFile = DEFAULT_COMP_FILE) {
     } catch (_) {}
   }
 
-  function list() {
-    return { compositions: load().compositions };
-  }
-
-  function upsert(item) {
-    if (!item || typeof item !== 'object') {
-      return { error: 'Composición inválida.', status: 400 };
-    }
-    const db = load();
+  function normalizeRecord(item) {
     const now = new Date().toISOString();
     const id = String(item.id || makeId('cmp')).trim();
-    const record = {
+    return {
       id,
       title: String(item.title || 'Mi Composición sin Título').trim().slice(0, 120),
       author: String(item.author || 'Estudiante Principal').trim().slice(0, 80),
@@ -410,12 +441,24 @@ export function createCompositionsDatabase(compFile = DEFAULT_COMP_FILE) {
       createdAt: item.createdAt || now,
       updatedAt: item.updatedAt || now
     };
-    const idx = db.compositions.findIndex(c => c.id === id);
+  }
+
+  function list() {
+    return { compositions: load().compositions, storage: 'local' };
+  }
+
+  function upsert(item) {
+    if (!item || typeof item !== 'object') {
+      return { error: 'Composición inválida.', status: 400 };
+    }
+    const db = load();
+    const record = normalizeRecord(item);
+    const idx = db.compositions.findIndex(c => c.id === record.id);
     const created = idx === -1;
     if (created) db.compositions.unshift(record);
     else db.compositions[idx] = record;
     save();
-    return { composition: record, created };
+    return { composition: record, created, storage: 'local' };
   }
 
   function remove(id) {
@@ -426,10 +469,52 @@ export function createCompositionsDatabase(compFile = DEFAULT_COMP_FILE) {
       return { error: 'Composición no encontrada.', status: 404 };
     }
     save();
-    return { ok: true, deletedId: id };
+    return { ok: true, deletedId: id, storage: 'local' };
   }
 
-  return { load, list, upsert, remove };
+  async function listAsync() {
+    const cloud = await readCloudCompositions();
+    if (cloud) {
+      cache = cloud;
+      return { compositions: cloud.compositions, storage: 'cloud' };
+    }
+    return list();
+  }
+
+  async function upsertAsync(item) {
+    if (!item || typeof item !== 'object') {
+      return { error: 'Composición inválida.', status: 400 };
+    }
+    const cloud = await readCloudCompositions();
+    if (cloud) {
+      const record = normalizeRecord(item);
+      const idx = cloud.compositions.findIndex(c => c.id === record.id);
+      const created = idx === -1;
+      if (created) cloud.compositions.unshift(record);
+      else cloud.compositions[idx] = record;
+      cache = cloud;
+      const ok = await writeCloudCompositions(cloud);
+      if (ok) return { composition: record, created, storage: 'cloud' };
+    }
+    return upsert(item);
+  }
+
+  async function removeAsync(id) {
+    const cloud = await readCloudCompositions();
+    if (cloud) {
+      const before = cloud.compositions.length;
+      cloud.compositions = cloud.compositions.filter(c => c.id !== id);
+      if (cloud.compositions.length === before) {
+        return { error: 'Composición no encontrada.', status: 404 };
+      }
+      cache = cloud;
+      const ok = await writeCloudCompositions(cloud);
+      if (ok) return { ok: true, deletedId: id, storage: 'cloud' };
+    }
+    return remove(id);
+  }
+
+  return { load, list, upsert, remove, listAsync, upsertAsync, removeAsync };
 }
 
 export function createRequestHandler({ rootDir = __dirname, dbFile = DEFAULT_DB_FILE, compFile = DEFAULT_COMP_FILE } = {}) {
@@ -516,19 +601,19 @@ export function createRequestHandler({ rootDir = __dirname, dbFile = DEFAULT_DB_
         }
 
         if (method === 'GET' && cleanPath === '/compositions') {
-          return sendJson(res, 200, compDb.list());
+          return sendJson(res, 200, await compDb.listAsync());
         }
 
         if (method === 'POST' && cleanPath === '/compositions') {
           const body = await readJsonBody(req);
-          const result = compDb.upsert(body);
+          const result = await compDb.upsertAsync(body);
           if (result.error) return sendJson(res, result.status || 400, { error: result.error });
           return sendJson(res, result.created ? 201 : 200, result);
         }
 
         const compMatch = cleanPath.match(/^\/compositions\/([^/]+)$/);
         if (compMatch && method === 'DELETE') {
-          const result = compDb.remove(compMatch[1]);
+          const result = await compDb.removeAsync(compMatch[1]);
           if (result.error) return sendJson(res, result.status || 404, { error: result.error });
           return sendJson(res, 200, result);
         }

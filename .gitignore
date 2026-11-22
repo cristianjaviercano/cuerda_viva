@@ -45,3 +45,4 @@ yarn-error.log*
 
 # Base de datos local de usuarios (generada en tiempo de ejecución)
 data/users_db.json
+.env*

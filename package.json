@@ -23,5 +23,8 @@
     "porro"
   ],
   "author": "Cristian Cano / joaocarvalhoopen",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
 }

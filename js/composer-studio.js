@@ -476,21 +476,32 @@ export class ComposerStudio {
     this._persistDraft();
     this._notifyCompositionsChanged();
 
-    // Sincronizar también con el servidor (/api/compositions) sin bloquear la UI
+    // Sincronizar también con la nube / servidor (/api/compositions) para que aparezca en todos los dispositivos
     if (typeof fetch === 'function' && typeof window !== 'undefined' && /^https?:/.test(window.location?.protocol || '')) {
       fetch('/api/compositions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(record)
-      }).catch(() => {});
+      })
+        .then(r => r.ok ? r.json() : null)
+        .then(resData => {
+          if (resData?.storage === 'cloud') {
+            this.statusBanner = `☁️ ¡"${title}" guardada en la nube! Ya está disponible en TODOS tus dispositivos (PC y celular) en Mis Composiciones y en 🎶 Canciones.`;
+            this.lastSaveMessage = `☁️ Sincronizada en la nube (${now.slice(11, 16)}) · Visible en todos los dispositivos.`;
+            this._refreshStatusBanner();
+            const inline = this.container?.querySelector('#cmp-inline-save-msg');
+            if (inline) inline.textContent = this.lastSaveMessage;
+          }
+        })
+        .catch(() => {});
     }
 
     audioEngine.playSuccess();
     if (this.onAwardXP) {
       this.onAwardXP(20, `Composición guardada: "${title}"`);
     }
-    this.statusBanner = `✅ ¡Canción "${title}" guardada en Mis Composiciones (${this.compositions.length}) y añadida al Cancionero con autoría de ${author}!`;
-    this.lastSaveMessage = `✅ Guardada correctamente (${now.slice(11, 16)}) · Ya disponible en "Mis Composiciones (${this.compositions.length})" y en "🎶 Canciones".`;
+    this.statusBanner = `✅ ¡Canción "${title}" guardada en Mis Composiciones (${this.compositions.length}) y sincronizando con todos tus dispositivos!`;
+    this.lastSaveMessage = `✅ Guardada (${now.slice(11, 16)}) · Sincronizando con la nube...`;
     this.render();
     return record;
   }
@@ -883,7 +894,7 @@ export class ComposerStudio {
           </div>
           ${this.lastSaveMessage ? `
             <div class="cmp-status-banner" style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span>${escapeHTML(this.lastSaveMessage)}</span>
+              <span id="cmp-inline-save-msg">${escapeHTML(this.lastSaveMessage)}</span>
               <button class="duo-btn btn-blue btn-sm" data-cmptab="library">📚 Ver Mis Composiciones (${this.compositions.length})</button>
             </div>
           ` : ''}
@@ -1006,6 +1017,7 @@ export class ComposerStudio {
           <small class="muted-hint" style="display:block;">Se guardan automáticamente en este dispositivo y en el servidor local. También puedes exportar/importar tu respaldo .json para llevarlas a otro equipo o celular.</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="duo-btn btn-green btn-sm" id="cmp-btn-sync-cloud">🔄 Sincronizar Nube</button>
           ${this.compositions.length ? '<button class="duo-btn btn-outline btn-sm" id="cmp-btn-export-json">⬇️ Respaldar (.json)</button>' : ''}
           <label class="duo-btn btn-blue btn-sm" style="cursor:pointer;">
             ⬆️ Importar (.json)
@@ -1314,6 +1326,13 @@ export class ComposerStudio {
 
   _bindLibraryEvents() {
     const c = this.container;
+    c.querySelector('#cmp-btn-sync-cloud')?.addEventListener('click', async () => {
+      this.statusBanner = '🔄 Sincronizando composiciones desde la nube...';
+      this._refreshStatusBanner();
+      await this._syncWithServer();
+      this.statusBanner = `☁️ ¡Sincronización completada! (${this.compositions.length} composición(es) disponibles en todos los dispositivos).`;
+      this.render();
+    });
     c.querySelector('#cmp-btn-export-json')?.addEventListener('click', () => this.exportBackupJSON());
     c.querySelector('#cmp-input-import-json')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];

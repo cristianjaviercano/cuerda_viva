@@ -389,6 +389,8 @@ class CuerdaVivaApp {
     });
 
     if (viewId === 'learn') this.renderLearnView();
+    if (viewId === 'songs' && this.composerStudio) this.composerStudio._syncWithServer();
+    if (viewId === 'composer' && this.composerStudio) this.composerStudio._syncWithServer();
     if (viewId === 'guitar3d' && this.guitar3dStudio) this.guitar3dStudio.render();
     if (viewId === 'challenge') this.renderChallengeView();
     if (viewId === 'credits') this.renderCreditsView();

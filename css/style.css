@@ -3628,6 +3628,791 @@ button, select, input {
 .outcome-pill-ok   { background: #DCFCE7; color: #15803D; }
 .outcome-pill-miss { background: #FEE2E2; color: #B91C1C; }
 
+/* ==================== ESTUDIO COMPOSITOR ==================== */
+.composer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.composer-hero-card {
+  background: linear-gradient(135deg, #F5F3FF 0%, #EFF6FF 52%, #ECFDF5 100%);
+  border: 2px solid #C4B5FD;
+  border-bottom: 5px solid #8B5CF6;
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.composer-hero-left {
+  max-width: 720px;
+}
+
+.composer-hero-left h2 {
+  font-size: 1.55rem;
+  margin: 6px 0 4px;
+}
+
+.composer-hero-left p {
+  margin: 0;
+  color: var(--ink-body);
+  font-size: 0.94rem;
+}
+
+.composer-subtabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cmp-status-banner {
+  background: #ECFDF5;
+  border: 2px solid #58CC02;
+  color: #166534;
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.composer-meta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cmp-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cmp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cmp-field label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-body);
+}
+
+.duo-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border-3d);
+  background: #FFFFFF;
+  color: var(--ink-main);
+  font-weight: 700;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.duo-input:focus {
+  border-color: var(--duo-blue);
+}
+
+.cmp-beats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 2px dashed var(--border-light);
+}
+
+.cmp-beats-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.cmp-quick-tpl-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cmp-beat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cmp-beat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--border-3d);
+  border-bottom-width: 4px;
+  background: #FFFFFF;
+  color: var(--ink-main);
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.cmp-beat-chip small {
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+}
+
+.cmp-beat-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--duo-blue);
+}
+
+.cmp-beat-chip.active {
+  background: #FFF7ED;
+  border-color: var(--duo-orange);
+  color: #9A3412;
+}
+
+.cmp-beat-chip.active small {
+  background: var(--duo-orange);
+  color: #FFFFFF;
+}
+
+.cmp-beat-tip {
+  background: #F0F9FF;
+  border: 1.5px solid #BAE6FD;
+  color: #0C4A6E;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.cmp-authorship-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #F5F3FF;
+  border: 2px solid #C4B5FD;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  color: #4C1D95;
+}
+
+.cmp-authorship-box input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  accent-color: #7C3AED;
+  flex-shrink: 0;
+}
+
+/* Reproductor de Beats y Melodía en Vivo */
+.composer-player-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+.cmp-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cmp-bpm-box {
+  display: flex;
+  flex-direction: column;
+  min-width: 145px;
+  font-size: 0.82rem;
+}
+
+.cmp-toggles-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.cmp-mini-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  background: var(--bg-soft);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cmp-sm-select {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.cmp-pulse-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 2px solid var(--border-light);
+}
+
+.cmp-pulse-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cmp-pulse-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 900;
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+  border: 2px solid var(--border-3d);
+  transition: transform 0.08s ease, background 0.08s ease;
+}
+
+.cmp-pulse-dot.is-downbeat {
+  border-color: var(--duo-blue);
+  color: var(--duo-blue-dark);
+}
+
+.cmp-pulse-dot.is-active {
+  background: var(--duo-green);
+  border-color: var(--duo-green-dark);
+  color: #FFFFFF;
+  transform: scale(1.18);
+}
+
+.cmp-seq-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.cmp-seq-pill {
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--border-3d);
+  background: #FFFFFF;
+  font-weight: 900;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.cmp-seq-pill.is-playing {
+  background: var(--duo-yellow);
+  color: #1E293B !important;
+  border-color: var(--duo-orange) !important;
+  transform: scale(1.12);
+  box-shadow: 0 3px 10px rgba(255, 150, 0, 0.35);
+}
+
+.cmp-seq-arrow {
+  color: var(--ink-muted);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+/* Barra del Círculo Armónico e Inserción de Acordes */
+.composer-chords-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cmp-toolbar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.cmp-toolbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cmp-chord-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cmp-chord-insert-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  border-bottom-width: 4px;
+  cursor: pointer;
+  font-weight: 900;
+  transition: transform 0.1s ease;
+}
+
+.cmp-chord-insert-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cmp-chord-insert-btn:active {
+  transform: translateY(1px);
+}
+
+.cmp-ch-deg {
+  font-size: 0.7rem;
+  opacity: 0.9;
+  font-weight: 800;
+}
+
+.cmp-chord-sec {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+  color: var(--ink-main);
+}
+
+.cmp-chord-sec small {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.cmp-sections-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-light);
+}
+
+.cmp-sec-lbl {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.cmp-sec-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid #CBD5E1;
+  background: #F8FAFC;
+  color: var(--ink-main);
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.cmp-sec-pill:hover {
+  border-color: var(--duo-blue);
+  background: #E0F2FE;
+}
+
+/* Sugeridor Inteligente de Cambios */
+.cmp-suggest-drawer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 6px;
+  padding: 14px;
+  background: #FAF5FF;
+  border: 2px solid #D8B4FE;
+  border-radius: 16px;
+}
+
+.cmp-suggest-col h4 {
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  color: #581C87;
+}
+
+.cmp-suggest-cards,
+.cmp-prog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cmp-suggest-item,
+.cmp-prog-item {
+  background: #FFFFFF;
+  border: 1.5px solid #E9D5FF;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cmp-suggest-item p {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-body);
+}
+
+.cmp-prog-sec {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--duo-blue-dark);
+}
+
+.cmp-prog-chords {
+  margin: 4px 0;
+  font-size: 0.86rem;
+}
+
+.cmp-suggest-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Workspace Editor + Vista Previa */
+.composer-workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.cmp-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.cmp-textarea {
+  width: 100%;
+  min-height: 360px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid var(--border-3d);
+  background: #FFFDF9;
+  color: var(--ink-main);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  resize: vertical;
+  outline: none;
+}
+
+.cmp-textarea:focus {
+  border-color: var(--duo-green);
+}
+
+.cmp-export-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.cmp-metrics-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cmp-preview-split {
+  display: grid;
+  grid-template-columns: 1fr 142px;
+  gap: 12px;
+  align-items: start;
+}
+
+.cmp-live-preview {
+  background: #FFFDF9;
+  border: 2px solid var(--border-light);
+  border-radius: 14px;
+  padding: 14px;
+  max-height: 460px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cmp-pv-header {
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--duo-blue-dark);
+  border-bottom: 2px solid #E0F2FE;
+  margin: 12px 0 6px;
+  padding-bottom: 2px;
+}
+
+.cmp-pv-gap {
+  height: 10px;
+}
+
+.cmp-pv-line {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px dotted #F1F5F9;
+}
+
+.cmp-pv-segs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  flex: 1;
+}
+
+.cmp-pv-seg {
+  display: inline-flex;
+  flex-direction: column;
+  margin-right: 1px;
+}
+
+.cmp-pv-chord {
+  border: none;
+  border-radius: 7px;
+  padding: 1px 6px;
+  font-weight: 900;
+  font-size: 0.76rem;
+  cursor: pointer;
+  margin-bottom: 2px;
+  width: fit-content;
+}
+
+.cmp-pv-chord-empty {
+  font-size: 0.76rem;
+  min-height: 19px;
+}
+
+.cmp-pv-lyric {
+  font-size: 0.94rem;
+  white-space: pre-wrap;
+  color: var(--ink-main);
+}
+
+.cmp-pv-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.cmp-syl-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: #F1F5F9;
+  color: #475569;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.cmp-rhyme-tag {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  background: #E2E8F0;
+  color: #334155;
+}
+
+.cmp-rhyme-tag.rhyme-consonante {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.cmp-rhyme-tag.rhyme-asonante {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.cmp-live-chord-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.cmp-live-chord-box {
+  background: #FFFFFF;
+  border: 2px solid var(--border-light);
+  border-radius: 14px;
+  padding: 8px;
+  width: 100%;
+}
+
+.cmp-live-chord-head {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+/* Mis Composiciones */
+.cmp-empty-lib {
+  text-align: center;
+  padding: 36px 20px;
+}
+
+.cmp-library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cmp-lib-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cmp-lib-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cmp-lib-meta {
+  font-size: 0.85rem;
+  color: var(--ink-body);
+  margin: 0;
+}
+
+.cmp-lib-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Teoría de Composición & Círculo de Quintas */
+.cmp-theory-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cmp-cof-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cmp-cof-tile {
+  border: 2px solid var(--border-3d);
+  border-radius: 14px;
+  padding: 8px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.cmp-cof-major {
+  border: none;
+  border-radius: 10px;
+  padding: 7px 6px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cmp-cof-minor {
+  border: 1.5px solid var(--border-light);
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 4px 6px;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.cmp-cof-acc {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.cmp-theory-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cmp-theory-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cmp-theory-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cmp-theory-ico {
+  font-size: 1.8rem;
+}
+
+.cmp-theory-summary {
+  font-size: 0.9rem;
+  color: var(--ink-body);
+  margin: 0;
+}
+
+.cmp-theory-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: var(--ink-body);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 /* ==================== RESPONSIVE DESIGN ==================== */
 @media (max-width: 1120px) {
   .learn-dashboard-grid {
@@ -3650,6 +4435,18 @@ button, select, input {
   }
   .kpi-cards-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .cmp-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .composer-workspace-grid,
+  .cmp-suggest-drawer,
+  .cmp-theory-cards,
+  .cmp-library-grid {
+    grid-template-columns: 1fr;
+  }
+  .cmp-cof-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -3864,6 +4661,19 @@ button, select, input {
 
   .g3d-canvas-stage {
     height: 300px;
+  }
+  .cmp-meta-grid,
+  .cmp-preview-split {
+    grid-template-columns: 1fr;
+  }
+  .cmp-cof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cmp-toggles-row {
+    margin-left: 0;
+  }
+  .cmp-export-bar .duo-btn {
+    flex: 1 1 46%;
   }
 }
 

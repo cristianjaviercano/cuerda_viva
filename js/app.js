@@ -26,6 +26,7 @@ import { SongStudio } from './song-studio.js';
 import { RhythmTrainer } from './rhythm-trainer.js';
 import { FretboardStudio } from './fretboard.js';
 import { Guitar3DStudio } from './guitar-3d.js';
+import { ComposerStudio } from './composer-studio.js';
 import { SKILL_UNITS, RETO_30_DIAS, THEORY_LIBRARY, UNIT_CAPSTONES } from './curriculum-db.js';
 import { userStore, createDefaultUserState } from './user-store.js';
 import {
@@ -225,6 +226,20 @@ class CuerdaVivaApp {
     this.guitar3dStudio.init();
     this.guitar3dStudio.stop(); // Pausar animación 3D hasta abrir la pestaña
 
+    this.composerStudio = new ComposerStudio(
+      document.getElementById('view-composer'),
+      {
+        onAwardXP: (pts, reason) => this.awardXP(pts, reason),
+        onOpenChordModal: (ch) => this.openChordDetailModal(ch),
+        getAuthorDefault: () => userStore.getActiveUser()?.name || 'Estudiante Principal',
+        onSendToSongStudio: (songObj) => {
+          this.switchView('songs');
+          if (this.songStudio) this.songStudio.addOrSelectCustomSong(songObj);
+        }
+      }
+    );
+    this.composerStudio.init();
+
     userStore.onChange(() => {
       this._refreshUserTopbarPill();
       if (this._isUserModalOpen()) {
@@ -360,6 +375,7 @@ class CuerdaVivaApp {
     if (viewId !== 'songs' && this.songStudio) this.songStudio.stopPlayback();
     if (viewId !== 'rhythms' && this.rhythmTrainer) this.rhythmTrainer.stop();
     if (viewId !== 'guitar3d' && this.guitar3dStudio) this.guitar3dStudio.stop();
+    if (viewId !== 'composer' && this.composerStudio) this.composerStudio.stop();
 
     this.activeView = viewId;
     document.querySelectorAll('#main-nav [data-nav]').forEach(btn => {

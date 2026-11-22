@@ -425,6 +425,142 @@ class AudioEngine {
       g.connect(this.masterGain);
       osc.start(t);
       osc.stop(t + 0.04);
+    } else if (type === 'kick_pop') {
+      // Bombo Pop/Rock con subgrave contundente
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(145, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.13);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.56, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      osc.connect(g);
+      g.connect(this.masterGain);
+      osc.start(t);
+      osc.stop(t + 0.19);
+    } else if (type === 'snare_pop') {
+      // Redoblante Pop (cuerpo tonal + bordonera de ruido)
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(210, t);
+      osc.frequency.exponentialRampToValueAtTime(115, t + 0.08);
+      const og = ctx.createGain();
+      og.gain.setValueAtTime(0.32, t);
+      og.gain.exponentialRampToValueAtTime(0.001, t + 0.10);
+      osc.connect(og);
+      og.connect(this.masterGain);
+      osc.start(t);
+      osc.stop(t + 0.11);
+
+      if (this.noiseBuffer) {
+        const ns = ctx.createBufferSource();
+        ns.buffer = this.noiseBuffer;
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 1400;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.34, t);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        ns.connect(hp);
+        hp.connect(ng);
+        ng.connect(this.masterGain);
+        ns.start(t);
+        ns.stop(t + 0.15);
+      }
+    } else if (type === 'hihat_closed' || type === 'hihat_open') {
+      if (!this.noiseBuffer) return;
+      const dur = type === 'hihat_open' ? 0.22 : 0.045;
+      const ns = ctx.createBufferSource();
+      ns.buffer = this.noiseBuffer;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 7200;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(type === 'hihat_open' ? 0.18 : 0.14, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      ns.connect(hp);
+      hp.connect(g);
+      g.connect(this.masterGain);
+      ns.start(t);
+      ns.stop(t + dur + 0.01);
+    } else if (type === 'clap') {
+      if (!this.noiseBuffer) return;
+      [0, 0.012, 0.024].forEach((offset, idx) => {
+        const ns = ctx.createBufferSource();
+        ns.buffer = this.noiseBuffer;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 1650;
+        bp.Q.value = 1.2;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(idx === 2 ? 0.28 : 0.18, t + offset);
+        g.gain.exponentialRampToValueAtTime(0.001, t + offset + (idx === 2 ? 0.11 : 0.025));
+        ns.connect(bp);
+        bp.connect(g);
+        g.connect(this.masterGain);
+        ns.start(t + offset);
+        ns.stop(t + offset + 0.12);
+      });
+    } else if (type === 'cowbell' || type === 'cencerro') {
+      // Cencerro / Campana tropical para Cumbia y Porro Sabanero
+      [545, 815].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'square';
+        osc.frequency.value = freq;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 720;
+        bp.Q.value = 3.0;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(i === 0 ? 0.22 : 0.16, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+        osc.connect(bp);
+        bp.connect(g);
+        g.connect(this.masterGain);
+        osc.start(t);
+        osc.stop(t + 0.12);
+      });
+    } else if (type === 'rimshot') {
+      // Aro de redoblante suave para Balada / Adoración
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(680, t);
+      osc.frequency.exponentialRampToValueAtTime(320, t + 0.025);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.28, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+      osc.connect(g);
+      g.connect(this.masterGain);
+      osc.start(t);
+      osc.stop(t + 0.04);
+    } else if (type === 'platillo_porro') {
+      // Platillo brillante de banda pelayera para Porro
+      if (!this.noiseBuffer) return;
+      const ns = ctx.createBufferSource();
+      ns.buffer = this.noiseBuffer;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 6000;
+      bp.Q.value = 0.9;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.24, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+      ns.connect(bp);
+      bp.connect(g);
+      g.connect(this.masterGain);
+      ns.start(t);
+      ns.stop(t + 0.28);
+    }
+  }
+
+  playPercussionLayer(layerOrType, atTime = null) {
+    if (!layerOrType) return;
+    if (Array.isArray(layerOrType)) {
+      layerOrType.forEach(p => {
+        if (p) this.playPercussion(p, atTime);
+      });
+    } else {
+      this.playPercussion(layerOrType, atTime);
     }
   }
 

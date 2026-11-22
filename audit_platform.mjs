@@ -93,6 +93,19 @@ import {
   pearson,
   median as medianOf
 } from './js/item-analysis.js';
+import {
+  COMPOSER_BEATS,
+  CIRCLE_OF_FIFTHS_DATA,
+  SONGWRITING_THEORY,
+  COMPOSER_TEMPLATES,
+  formatChordForNotation,
+  getHarmonicCircleForKey,
+  getStyleProgressions,
+  suggestNextChords,
+  countSpanishSyllables,
+  analyzeLyricsMeterAndRhyme
+} from './js/composer-db.js';
+import { buildSongPdfBytes } from './js/pdf-exporter.js';
 
 let passedChecks = 0;
 let totalChecks = 0;
@@ -1047,6 +1060,60 @@ async function runAudit() {
   const tpSrc = fs.readFileSync(path.join(__dirname, 'js', 'tab-player.js'), 'utf8');
   assert(/data-sgrp="navidad"/.test(ssSrc) && /data-cat="navidad"/.test(tpSrc) && /isChristmasSeason\(\)/.test(appSrc),
     'Filtros "🎄 Navidad" en Canciones y Tablaturas, y aviso de temporada en la Ruta');
+
+  // =========================================================================
+  // 15. ESTUDIO COMPOSITOR: BEATS, CÍRCULO ARMÓNICO, MÉTRICA/RIMAS Y PDF
+  // =========================================================================
+  console.log('\n✍️ 15. Verificando Estudio Compositor, Beats de Ritmos, Métrica y Exportador PDF...');
+  assert(htmlContent.includes('id="view-composer"'), 'index.html incluye la sección #view-composer');
+  assert(htmlContent.includes('data-nav="composer"'), 'index.html incluye el botón de navegación "Compositor"');
+  assert(cssContent.includes('.composer-wrap') && cssContent.includes('.cmp-beat-chip') && cssContent.includes('.cmp-authorship-box'), 'css/style.css define los estilos del Estudio Compositor');
+
+  const requiredBeats = ['beat_cumbia', 'beat_porro', 'beat_paseo_vallenato', 'beat_merengue_vallenato', 'beat_pop_moderno', 'beat_pop_balada'];
+  for (const bId of requiredBeats) {
+    assert(COMPOSER_BEATS[bId] && Array.isArray(COMPOSER_BEATS[bId].percussion), `Beat "${bId}" existe con pista de percusión multicapa`);
+  }
+  assert(Object.keys(COMPOSER_BEATS).length >= 10, `Existen al menos 10 beats de ritmos (${Object.keys(COMPOSER_BEATS).length})`);
+  assert(SONGWRITING_THEORY.length === 5, 'SONGWRITING_THEORY contiene 5 capítulos completos de composición');
+  assert(CIRCLE_OF_FIFTHS_DATA.length === 12, 'CIRCLE_OF_FIFTHS_DATA contiene las 12 tonalidades del círculo de quintas');
+  assert(COMPOSER_TEMPLATES.length >= 5, 'COMPOSER_TEMPLATES incluye 5 plantillas de inicio rápido');
+
+  assert(formatChordForNotation('C', 'latin') === 'DO', 'Notación Cancionero Católico formatea C como DO');
+  assert(formatChordForNotation('Am', 'latin') === 'LAm', 'Notación Cancionero Católico formatea Am como LAm');
+  assert(formatChordForNotation('G7', 'latin') === 'SOL7', 'Notación Cancionero Católico formatea G7 como SOL7');
+
+  const circleC = getHarmonicCircleForKey('C', 'latin');
+  assert(circleC.some(c => c.degree === 'I' && c.display === 'DO'), 'Círculo armónico de Do incluye I = DO');
+  assert(circleC.some(c => c.degree === 'VIm' && c.display === 'LAm'), 'Círculo armónico de Do incluye VIm = LAm');
+  assert(circleC.some(c => c.degree === 'V7' && c.display === 'SOL7'), 'Círculo armónico de Do incluye V7 = SOL7');
+
+  const nextSugg = suggestNextChords('C', 'C', 'latin');
+  assert(nextSugg.suggestions.length >= 3, 'suggestNextChords devuelve al menos 3 sugerencias armónicas coherentes');
+
+  const progsVal = getStyleProgressions('C', 'vallenato', 'latin');
+  assert(progsVal.length === 4 && progsVal[0].displayChords.length === 4, 'getStyleProgressions genera 4 progresiones vallenatas de 4 acordes');
+
+  const sylCheck = countSpanishSyllables('[DO]Bajo la sombra de un palo de [FA]mango');
+  assert(sylCheck.metric >= 10 && sylCheck.metric <= 13, `Contador de sílabas métricas calcula correctamente (${sylCheck.metric} síl.)`);
+
+  const rhymeCheck = analyzeLyricsMeterAndRhyme(`VERSO 1\n[DO]Canta conmigo esta canción\n[SOL]desde el fondo del corazón`);
+  const lyricMeta = rhymeCheck.lines.filter(l => l.type === 'lyric');
+  assert(lyricMeta.length === 2 && lyricMeta[0].rhymeLetter === 'A' && lyricMeta[1].rhymeLetter === 'A' && lyricMeta[1].rhymeType === 'consonante', 'Detector de rimas identifica rima consonante A-A (canción/corazón)');
+
+  const pdfBytes = buildSongPdfBytes({
+    title: 'Brisa del Valle',
+    author: 'Cristian Cano',
+    key: 'C',
+    bpm: 92,
+    meter: '4/4',
+    beatName: 'Beat de Paseo Vallenato',
+    notation: 'latin',
+    declaredOriginal: true,
+    content: 'VERSO 1\n[DO]Canta conmigo esta [SOL7]canción\n[FA]desde el fondo del cora[DO]zón'
+  });
+  const pdfText = new TextDecoder('latin1').decode(pdfBytes);
+  assert(pdfBytes instanceof Uint8Array && pdfBytes.length > 1000, `buildSongPdfBytes genera PDF binario válido (${pdfBytes.length} bytes)`);
+  assert(pdfText.startsWith('%PDF-1.4') && pdfText.includes('%%EOF'), 'PDF generado cumple estructura %PDF-1.4 ... %%EOF');
 
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);

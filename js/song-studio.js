@@ -100,6 +100,18 @@ export class SongStudio {
     this.render();
   }
 
+  addOrSelectCustomSong(songObj) {
+    if (!songObj || !songObj.id) return;
+    const idx = this.songs.findIndex(s => s.id === songObj.id);
+    if (idx !== -1) {
+      this.songs[idx] = songObj;
+    } else {
+      this.songs.unshift(songObj);
+    }
+    this.filterGroup = 'all';
+    this.selectSong(songObj.id);
+  }
+
   _getCurrentProgressionLoop() {
     const s = this.selectedSong;
     if (s.progressionLoop && s.progressionLoop.length > 0) {

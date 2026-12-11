@@ -68,6 +68,7 @@ export class ComposerStudio {
     this.onSendToSongStudio = callbacks.onSendToSongStudio || null;
     this.onCompositionsChanged = callbacks.onCompositionsChanged || null;
     this.getAuthorDefault = callbacks.getAuthorDefault || (() => 'Estudiante Principal');
+    this.getAuthHeaders = callbacks.getAuthHeaders || (() => null);
 
     this.activeTab = 'editor'; // 'editor' | 'library' | 'theory'
     this.showSuggestions = false;
@@ -183,8 +184,10 @@ export class ComposerStudio {
     if (typeof fetch !== 'function' || typeof window === 'undefined' || !/^https?:/.test(window.location?.protocol || '')) {
       return;
     }
+    const headers = this.getAuthHeaders();
+    if (!headers) return; // perfil aún sin registrar en el servidor: se guarda solo en el dispositivo
     try {
-      const res = await fetch('/api/compositions', { cache: 'no-store' });
+      const res = await fetch('/api/compositions', { cache: 'no-store', headers });
       if (!res.ok) return;
       const data = await res.json();
       const remoteList = Array.isArray(data.compositions) ? data.compositions : [];
@@ -217,7 +220,7 @@ export class ComposerStudio {
       for (const item of localOnly) {
         fetch('/api/compositions', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers,
           body: JSON.stringify(item)
         }).catch(() => {});
       }
@@ -477,16 +480,17 @@ export class ComposerStudio {
     this._notifyCompositionsChanged();
 
     // Sincronizar también con la nube / servidor (/api/compositions) para que aparezca en todos los dispositivos
-    if (typeof fetch === 'function' && typeof window !== 'undefined' && /^https?:/.test(window.location?.protocol || '')) {
+    const authHeaders = this.getAuthHeaders();
+    if (authHeaders && typeof fetch === 'function' && typeof window !== 'undefined' && /^https?:/.test(window.location?.protocol || '')) {
       fetch('/api/compositions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders,
         body: JSON.stringify(record)
       })
         .then(r => r.ok ? r.json() : null)
         .then(resData => {
           if (resData?.storage === 'cloud') {
-            this.statusBanner = `☁️ ¡"${title}" guardada en la nube! Ya está disponible en TODOS tus dispositivos (PC y celular) en Mis Composiciones y en 🎶 Canciones.`;
+            this.statusBanner = `☁️ ¡"${title}" guardada en la nube! Ya está en tu perfil: ábrelo en otro dispositivo con tu código de sincronización (Bitácora → Mis dispositivos).`;
             this.lastSaveMessage = `☁️ Sincronizada en la nube (${now.slice(11, 16)}) · Visible en todos los dispositivos.`;
             this._refreshStatusBanner();
             const inline = this.container?.querySelector('#cmp-inline-save-msg');
@@ -514,8 +518,9 @@ export class ComposerStudio {
     }
     this._persistCompositions();
     this._notifyCompositionsChanged();
-    if (typeof fetch === 'function' && typeof window !== 'undefined' && /^https?:/.test(window.location?.protocol || '')) {
-      fetch(`/api/compositions/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
+    const authHeaders = this.getAuthHeaders();
+    if (authHeaders && typeof fetch === 'function' && typeof window !== 'undefined' && /^https?:/.test(window.location?.protocol || '')) {
+      fetch(`/api/compositions/${encodeURIComponent(id)}`, { method: 'DELETE', headers: authHeaders }).catch(() => {});
     }
     this.render();
   }
@@ -1014,7 +1019,7 @@ export class ComposerStudio {
       <div class="duo-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
         <div>
           <strong>☁️ Respaldo de Mis Composiciones (${this.compositions.length})</strong>
-          <small class="muted-hint" style="display:block;">Se guardan automáticamente en este dispositivo y en el servidor local. También puedes exportar/importar tu respaldo .json para llevarlas a otro equipo o celular.</small>
+          <small class="muted-hint" style="display:block;">Se guardan en este dispositivo y, de forma privada, en tu perfil del servidor (solo tú puedes verlas). También puedes exportar/importar tu respaldo .json para llevarlas a otro equipo o celular.</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="duo-btn btn-green btn-sm" id="cmp-btn-sync-cloud">🔄 Sincronizar Nube</button>

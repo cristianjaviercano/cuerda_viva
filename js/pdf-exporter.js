@@ -323,7 +323,7 @@ export function openPrintableSongSheet(song) {
 </head>
 <body>
   <div class="no-print" style="margin-bottom:14px;">
-    <button onclick="window.print()" style="padding:10px 18px;background:#58CC02;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;">🖨️ Imprimir / Guardar como PDF</button>
+    <button id="print-btn" style="padding:10px 18px;background:#58CC02;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;">🖨️ Imprimir / Guardar como PDF</button>
   </div>
   <div class="p-head">
     <h1>${esc(title)}</h1>
@@ -336,5 +336,6 @@ export function openPrintableSongSheet(song) {
 </body>
 </html>`);
   win.document.close();
+  win.document.getElementById('print-btn')?.addEventListener('click', () => win.print());
   return true;
 }

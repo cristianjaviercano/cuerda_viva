@@ -232,6 +232,8 @@ class CuerdaVivaApp {
         onAwardXP: (pts, reason) => this.awardXP(pts, reason),
         onOpenChordModal: (ch) => this.openChordDetailModal(ch),
         getAuthorDefault: () => userStore.getActiveUser()?.name || 'Estudiante Principal',
+        // Las composiciones se guardan en el servidor bajo el perfil activo, con su token.
+        getAuthHeaders: () => userStore.authHeaders(),
         onCompositionsChanged: (songPayloads) => {
           if (this.songStudio) this.songStudio.syncCustomCompositions(songPayloads);
         },
@@ -2312,6 +2314,35 @@ class CuerdaVivaApp {
         </form>
       </div>
 
+      <!-- A2. MIS DISPOSITIVOS (SINCRONIZACIÓN SEGURA) -->
+      <div class="user-section-card" id="devices-card">
+        <div class="us-head-row">
+          <div>
+            <h4>📱 Mis dispositivos</h4>
+            <p class="muted-hint">${userStore.serverAvailable
+              ? (userStore.authHeaders(active)
+                ? 'Tu progreso y tus composiciones se guardan de forma privada en tu perfil. Para continuar en otro celular o computador, usa tu código de sincronización.'
+                : 'Este perfil aún no está guardado en el servidor; se registrará automáticamente al tener conexión.')
+              : 'Sin conexión con el servidor: el progreso se guarda solo en este dispositivo.'}</p>
+          </div>
+        </div>
+        ${userStore.authHeaders(active) ? `
+          <div class="sync-row">
+            <button class="duo-btn btn-blue btn-sm" id="btn-show-sync-code">🔑 Mostrar mi código de sincronización</button>
+            <code class="sync-code hidden" id="sync-code-box"></code>
+            <button class="duo-btn btn-outline btn-sm hidden" id="btn-copy-sync-code">📋 Copiar</button>
+          </div>
+          <p class="muted-hint sync-warning">⚠️ El código funciona como una contraseña: compártelo solo con tus propios dispositivos.</p>
+        ` : ''}
+        ${userStore.serverAvailable ? `
+          <form class="sync-row" id="form-link-device">
+            <input type="text" id="link-code-input" class="duo-input" placeholder="Pega aquí un código CV1.… de otro dispositivo" aria-label="Código de sincronización" autocomplete="off" />
+            <button type="submit" class="duo-btn btn-green btn-sm">🔗 Vincular este dispositivo</button>
+          </form>
+          <p class="muted-hint" id="link-device-msg" role="status"></p>
+        ` : ''}
+      </div>
+
       <!-- B. RESUMEN KPI DE ACIERTOS Y NO ACIERTOS -->
       <div class="kpi-cards-grid">
         <div class="kpi-box kpi-ok">
@@ -2445,6 +2476,36 @@ class CuerdaVivaApp {
         this.renderUserModal();
         this._showXPToast('👤 Perfil cambiado', `Bienvenido(a) ${userStore.getActiveUser()?.name}`);
       });
+    });
+
+    body.querySelector('#btn-show-sync-code')?.addEventListener('click', () => {
+      const box = body.querySelector('#sync-code-box');
+      box.textContent = userStore.getSyncCode() || '';
+      box.classList.remove('hidden');
+      body.querySelector('#btn-copy-sync-code')?.classList.remove('hidden');
+    });
+    body.querySelector('#btn-copy-sync-code')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(userStore.getSyncCode() || '');
+        this._showXPToast('📋 Código copiado', 'Pégalo en tu otro dispositivo (Bitácora → Mis dispositivos)');
+      } catch (_) {}
+    });
+    body.querySelector('#form-link-device')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = body.querySelector('#link-device-msg');
+      try {
+        const linked = await userStore.linkWithSyncCode(body.querySelector('#link-code-input')?.value);
+        this._syncStateFromStore();
+        audioEngine.setInstrument(this.state.instrument || 'nylon');
+        this.updateTopbarStats();
+        this._refreshUserTopbarPill();
+        this.renderLearnView();
+        this.composerStudio?._syncWithServer();
+        this.renderUserModal();
+        this._showXPToast('🔗 Dispositivo vinculado', `Perfil de ${linked.name} sincronizado`);
+      } catch (err) {
+        if (msg) msg.textContent = `⚠️ ${err.message}`;
+      }
     });
 
     body.querySelector('#form-register-user')?.addEventListener('submit', async (e) => {
@@ -2786,13 +2847,14 @@ class CuerdaVivaApp {
             <strong>${doneCount} / 30 Días del Reto</strong> · <strong>${this.state.xp} XP</strong> · <strong>${current.title}</strong>
           </div>
           <p class="diploma-quote">“Cantad a Dios con salmos, himnos y cánticos inspirados, tocando con todo el corazón.”</p>
-          <button class="duo-btn btn-green" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+          <button class="duo-btn btn-green" id="diploma-print-btn">🖨️ Imprimir / Guardar PDF</button>
         </div>
       </div>
     `;
 
     modal.classList.remove('hidden');
     document.getElementById('close-diploma-btn').onclick = () => modal.classList.add('hidden');
+    document.getElementById('diploma-print-btn')?.addEventListener('click', () => window.print());
   }
 
   // ==================== MODAL DE DETALLE DE ACORDE Y VARIANTES CAGED ====================

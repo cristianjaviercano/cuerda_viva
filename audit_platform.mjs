@@ -47,10 +47,15 @@ import {
   createDefaultUserState
 } from './js/user-store.js';
 import {
-  createUserDatabase,
-  createCompositionsDatabase,
-  createRequestHandler
+  createRequestHandler,
+  CONTENT_SECURITY_POLICY
 } from './server.js';
+import {
+  createRecordStore,
+  createUserService,
+  createCompositionService,
+  sha256
+} from './lib/data-services.js';
 import {
   MAX_HEARTS,
   shuffledOrder,
@@ -390,66 +395,84 @@ async function runAudit() {
   // 6. PRUEBA DE BASE DE DATOS Y ENDPOINTS REST DE server.js
   // --------------------------------------------------------------------------
   console.log('\n[6/7] Verificando Base de Datos Atómica y Endpoints REST de server.js...');
-  const tempDbFile = path.join(__dirname, 'data', `test_audit_db_${Date.now()}.json`);
+  const tempDataDir = path.join('/tmp', `cuerdaviva_audit_store_${Date.now()}`);
   try {
-    const testDb = createUserDatabase(tempDbFile);
-    const initialList = testDb.listUsers();
-    assert(initialList.users.length === 1, 'Base de datos temporal crea usuario por defecto "Estudiante Principal"');
+    // 6.1 Servicios de datos (modo archivo local)
+    const store = createRecordStore({ dir: tempDataDir, secret: 'audit-secret' });
+    const usersSvc = createUserService(store);
+    const reg = await usersSvc.register({ name: 'Simón Bolívar', avatar: '🪗', levelLabel: 'Intermedio', logs: [{ id: 'log_legado_1', outcome: 'no_acierto', theoryId: 'guitar_posture' }] });
+    assert(reg.created && reg.token && reg.token.length >= 30, 'register crea el perfil y entrega un token secreto');
+    assert(!('tokenHash' in reg.user), 'El perfil devuelto nunca incluye el hash del token');
+    assert(reg.user.logs.length === 1, 'register migra la bitácora local existente');
+    const stored = JSON.parse(fs.readFileSync(path.join(tempDataDir, 'users', fs.readdirSync(path.join(tempDataDir, 'users'))[0]), 'utf8'));
+    assert(stored.tokenHash === sha256(reg.token) && !JSON.stringify(stored).includes(reg.token), 'En disco solo se guarda el hash SHA-256 del token');
+    assert(!fs.readdirSync(path.join(tempDataDir, 'users'))[0].includes(reg.user.id), 'El nombre del archivo deriva de HMAC: no revela el id del perfil');
+    assert(await usersSvc.authenticate(reg.user.id, reg.token), 'authenticate acepta el token correcto');
+    assert(!(await usersSvc.authenticate(reg.user.id, 'x'.repeat(32))), 'authenticate rechaza un token incorrecto');
+    const dup = await usersSvc.register({ id: reg.user.id, name: 'Impostor' });
+    assert(dup.status === 409, 'No se puede registrar (ni secuestrar) un id existente');
+    const rec = await usersSvc.authenticate(reg.user.id, reg.token);
+    const stateRes = await usersSvc.updateState(rec, { xp: 120, streak: 3 });
+    assert(stateRes.ok && stateRes.user.state.xp === 120, 'updateState persiste XP y racha');
+    const logRes0 = await usersSvc.appendLog(rec, { lessonId: 'u1_l1', questionId: 'q1', theoryId: 'guitar_posture', outcome: 'acierto', phase: 'remediation' });
+    assert(logRes0.ok && rec.reviewedTheories.guitar_posture?.masteredAt, 'appendLog registra el acierto en remediación como teoría consolidada');
+    const clearRes = await usersSvc.clearLogs(rec);
+    assert(clearRes.ok && clearRes.user.logs.length === 0, 'clearLogs vacía la bitácora del usuario');
 
-    // Registrar nuevo usuario
-    const regRes = testDb.registerUser({
-      name: 'Simón Bolívar',
-      avatar: '🪗',
-      levelLabel: 'Intermedio'
+    // 6.2 Modo nube con un Vercel Blob simulado: privado por defecto y respaldo a público
+    const fakeBlobs = new Map();
+    const makeFakeBlob = (supportsPrivate) => ({
+      calls: [],
+      async put(pathname, body, opts) {
+        this.calls.push(opts.access);
+        if (opts.access === 'private' && !supportsPrivate) throw new Error('Cannot use private access on a public store');
+        fakeBlobs.set(pathname, { body, access: opts.access });
+      },
+      async get(pathname, opts) {
+        const b = fakeBlobs.get(pathname);
+        if (!b) return null;
+        if (b.access !== opts.access) throw new Error(`access mismatch: blob is ${b.access}`);
+        return { stream: new Blob([b.body]).stream() };
+      },
+      async del(pathname) { fakeBlobs.delete(pathname); },
+      async list({ prefix }) { return { blobs: [...fakeBlobs.keys()].filter(k => k.startsWith(prefix)).map(pathname => ({ pathname })) }; }
     });
-    assert(regRes.created === true, 'registerUser crea exitosamente el nuevo perfil');
-    assert(regRes.user.name === 'Simón Bolívar', 'Nombre guardado correctamente en BD');
+    const privBlob = makeFakeBlob(true);
+    const cloudStore = createRecordStore({ blobApi: privBlob, secret: 'audit-secret' });
+    const cloudUsers = createUserService(cloudStore);
+    const cloudReg = await cloudUsers.register({ name: 'Ana Coro' });
+    assert(cloudStore.mode === 'cloud' && privBlob.calls[0] === 'private' && cloudStore.accessMode === 'private', 'En la nube los perfiles se guardan como blobs PRIVADOS');
+    assert([...fakeBlobs.keys()].every(k => /^cuerdaviva\/v2\/users\/[0-9a-f]{40}\.json$/.test(k)), 'Rutas de blob derivadas por HMAC (sin ids ni nombres)');
+    assert(await cloudUsers.authenticate(cloudReg.user.id, cloudReg.token), 'El perfil en la nube se autentica con su token');
+    fakeBlobs.clear();
+    const pubBlob = makeFakeBlob(false);
+    const pubStore = createRecordStore({ blobApi: pubBlob, secret: 'audit-secret' });
+    const pubReg = await createUserService(pubStore).register({ name: 'Luis Coro' });
+    assert(pubReg.created && pubStore.accessMode === 'public' && await createUserService(pubStore).authenticate(pubReg.user.id, pubReg.token),
+      'Si el almacén no admite blobs privados, cae a público con rutas impredecibles y sigue funcionando');
 
-    // Seleccionar usuario
-    const selRes = testDb.selectUser(regRes.user.id);
-    assert(selRes.user.id === regRes.user.id, 'selectUser activa el perfil solicitado');
+    // 6.3 Composiciones aisladas por dueño
+    const compSvc = createCompositionService(store);
+    const reg2 = await usersSvc.register({ name: 'Otra Persona' });
+    const saved = await compSvc.upsert(reg.user.id, { title: 'Mi Alabanza Propia', author: 'Cristian Cano', content: 'VERSO 1\n[SOL]Gracias Señor por tu [RE]luz' });
+    assert(saved.created && saved.composition.ownerId === reg.user.id, 'La composición queda asociada a su dueño');
+    assert((await compSvc.list(reg2.user.id)).compositions.length === 0, 'Otro perfil no ve las composiciones ajenas');
+    assert((await compSvc.remove(reg2.user.id, saved.composition.id)).status === 404, 'Otro perfil no puede borrar composiciones ajenas');
+    assert((await createCompositionService(createRecordStore({ dir: tempDataDir, secret: 'audit-secret' })).list(reg.user.id)).compositions[0]?.title === 'Mi Alabanza Propia',
+      'La composición persiste tras recargar el almacén');
+    const big = await compSvc.upsert(reg.user.id, { title: 'x'.repeat(500), content: 'y'.repeat(50000) });
+    assert(big.composition.title.length === 120 && big.composition.content.length === 20000, 'Los campos de una composición se recortan a tamaños seguros');
 
-    // Actualizar estado
-    const stateRes = testDb.updateUserState(regRes.user.id, { xp: 120, streak: 3 });
-    assert(stateRes.ok && stateRes.user.state.xp === 120, 'updateUserState persiste XP y racha');
+    // 6.4 Endpoints HTTP con autenticación
+    const handler = createRequestHandler({ rootDir: __dirname, dataDir: path.join(tempDataDir, 'http'), blobApi: null });
 
-    // Registrar fallo (no_acierto) en una teoría
-    const missLog = testDb.appendLog(regRes.user.id, {
-      lessonId: 'u1_l1',
-      questionId: 'q_test_1',
-      questionText: 'Pregunta de prueba',
-      theoryId: 'guitar_posture',
-      theoryTitle: 'Postura Ergonómica',
-      outcome: 'no_acierto',
-      phase: 'initial'
-    });
-    assert(missLog.ok && missLog.summary.weakPendingCount === 1, 'appendLog registra no_acierto e incrementa weakPendingCount a 1');
-
-    // Registrar paso de remediación (remediation) sobre la misma teoría
-    const hitRem = testDb.appendLog(regRes.user.id, {
-      lessonId: 'u1_l1',
-      questionId: 'q_test_1',
-      questionText: 'Pregunta de prueba',
-      theoryId: 'guitar_posture',
-      theoryTitle: 'Postura Ergonómica',
-      outcome: 'acierto',
-      phase: 'remediation'
-    });
-    assert(hitRem.ok && hitRem.summary.weakPendingCount === 0, 'Acierto en fase "remediation" limpia la teoría pendiente (weakPendingCount = 0)');
-
-    // Limpiar logs
-    const clearRes = testDb.clearUserLogs(regRes.user.id);
-    assert(clearRes.ok && clearRes.user.logs.length === 0, 'clearUserLogs vacía la bitácora del usuario');
-
-    // Probar RequestHandler de server.js con mock de request/response
-    const handler = createRequestHandler({ rootDir: __dirname, dbFile: tempDbFile });
-
-    const mockRequest = (method, url, body = null) => {
+    const mockRequest = (method, url, body = null, headers = {}) => {
       return new Promise((resolve) => {
         let reqData = body ? JSON.stringify(body) : '';
         const req = {
           method,
           url,
+          headers,
           on: (event, cb) => {
             if (event === 'data' && reqData) cb(Buffer.from(reqData));
             if (event === 'end') cb();
@@ -470,35 +493,51 @@ async function runAudit() {
               status: statusCode,
               headers: resHeaders,
               json: () => JSON.parse(resBody || '{}'),
-              text: () => resBody
+              text: () => String(resBody)
             });
           }
         };
         handler(req, res);
       });
     };
+    const auth = (id, token) => ({ authorization: `Bearer ${token}`, 'x-cuerdaviva-user': id });
 
-    // Test GET /api/health
     const healthRes = await mockRequest('GET', '/api/health');
-    assert(healthRes.status === 200 && healthRes.json().ok === true, 'GET /api/health responde 200 OK');
-
-    // Test GET /api/users
+    assert(healthRes.status === 200 && healthRes.json().ok === true && healthRes.json().storage === 'local', 'GET /api/health responde 200 e informa el modo de almacenamiento');
     const usersRes = await mockRequest('GET', '/api/users');
-    assert(usersRes.status === 200 && Array.isArray(usersRes.json().users), 'GET /api/users devuelve lista de usuarios');
+    assert(usersRes.status === 200 && usersRes.json().users.length === 0, 'GET /api/users ya no expone un listado global de estudiantes');
 
-    // Test POST /api/users/register
     const regApiRes = await mockRequest('POST', '/api/users/register', { name: 'Mariana Pajón', avatar: '🏆' });
-    assert(regApiRes.status === 201 && regApiRes.json().created === true, 'POST /api/users/register responde 201 Created');
+    const regBody = regApiRes.json();
+    assert(regApiRes.status === 201 && regBody.created === true && regBody.token, 'POST /api/users/register responde 201 con el token del perfil');
+    const uid = regBody.user.id;
+    assert((await mockRequest('GET', `/api/users/${uid}`)).status === 401, 'GET de un perfil sin token responde 401');
+    assert((await mockRequest('GET', `/api/users/${uid}`, null, auth(uid, 'z'.repeat(32)))).status === 401, 'GET de un perfil con token ajeno responde 401');
+    assert((await mockRequest('PUT', `/api/users/${uid}/state`, { state: { xp: 9999 } })).status === 401, 'Nadie puede modificar el progreso de otro perfil sin su token');
+    const getOwn = await mockRequest('GET', `/api/users/${uid}`, null, auth(uid, regBody.token));
+    assert(getOwn.status === 200 && getOwn.json().user.name === 'Mariana Pajón' && !getOwn.text().includes('tokenHash'), 'El dueño lee su perfil (sin el hash del token)');
 
-    // Test GET archivo estático existente index.html
     const staticRes = await mockRequest('GET', '/index.html');
     assert(staticRes.status === 200 && staticRes.text().includes('CuerdaViva!'), 'Manejador sirve estáticos (index.html)');
+    assert(staticRes.headers['Content-Security-Policy'] === CONTENT_SECURITY_POLICY && /script-src 'self'/.test(CONTENT_SECURITY_POLICY) && !/script-src[^;]*unsafe-inline/.test(CONTENT_SECURITY_POLICY),
+      'Las páginas llevan CSP que prohíbe scripts en línea');
+    assert(staticRes.headers['X-Content-Type-Options'] === 'nosniff' && healthRes.headers['Content-Security-Policy'], 'Cabeceras de seguridad también en las respuestas del API');
+    assert((await mockRequest('GET', '/%E0%A4%A')).status === 400, 'Una URL mal codificada responde 400 sin tumbar el servidor');
+
+    // Composiciones vía HTTP: 401 sin token; aislamiento entre perfiles
+    assert((await mockRequest('GET', '/api/compositions')).status === 401, 'GET /api/compositions sin token responde 401');
+    assert((await mockRequest('POST', '/api/compositions', { title: 'Spam' })).status === 401, 'POST /api/compositions sin token responde 401');
+    const cmpRes = await mockRequest('POST', '/api/compositions', { id: 'cmp_audit_1', title: 'Luz <img src=x onerror=alert(1)>', content: '[C]hola' }, auth(uid, regBody.token));
+    assert(cmpRes.status === 201, 'El dueño guarda su composición');
+    const other = (await mockRequest('POST', '/api/users/register', { name: 'Intruso' })).json();
+    assert((await mockRequest('GET', '/api/compositions', null, auth(other.user.id, other.token))).json().compositions.length === 0, 'Otro perfil no lista composiciones ajenas por HTTP');
+    assert((await mockRequest('DELETE', '/api/compositions/cmp_audit_1', null, auth(other.user.id, other.token))).status === 404, 'Otro perfil no puede borrar composiciones ajenas por HTTP');
+    assert((await mockRequest('GET', '/api/compositions', null, auth(uid, regBody.token))).json().compositions.length === 1, 'La composición del dueño sigue intacta');
 
     // Analítica: el servidor conserva tiempo y opción, y agrega sin exponer nombres
-    const anaUser = regApiRes.json().user;
-    const logRes = await mockRequest('POST', `/api/users/${encodeURIComponent(anaUser.id)}/log`, {
+    const logRes = await mockRequest('POST', `/api/users/${uid}/log`, {
       lessonId: 'u1_l1', questionId: 'u1_l1_s2', questionType: 'quiz', outcome: 'acierto', phase: 'initial', durationMs: 12345.6, optionIndex: 1, sessionMode: 'lesson'
-    });
+    }, auth(uid, regBody.token));
     const savedEntry = logRes.json().entry;
     assert(savedEntry.durationMs === 12346 && savedEntry.optionIndex === 1 && savedEntry.sessionMode === 'lesson',
       'POST /log conserva durationMs, optionIndex y sessionMode para la analítica');
@@ -506,12 +545,16 @@ async function runAudit() {
     const anaBody = anaRes.json();
     const anaItem = (anaBody.items || []).find(i => i.questionId === 'u1_l1_s2');
     assert(anaRes.status === 200 && anaItem && anaItem.n === 1 && anaItem.medianSec > 12, 'GET /api/analytics/items agrega las respuestas por reto');
-    assert(!anaRes.text().includes('Mariana'), 'La analítica del servidor no expone nombres de estudiantes');
+    assert(!anaRes.text().includes('Mariana') && !anaRes.text().includes(uid), 'La analítica del servidor no expone nombres ni ids de estudiantes');
 
+    // XSS: Canciones escapa los datos de las composiciones
+    const ssSrcXss = fs.readFileSync(path.join(__dirname, 'js', 'song-studio.js'), 'utf8');
+    assert(/<strong>\$\{h\(s\.title\)\}<\/strong>/.test(ssSrcXss) && /song-main-title">\$\{h\(song\.title\)\}/.test(ssSrcXss) && /lyric-text-span">\$\{seg\.lyric \? h\(seg\.lyric\)/.test(ssSrcXss),
+      'Canciones escapa título, autor, acordes y letra (XSS almacenado corregido)');
+    assert(!/onclick=/.test(fs.readFileSync(path.join(__dirname, 'js', 'app.js'), 'utf8')) && !/onclick=/.test(fs.readFileSync(path.join(__dirname, 'js', 'pdf-exporter.js'), 'utf8')),
+      'Sin manejadores onclick en línea (compatibles con la CSP)');
   } finally {
-    if (fs.existsSync(tempDbFile)) {
-      try { fs.unlinkSync(tempDbFile); } catch (_) {}
-    }
+    fs.rmSync(tempDataDir, { recursive: true, force: true });
   }
 
   // --------------------------------------------------------------------------
@@ -1115,27 +1158,6 @@ async function runAudit() {
   const pdfText = new TextDecoder('latin1').decode(pdfBytes);
   assert(pdfBytes instanceof Uint8Array && pdfBytes.length > 1000, `buildSongPdfBytes genera PDF binario válido (${pdfBytes.length} bytes)`);
   assert(pdfText.startsWith('%PDF-1.4') && pdfText.includes('%%EOF'), 'PDF generado cumple estructura %PDF-1.4 ... %%EOF');
-
-  // Persistencia de composiciones en base de datos atómica de server.js
-  const tmpCompFile = path.join('/tmp', `cuerdaviva_test_comp_${Date.now()}.json`);
-  try {
-    const compDb = createCompositionsDatabase(tmpCompFile);
-    const saved = compDb.upsert({
-      title: 'Mi Alabanza Propia',
-      author: 'Cristian Cano',
-      key: 'G',
-      beatId: 'beat_pop_balada',
-      content: 'VERSO 1\n[SOL]Gracias Señor por tu [RE]luz'
-    });
-    assert(saved.created && saved.composition.id, 'createCompositionsDatabase guarda una nueva composición atómicamente');
-    assert(compDb.list().compositions.length === 1, 'createCompositionsDatabase lista la composición guardada');
-    const compDbReload = createCompositionsDatabase(tmpCompFile);
-    assert(compDbReload.list().compositions[0]?.title === 'Mi Alabanza Propia', 'Composición persiste en disco tras recargar');
-    const del = compDb.remove(saved.composition.id);
-    assert(del.ok && compDb.list().compositions.length === 0, 'createCompositionsDatabase elimina composición correctamente');
-  } finally {
-    if (fs.existsSync(tmpCompFile)) fs.unlinkSync(tmpCompFile);
-  }
 
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);

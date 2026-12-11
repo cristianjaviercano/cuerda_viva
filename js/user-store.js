@@ -100,11 +100,12 @@ export class UserStore {
     } catch (_) {}
 
     const now = new Date().toISOString();
+    const firstId = makeLocalId('usr');
     return {
-      activeUserId: 'usr_estudiante_1',
+      activeUserId: firstId,
       users: [
         {
-          id: 'usr_estudiante_1',
+          id: firstId,
           name: 'Estudiante Principal',
           avatar: '🎸',
           levelLabel: 'Intermedio',
@@ -132,82 +133,139 @@ export class UserStore {
 
   async init() {
     this.registry = this._loadLocalRegistry();
+    const active = this.getActiveUser();
+    if (active) active.state = normalizeStreakForToday(active.state);
 
-    // Intentar sincronizar con server.js (/api/users)
     if (typeof fetch === 'function' && typeof window !== 'undefined' && /^https?:/.test(window.location?.protocol || '')) {
       try {
-        const res = await fetch('/api/users', { cache: 'no-store' });
-        if (res.ok) {
-          this.serverAvailable = true;
-          const data = await res.json();
-          const serverUsers = data.users || [];
-          const targetId = this.registry.activeUserId || data.activeUserId || serverUsers[0]?.id;
-
-          if (targetId) {
-            const detailRes = await fetch(`/api/users/${encodeURIComponent(targetId)}`, { cache: 'no-store' });
-            if (detailRes.ok) {
-              const { user } = await detailRes.json();
-              user.state = normalizeStreakForToday(user.state);
-              this._mergeServerUsers(serverUsers, user);
-              this._saveLocalRegistry();
-              this._notify();
-              return this.getActiveUser();
-            }
-          }
-        }
+        const res = await fetch('/api/health', { cache: 'no-store' });
+        this.serverAvailable = res.ok;
       } catch (_) {
         this.serverAvailable = false;
       }
+      if (this.serverAvailable && active) await this._ensureServerProfile(active);
     }
 
-    const active = this.getActiveUser();
-    if (active) {
-      active.state = normalizeStreakForToday(active.state);
-    }
     this._saveLocalRegistry();
     this._notify();
     return this.getActiveUser();
   }
 
-  _mergeServerUsers(summaries, detailedUser) {
-    const existingMap = new Map(this.registry.users.map(u => [u.id, u]));
-    const nextUsers = [];
+  // ==================== IDENTIDAD Y SINCRONIZACIÓN SEGURA ====================
+  // Cada perfil tiene un token secreto que solo vive en este dispositivo (localStorage);
+  // el servidor guarda únicamente su hash y exige el token para leer o escribir.
 
-    for (const s of summaries) {
-      if (detailedUser && s.id === detailedUser.id) {
-        nextUsers.push(detailedUser);
+  /** Cabeceras de autenticación del perfil (o null si aún no está registrado en el servidor). */
+  authHeaders(user = this.getActiveUser()) {
+    if (!user?.syncToken) return null;
+    return {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${user.syncToken}`,
+      'X-CuerdaViva-User': user.id
+    };
+  }
+
+  async _registerOnServer(user, { keepId = true } = {}) {
+    const res = await fetch('/api/users/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: keepId ? user.id : undefined,
+        name: user.name,
+        avatar: user.avatar,
+        levelLabel: user.levelLabel,
+        initialState: user.state,
+        logs: user.logs || [],
+        reviewedTheories: user.reviewedTheories || {}
+      })
+    });
+    if (res.status === 409 && keepId) return this._registerOnServer(user, { keepId: false });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data?.token || !data?.user?.id) return null;
+    const oldId = user.id;
+    user.id = data.user.id;
+    user.syncToken = data.token;
+    if (this.registry.activeUserId === oldId) this.registry.activeUserId = user.id;
+    return user;
+  }
+
+  /** Registra el perfil si no tiene token; si lo tiene, trae y fusiona la copia del servidor. */
+  async _ensureServerProfile(user) {
+    if (!this.serverAvailable || !user) return user;
+    try {
+      if (!user.syncToken) {
+        await this._registerOnServer(user);
       } else {
-        const local = existingMap.get(s.id);
-        nextUsers.push(local ? {
-          ...local,
-          name: s.name,
-          avatar: s.avatar || local.avatar,
-          levelLabel: s.levelLabel || local.levelLabel,
-          updatedAt: s.updatedAt || local.updatedAt
-        } : {
-          id: s.id,
-          name: s.name,
-          avatar: s.avatar || '🎸',
-          levelLabel: s.levelLabel || 'Estudiante',
-          createdAt: s.createdAt,
-          updatedAt: s.updatedAt,
-          state: { ...createDefaultUserState(), xp: s.xp || 0, streak: s.streak || 1 },
-          reviewedTheories: {},
-          logs: []
+        const res = await fetch(`/api/users/${encodeURIComponent(user.id)}`, {
+          cache: 'no-store',
+          headers: this.authHeaders(user)
         });
+        if (res.ok) {
+          const { user: remote } = await res.json();
+          this._mergeRemote(user, remote);
+        } else if (res.status === 401 || res.status === 404) {
+          // El servidor no conoce este perfil (p. ej. datos efímeros perdidos): se vuelve a registrar con su progreso.
+          user.syncToken = null;
+          await this._registerOnServer(user);
+        }
       }
-    }
+    } catch (_) {}
+    this._saveLocalRegistry();
+    return user;
+  }
 
-    if (detailedUser && !nextUsers.some(u => u.id === detailedUser.id)) {
-      nextUsers.push(detailedUser);
+  /** Fusiona la copia remota: estado más reciente y unión de la bitácora por id. */
+  _mergeRemote(local, remote) {
+    if (!remote) return;
+    if (String(remote.updatedAt || '') > String(local.updatedAt || '')) {
+      local.state = normalizeStreakForToday(remote.state);
+      local.name = remote.name || local.name;
+      local.avatar = remote.avatar || local.avatar;
+      local.levelLabel = remote.levelLabel || local.levelLabel;
+      local.updatedAt = remote.updatedAt;
     }
+    const byId = new Map();
+    for (const l of [...(remote.logs || []), ...(local.logs || [])]) if (l?.id) byId.set(l.id, l);
+    local.logs = [...byId.values()].sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp))).slice(-2000);
+    local.reviewedTheories = { ...(remote.reviewedTheories || {}), ...(local.reviewedTheories || {}) };
+  }
 
-    this.registry.users = nextUsers;
-    if (detailedUser) {
-      this.registry.activeUserId = detailedUser.id;
-    } else if (!this.registry.activeUserId && nextUsers[0]) {
-      this.registry.activeUserId = nextUsers[0].id;
+  /** Código para abrir este mismo perfil en otro dispositivo (contiene el token: es como una contraseña). */
+  getSyncCode(user = this.getActiveUser()) {
+    if (!user?.syncToken) return null;
+    const json = JSON.stringify({ i: user.id, t: user.syncToken });
+    const b64 = typeof btoa === 'function' ? btoa(json) : Buffer.from(json).toString('base64');
+    return `CV1.${b64.replace(/=+$/, '')}`;
+  }
+
+  /** Vincula este dispositivo a un perfil existente usando su código de sincronización. */
+  async linkWithSyncCode(code) {
+    const raw = String(code || '').trim();
+    if (!raw.startsWith('CV1.')) throw new Error('El código no es válido.');
+    let parsed;
+    try {
+      const b64 = raw.slice(4);
+      const json = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('utf8');
+      parsed = JSON.parse(json);
+    } catch (_) {
+      throw new Error('El código no es válido.');
     }
+    if (!parsed?.i || !parsed?.t) throw new Error('El código no es válido.');
+    const res = await fetch(`/api/users/${encodeURIComponent(parsed.i)}`, {
+      cache: 'no-store',
+      headers: { Authorization: `Bearer ${parsed.t}`, 'X-CuerdaViva-User': parsed.i }
+    });
+    if (!res.ok) throw new Error('No se encontró el perfil o el código ya no es válido.');
+    const { user: remote } = await res.json();
+    const linked = { ...remote, state: normalizeStreakForToday(remote.state), syncToken: parsed.t };
+    const idx = this.registry.users.findIndex(u => u.id === linked.id);
+    if (idx >= 0) this.registry.users[idx] = linked;
+    else this.registry.users.push(linked);
+    this.registry.activeUserId = linked.id;
+    this._saveLocalRegistry();
+    this._notify();
+    return linked;
   }
 
   getActiveUser() {
@@ -266,56 +324,23 @@ export class UserStore {
       logs: []
     };
 
-    if (this.serverAvailable) {
-      try {
-        const res = await fetch('/api/users/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: newUser.id, name: cleanName, avatar, levelLabel, initialState })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.user) newUser = data.user;
-        }
-      } catch (_) {}
-    }
-
     this.registry.users.push(newUser);
     this.registry.activeUserId = newUser.id;
     this._saveLocalRegistry();
+    await this._ensureServerProfile(newUser);
     this._notify();
     return newUser;
   }
 
   async selectUser(userId, metaUpdate = {}) {
-    let target = this.registry.users.find(u => u.id === userId);
-
-    if (this.serverAvailable) {
-      try {
-        const res = await fetch('/api/users/select', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.user) {
-            data.user.state = normalizeStreakForToday(data.user.state);
-            const idx = this.registry.users.findIndex(u => u.id === userId);
-            if (idx >= 0) this.registry.users[idx] = data.user;
-            else this.registry.users.push(data.user);
-            target = data.user;
-          }
-        }
-      } catch (_) {}
-    }
-
+    const target = this.registry.users.find(u => u.id === userId);
     if (!target) return null;
     if (metaUpdate.avatar) target.avatar = metaUpdate.avatar;
     if (metaUpdate.levelLabel) target.levelLabel = metaUpdate.levelLabel;
     target.state = normalizeStreakForToday(target.state);
     this.registry.activeUserId = target.id;
     this._saveLocalRegistry();
+    await this._ensureServerProfile(target);
     this._notify();
     return target;
   }
@@ -331,10 +356,10 @@ export class UserStore {
     active.updatedAt = new Date().toISOString();
     this._saveLocalRegistry();
 
-    if (this.serverAvailable) {
+    if (this.serverAvailable && this.authHeaders(active)) {
       fetch(`/api/users/${encodeURIComponent(active.id)}/state`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.authHeaders(active),
         body: JSON.stringify({ state: active.state })
       }).catch(() => {});
     }
@@ -388,10 +413,10 @@ export class UserStore {
     active.updatedAt = now;
     this._saveLocalRegistry();
 
-    if (this.serverAvailable) {
+    if (this.serverAvailable && this.authHeaders(active)) {
       fetch(`/api/users/${encodeURIComponent(active.id)}/log`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.authHeaders(active),
         body: JSON.stringify(entry)
       }).catch(() => {});
     }
@@ -415,10 +440,10 @@ export class UserStore {
     active.updatedAt = now;
     this._saveLocalRegistry();
 
-    if (this.serverAvailable) {
+    if (this.serverAvailable && this.authHeaders(active)) {
       fetch(`/api/users/${encodeURIComponent(active.id)}/remediation`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: this.authHeaders(active),
         body: JSON.stringify({ theoryId, reviewed: true, mastered })
       }).catch(() => {});
     }
@@ -433,9 +458,9 @@ export class UserStore {
     active.updatedAt = new Date().toISOString();
     this._saveLocalRegistry();
 
-    if (this.serverAvailable) {
+    if (this.serverAvailable && this.authHeaders(active)) {
       try {
-        await fetch(`/api/users/${encodeURIComponent(active.id)}/logs`, { method: 'DELETE' });
+        await fetch(`/api/users/${encodeURIComponent(active.id)}/logs`, { method: 'DELETE', headers: this.authHeaders(active) });
       } catch (_) {}
     }
     this._notify();

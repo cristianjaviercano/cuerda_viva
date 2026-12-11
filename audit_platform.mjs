@@ -71,6 +71,21 @@ import {
   scoreSelfAssessment
 } from './js/pedagogy.js';
 import { GLOSSARY, annotateGlossary } from './js/glossary.js';
+import {
+  CIRCLE_MAJORS,
+  majorScale,
+  keySignature,
+  relativeMinor,
+  diatonicChords,
+  neighbors as cofNeighbors,
+  progressionChords,
+  PROGRESSIONS,
+  capoFret,
+  bestCapoShape,
+  triadMidis,
+  makeCircleQuestion
+} from './js/circle-of-fifths.js';
+import { CIRCLE_THEORY_CARDS } from './js/circle-view.js';
 import { BOOKS, CONTRIBUTIONS, COPYRIGHT, groupWorksByAuthor, normalizeAuthor, renderCreditsHTML } from './js/credits.js';
 import {
   OnsetDetector,
@@ -1158,6 +1173,44 @@ async function runAudit() {
   const pdfText = new TextDecoder('latin1').decode(pdfBytes);
   assert(pdfBytes instanceof Uint8Array && pdfBytes.length > 1000, `buildSongPdfBytes genera PDF binario válido (${pdfBytes.length} bytes)`);
   assert(pdfText.startsWith('%PDF-1.4') && pdfText.includes('%%EOF'), 'PDF generado cumple estructura %PDF-1.4 ... %%EOF');
+
+  // ==================== 17. CÍRCULO DE QUINTAS ====================
+  console.log('\n⭕ 17. Círculo de quintas');
+  assert(CIRCLE_MAJORS.join(' ') === 'C G D A E B F# Db Ab Eb Bb F', 'Orden de las 12 tonalidades por quintas (sentido horario)');
+  for (let i = 0; i < 12; i++) {
+    const a = CIRCLE_MAJORS[i]; const b = CIRCLE_MAJORS[(i + 1) % 12];
+    assert((majorScale(b).map(n => n)[0] && ((triadMidis(b)[0] - triadMidis(a)[0]) % 12 + 12) % 12 === 7),
+      `${a} → ${b}: cada paso horario sube una quinta justa (7 semitonos)`);
+  }
+  const EXPECTED_SIG = { C: 'none0', G: 'sharps1', D: 'sharps2', A: 'sharps3', E: 'sharps4', B: 'sharps5', 'F#': 'sharps6', Db: 'flats5', Ab: 'flats4', Eb: 'flats3', Bb: 'flats2', F: 'flats1' };
+  for (const k of CIRCLE_MAJORS) {
+    const sig = keySignature(k);
+    assert(`${sig.type}${sig.count}` === EXPECTED_SIG[k], `Armadura de ${k} Mayor: ${sig.count} ${sig.type}`);
+  }
+  assert(keySignature('A').accidentals.join(' ') === 'F# C# G#' && keySignature('Eb').accidentals.join(' ') === 'Bb Eb Ab',
+    'Las alteraciones siguen el orden Fa-Do-Sol-Re-La-Mi-Si (sostenidos) y Si-Mi-La-Re-Sol-Do-Fa (bemoles)');
+  assert(majorScale('F#').join(' ') === 'F# G# A# B C# D# E#' && majorScale('Db').join(' ') === 'Db Eb F Gb Ab Bb C' && majorScale('F').join(' ') === 'F G A Bb C D E',
+    'Escalas con ortografía correcta (Fa# Mayor tiene Mi#, Reb Mayor tiene Solb)');
+  const EXPECTED_REL = { C: 'Am', G: 'Em', D: 'Bm', A: 'F#m', E: 'C#m', B: 'G#m', 'F#': 'D#m', Db: 'Bbm', Ab: 'Fm', Eb: 'Cm', Bb: 'Gm', F: 'Dm' };
+  assert(CIRCLE_MAJORS.every(k => relativeMinor(k) === EXPECTED_REL[k]), 'Las 12 relativas menores son correctas');
+  assert(diatonicChords('G').map(d => d.chord).join(' ') === 'G Am Bm C D Em F#dim', 'Acordes diatónicos de Sol Mayor: G Am Bm C D Em F#°');
+  const nbC = cofNeighbors('C');
+  assert(nbC.IV === 'F' && nbC.V === 'G' && nbC.vi === 'Am' && nbC.ii === 'Dm' && nbC.iii === 'Em', 'La familia de vecinos de Do: F, G, Am, Dm, Em');
+  assert(cofNeighbors('F#').V === 'C#' && cofNeighbors('Db').IV === 'Gb', 'Los vecinos se deletrean desde la tonalidad (dominante de Fa# = Do#)');
+  assert(progressionChords('C', PROGRESSIONS.find(p => p.id === 'ii-V-I')).join(' ') === 'Dm G C' && progressionChords('G', PROGRESSIONS.find(p => p.id === 'I-vi-IV-V')).join(' ') === 'G Em C D',
+    'Progresiones resueltas por grados (ii–V–I en Do; I–vi–IV–V en Sol)');
+  assert(capoFret('Bb', 'A') === 1 && bestCapoShape('Bb').shape === 'A' && bestCapoShape('Eb').fret === 1 && bestCapoShape('G').fret === 0,
+    'Capotraste: Sib = formas de La con capo 1; las tonalidades abiertas no necesitan capo');
+  assert(triadMidis('Am').map(m => m % 12).join(',') === '9,0,4,9' && triadMidis('Bdim').map(m => m % 12).join(',') === '11,2,5,11', 'Tríadas para escuchar (menor y disminuida)');
+  for (let i = 0; i < 60; i++) {
+    const q = makeCircleQuestion();
+    if (!(q.options.length === 4 && q.options.includes(q.answer) && new Set(q.options).size === 4)) {
+      assert(false, `Pregunta del círculo mal formada: ${JSON.stringify(q)}`);
+    }
+  }
+  assert(true, 'Las preguntas de práctica tienen 4 opciones únicas e incluyen la respuesta correcta (60 generadas)');
+  assert(CIRCLE_THEORY_CARDS.length >= 8 && CIRCLE_THEORY_CARDS.every(c => countWords(c.body) <= 60), 'Teoría del círculo: 8 tarjetas de una idea (≤ 60 palabras)');
+  assert(/data-nav="circle"/.test(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8')) && /CircleOfFifthsView/.test(appSrc), 'El círculo de quintas es una sección propia en la navegación');
 
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);

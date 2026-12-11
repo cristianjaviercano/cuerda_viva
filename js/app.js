@@ -46,6 +46,7 @@ import {
 } from './pedagogy.js';
 import { annotateGlossary } from './glossary.js';
 import { renderCreditsHTML } from './credits.js';
+import { CircleOfFifthsView } from './circle-view.js';
 import { MASTER_SONGS, loadAllSongs, isChristmasSong, isChristmasSeason } from './songs-db.js';
 import { TABS_DB } from './tabs-db.js';
 import {
@@ -245,6 +246,10 @@ class CuerdaVivaApp {
     );
     this.composerStudio.init();
 
+    this.circleView = new CircleOfFifthsView(document.getElementById('view-circle'), {
+      onAwardXP: (pts, reason) => this.awardXP(pts, reason)
+    });
+
     userStore.onChange(() => {
       this._refreshUserTopbarPill();
       if (this._isUserModalOpen()) {
@@ -380,6 +385,8 @@ class CuerdaVivaApp {
     if (viewId !== 'songs' && this.songStudio) this.songStudio.stopPlayback();
     if (viewId !== 'rhythms' && this.rhythmTrainer) this.rhythmTrainer.stop();
     if (viewId !== 'guitar3d' && this.guitar3dStudio) this.guitar3dStudio.stop();
+    if (viewId !== 'circle' && this.circleView) this.circleView.stop();
+    if (viewId === 'circle' && this.circleView) this.circleView.render();
     if (viewId !== 'composer' && this.composerStudio) this.composerStudio.stop();
 
     this.activeView = viewId;

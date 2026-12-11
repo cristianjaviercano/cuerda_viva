@@ -5,6 +5,8 @@
 // ============================================================================
 
 export const GLOSSARY = [
+  ['círculo de quintas', 'Mapa de las 12 tonalidades ordenadas por quintas: muestra armaduras, relativos y acordes vecinos.'],
+  ['armadura', 'Sostenidos o bemoles fijos al inicio del pentagrama que indican la tonalidad.'],
   ['acorde de séptima', 'Tríada con una cuarta nota, la 7ª (p. ej. G7, D7), que añade tensión.'],
   ['dominante secundario', 'Acorde V7 de un acorde que no es la tónica (p. ej. B7 antes de Em).'],
   ['intercambio modal', 'Tomar prestado un acorde del modo homónimo (p. ej. Cm dentro de Do Mayor).'],

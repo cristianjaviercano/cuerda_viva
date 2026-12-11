@@ -8,6 +8,12 @@
 // ============================================================================
 
 import { loadAllSongs, MASTER_SONGS, isChristmasSong } from './songs-db.js';
+
+// Escapa todo dato de canción antes de insertarlo en el HTML: las composiciones de
+// los usuarios llegan del servidor y nunca deben interpretarse como marcado.
+function h(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 import { RHYTHM_PATTERNS } from './rhythm-trainer.js';
 import { renderChordSVG, getChordData } from './chords-db.js';
 import { audioEngine } from './audio-engine.js';
@@ -289,18 +295,18 @@ export class SongStudio {
           ${this.filterGroup === 'catolica' ? `
             <select id="ss-liturgical-select" class="duo-select" style="width:100%;margin-bottom:10px;">
               <option value="all">🕊️ Todos los momentos de Misa/Oración</option>
-              ${liturgicalTypes.map(lt => `<option value="${lt}" ${this.liturgicalSubfilter === lt ? 'selected' : ''}>${lt}</option>`).join('')}
+              ${liturgicalTypes.map(lt => `<option value="${h(lt)}" ${this.liturgicalSubfilter === lt ? 'selected' : ''}>${h(lt)}</option>`).join('')}
             </select>
           ` : ''}
 
           <div class="ss-song-list">
             ${filtered.length === 0 ? `<p class="empty-msg">No se encontraron canciones con ese filtro.</p>` : ''}
             ${filtered.map(s => `
-              <button class="ss-song-item ${s.id === song.id ? 'selected' : ''}" data-sid="${s.id}">
+              <button class="ss-song-item ${s.id === song.id ? 'selected' : ''}" data-sid="${h(s.id)}">
                 <span class="ss-item-emoji">${isChristmasSong(s) ? '🎄' : s.category === 'vallenato' ? '🪗' : s.category === 'popular' ? '🎉' : '🕊️'}</span>
                 <div class="ss-item-info">
-                  <strong>${s.title}</strong>
-                  <small>${s.occasion || s.liturgicalType || 'Canto'} · Tono ${s.key || 'C'} ${s.linkedTabId ? '· 🎯 Con TAB' : ''}</small>
+                  <strong>${h(s.title)}</strong>
+                  <small>${h(s.occasion || s.liturgicalType || 'Canto')} · Tono ${h(s.key || 'C')} ${s.linkedTabId ? '· 🎯 Con TAB' : ''}</small>
                 </div>
               </button>
             `).join('')}
@@ -315,15 +321,15 @@ export class SongStudio {
               <div>
                 <div class="tab-badges-line">
                   <span class="badge-vivid ${song.category === 'vallenato' ? 'badge-orange' : song.category === 'popular' ? 'badge-green' : 'badge-blue'}">
-                    ${song.category === 'vallenato' ? '🪗 Folclor / Vallenato' : song.category === 'popular' ? (isChristmasSong(song) ? '🎄 Villancico · Navidad' : `🎉 Para Todos · ${song.occasion || 'Popular'}`) : `🕊️ ${song.liturgicalType || 'Alabanza Católica'}`}
+                    ${song.category === 'vallenato' ? '🪗 Folclor / Vallenato' : song.category === 'popular' ? (isChristmasSong(song) ? '🎄 Villancico · Navidad' : `🎉 Para Todos · ${h(song.occasion || 'Popular')}`) : `🕊️ ${h(song.liturgicalType || 'Alabanza Católica')}`}
                   </span>
-                  <span class="badge-vivid badge-green">Tonalidad: ${formatChordLabel(currentKey, this.notationMode)}</span>
+                  <span class="badge-vivid badge-green">Tonalidad: ${h(formatChordLabel(currentKey, this.notationMode))}</span>
                   <span class="badge-vivid badge-purple">Ritmo: ${pat.name} (${bpm} BPM)</span>
                 </div>
-                <h2 class="song-main-title">${song.title}</h2>
-                <p class="tab-subtitle">${song.author || 'Cancionero Digital'}</p>
+                <h2 class="song-main-title">${h(song.title)}</h2>
+                <p class="tab-subtitle">${h(song.author || 'Cancionero Digital')}</p>
                 ${song.excerptOnly ? `
-                  <div class="rights-notice">©️ <strong>Autoría:</strong> ${song.author}. ${song.rightsNote || 'Se muestran acordes y un fragmento con fines educativos.'}
+                  <div class="rights-notice">©️ <strong>Autoría:</strong> ${h(song.author)}. ${h(song.rightsNote || 'Se muestran acordes y un fragmento con fines educativos.')}
                     <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(song.youtubeQuery || song.title)}" target="_blank" rel="noopener">Escuchar la versión oficial ↗</a>
                   </div>` : ''}
               </div>
@@ -373,7 +379,7 @@ export class SongStudio {
               <div class="prog-stage-head">
                 <div>
                   <h3>🎶 Progresión de Acordes Interactiva</h3>
-                  <small>Cada color representa la nota raíz y su función armónica dentro de <b>${currentKey}</b></small>
+                  <small>Cada color representa la nota raíz y su función armónica dentro de <b>${h(currentKey)}</b></small>
                 </div>
                 <div class="prog-cta-btns">
                   <button id="ss-btn-play-prog" class="duo-btn ${this.isPlayingProg ? 'btn-orange' : 'btn-green'} btn-sm">
@@ -394,12 +400,12 @@ export class SongStudio {
                     <button
                       class="prog-3d-card ${isCurrent ? 'prog-card-active' : ''}"
                       data-progidx="${idx}"
-                      data-chord="${ch}"
+                      data-chord="${h(ch)}"
                       style="--p-bg:${col.bg}; --p-border:${col.border}; --p-txt:${col.text};"
                     >
                       <span class="prog-roman-pill" style="background:${fn.badgeColor}">${fn.roman}</span>
-                      <strong class="prog-chord-main">${this.notationMode === 'keyner' ? formatChordLabel(ch, 'keyner') : ch}</strong>
-                      <span class="prog-chord-es">${this.notationMode === 'keyner' ? ch : formatChordLabel(ch, 'latin')}</span>
+                      <strong class="prog-chord-main">${h(this.notationMode === 'keyner' ? formatChordLabel(ch, 'keyner') : ch)}</strong>
+                      <span class="prog-chord-es">${h(this.notationMode === 'keyner' ? ch : formatChordLabel(ch, 'latin'))}</span>
                       <small class="prog-role-txt">${fn.role.split('(')[0].trim()}</small>
                     </button>
                   `;
@@ -408,13 +414,13 @@ export class SongStudio {
 
               ${song.theoryNote ? `
                 <div class="harmonic-insight-banner">
-                  <span>🧠 <strong>Análisis Teórico-Práctico:</strong> ${song.theoryNote}</span>
+                  <span>🧠 <strong>Análisis Teórico-Práctico:</strong> ${h(song.theoryNote)}</span>
                 </div>
               ` : ''}
 
               ${song.keynerIntro ? `
                 <div class="harmonic-insight-banner" style="background:#EEF2FF;border-color:#C7D2FE;color:#3730A3;">
-                  <span>📕 <strong>Intro Numérica Libro Keyner:</strong> <code>${song.keynerIntro}</code></span>
+                  <span>📕 <strong>Intro Numérica Libro Keyner:</strong> <code>${h(song.keynerIntro)}</code></span>
                 </div>
               ` : ''}
 
@@ -441,7 +447,7 @@ export class SongStudio {
               <div class="lyrics-sheet">
                 ${parsedLines.map(line => {
                   if (line.type === 'empty') return `<div class="lyric-spacer"></div>`;
-                  if (line.type === 'header') return `<div class="lyric-section-tag">${line.text}</div>`;
+                  if (line.type === 'header') return `<div class="lyric-section-tag">${h(line.text)}</div>`;
                   return `
                     <div class="lyric-line-row ${line.type === 'chords_only' ? 'chords-only-row' : ''}">
                       ${line.segments.map(seg => {
@@ -453,11 +459,11 @@ export class SongStudio {
                             ${ch ? `
                               <button
                                 class="inline-chord-btn ${isHighlighted ? 'chord-lit' : ''}"
-                                data-inlinechord="${ch}"
-                                style="--c-bg:${col.bg}; --c-border:${col.border}; --c-txt:${col.text};"
-                              >${formatChordLabel(ch, this.notationMode === 'dual' ? 'american' : this.notationMode)}</button>
+                                data-inlinechord="${h(ch)}"
+                                style="--c-bg:${h(col.bg)}; --c-border:${h(col.border)}; --c-txt:${h(col.text)};"
+                              >${h(formatChordLabel(ch, this.notationMode === 'dual' ? 'american' : this.notationMode))}</button>
                             ` : `<span class="chord-empty-slot"></span>`}
-                            <span class="lyric-text-span">${seg.lyric || '&nbsp;'}</span>
+                            <span class="lyric-text-span">${seg.lyric ? h(seg.lyric) : '&nbsp;'}</span>
                           </span>
                         `;
                       }).join('')}
@@ -499,10 +505,10 @@ export class SongStudio {
                     return `
                       <button
                         class="palette-chord-btn ${ch === activeChord ? 'active' : ''}"
-                        data-palchord="${ch}"
+                        data-palchord="${h(ch)}"
                         style="--c-bg:${col.bg}; --c-border:${col.border}; --c-txt:${col.text};"
                       >
-                        ${formatChordLabel(ch, 'dual')}
+                        ${h(formatChordLabel(ch, 'dual'))}
                       </button>
                     `;
                   }).join('')}

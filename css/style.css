@@ -4892,3 +4892,76 @@ button, select, input {
   line-height: 1.4;
 }
 .rights-notice a { color: #B45309; font-weight: 800; margin-left: 4px; }
+
+/* ==================== MIS DISPOSITIVOS (SINCRONIZACIÓN) ==================== */
+.sync-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.sync-row .duo-input { flex: 1 1 240px; min-width: 0; }
+.sync-code {
+  display: block;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  border: 2px dashed var(--border-3d);
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  word-break: break-all;
+  user-select: all;
+}
+.sync-warning { margin-top: 6px; }
+
+/* ==================== CÍRCULO DE QUINTAS ==================== */
+.cof-page { display: flex; flex-direction: column; gap: 16px; }
+.cof-hero h1 { margin: 10px 0 6px; color: var(--ink-main); font-size: 1.6rem; }
+.cof-hero p { color: var(--ink-body); margin: 0; }
+.cof-layout { display: grid; grid-template-columns: minmax(280px, 440px) 1fr; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .cof-layout { grid-template-columns: 1fr; } }
+.cof-circle-card { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cof-svg { width: 100%; max-width: 420px; height: auto; user-select: none; }
+.cof-wedge path { stroke: #fff; stroke-width: 2; cursor: pointer; transition: fill .15s; }
+.cof-major path { fill: #E0F2FE; }
+.cof-minor path { fill: #EDE9FE; }
+.cof-wedge:hover path, .cof-wedge:focus path { fill: #FEF3C7; }
+.cof-wedge:focus { outline: none; }
+.cof-wedge:focus-visible path { stroke: var(--ink-main); stroke-width: 3; }
+.cof-wedge.cof-fam path { fill: #BBF7D0; }
+.cof-wedge.cof-sel path { fill: var(--duo-green); }
+.cof-wedge text { text-anchor: middle; dominant-baseline: middle; pointer-events: none; font-family: var(--font-sans); }
+.cof-txt-major { font-size: 17px; font-weight: 900; fill: var(--ink-main); }
+.cof-txt-sub { font-size: 9.5px; font-weight: 700; fill: var(--ink-muted); }
+.cof-txt-sig { font-size: 10px; font-weight: 800; fill: var(--ink-muted); }
+.cof-txt-minor { font-size: 12.5px; font-weight: 800; fill: #4C1D95; }
+.cof-wedge.cof-sel text { fill: #fff; }
+.cof-center { fill: var(--bg-card); stroke: var(--border-3d); stroke-width: 2; }
+.cof-center-key { text-anchor: middle; font: 900 26px var(--font-sans); fill: var(--ink-main); }
+.cof-center-sub { text-anchor: middle; font: 700 11px var(--font-sans); fill: var(--ink-muted); }
+.cof-panel h2 { margin: 8px 0; font-size: 1.25rem; color: var(--ink-main); }
+.cof-panel h2 small { color: var(--ink-muted); font-weight: 700; }
+.cof-panel h3 { margin: 16px 0 6px; font-size: 1rem; color: var(--ink-main); }
+.cof-panel p { color: var(--ink-body); line-height: 1.5; }
+.cof-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.cof-chord-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.cof-chord-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 4px; border-radius: var(--radius-md);
+  border: 2px solid var(--border-3d); border-bottom-width: 4px;
+  background: var(--bg-card); color: var(--ink-main); cursor: pointer; font-family: var(--font-sans);
+}
+.cof-chord-btn strong { font-size: 1.1rem; }
+.cof-chord-btn small { color: var(--ink-muted); font-weight: 700; }
+.cof-chord-btn.cof-chord-fam { background: #DCFCE7; border-color: #86EFAC; }
+.cof-chord-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+.cof-degree { font-size: .75rem; font-weight: 900; color: var(--duo-purple-dark); }
+.cof-diagrams { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.cof-prog-row { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.cof-prog-row .duo-btn { text-align: left; white-space: normal; }
+.cof-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.cof-card { position: relative; }
+.cof-card h3 { margin: 4px 0 6px; font-size: 1rem; color: var(--ink-main); padding-right: 26px; }
+.cof-card p { margin: 0; color: var(--ink-body); line-height: 1.5; font-size: .92rem; }
+.cof-card-num {
+  position: absolute; top: 10px; right: 12px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--duo-green); color: #fff; font-weight: 900; font-size: .8rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.cof-quiz-q { font-weight: 800; color: var(--ink-main); font-size: 1.05rem; }

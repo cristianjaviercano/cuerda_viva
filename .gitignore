@@ -46,3 +46,6 @@ yarn-error.log*
 # Base de datos local de usuarios (generada en tiempo de ejecución)
 data/users_db.json
 .env*
+data/compositions_db.json
+# Almacén local de perfiles y composiciones (modo sin Vercel Blob)
+data/store/

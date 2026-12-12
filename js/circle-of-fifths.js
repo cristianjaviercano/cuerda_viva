@@ -133,12 +133,17 @@ export function commonTones(a, b) {
 
 /** Notas MIDI de una tríada (para escucharla aunque no esté en la biblioteca de diagramas). */
 export function triadMidis(chord, octave = 3) {
-  const m = String(chord).match(/^([A-G](?:#|b)?)(m|dim)?$/);
+  const m = String(chord).match(/^([A-G](?:#|b)?)(maj7|m7|m|dim|7)?$/);
   if (!m) return [];
   const root = 12 * (octave + 1) + pitchClass(m[1]);
-  const third = m[2] === 'm' || m[2] === 'dim' ? 3 : 4;
-  const fifth = m[2] === 'dim' ? 6 : 7;
-  return [root, root + third, root + fifth, root + 12];
+  const q = m[2] || '';
+  const third = q === 'm' || q === 'm7' || q === 'dim' ? 3 : 4;
+  const fifth = q === 'dim' ? 6 : 7;
+  const notes = [root, root + third, root + fifth];
+  if (q === '7' || q === 'm7') notes.push(root + 10);
+  else if (q === 'maj7') notes.push(root + 11);
+  else notes.push(root + 12);
+  return notes;
 }
 
 /** Nombre equivalente con sostenidos (para buscar el diagrama en la biblioteca de acordes). */
@@ -154,13 +159,87 @@ export const PROGRESSIONS = [
   { id: 'I-IV-V-I', name: 'I – IV – V – I', degrees: [0, 3, 4, 0], why: 'Los tres vecinos del círculo: reposo, alejamiento, tensión y regreso. Base de alabanzas, vallenatos y rancheras.' },
   { id: 'ii-V-I', name: 'ii – V – I', degrees: [1, 4, 0], why: 'Avanza en sentido antihorario: cada acorde está una quinta arriba del siguiente. Es la cadencia más fuerte.' },
   { id: 'I-vi-IV-V', name: 'I – vi – IV – V', degrees: [0, 5, 3, 4], why: 'El "círculo" de la balada y la canción popular: tónica, su relativo menor, subdominante y dominante.' },
-  { id: 'vi-ii-V-I', name: 'vi – ii – V – I', degrees: [5, 1, 4, 0], why: 'Cadena de quintas descendentes (vuelta completa por el anillo interior hasta la tónica).' }
+  { id: 'iii-vi-ii-V-I', name: 'iii – vi – ii – V – I', degrees: [2, 5, 1, 4, 0], why: 'Giro (turnaround) que recorre el círculo por quintas descendentes antes de volver a la tónica; típico al final de una estrofa.' },
+  {
+    id: 'ii-bII7-I',
+    name: 'ii – ♭II7 – I (sustituto tritonal)',
+    why: 'El ♭II7 está en el lado opuesto del círculo respecto al V7 y comparte sus notas guía: el bajo baja por semitonos (avanzado).',
+    resolve: tonic => {
+      const sc = majorScale(tonic);
+      const flatII = flattenNote(sc[1]);
+      return [`${sc[1]}m`, `${flatII}7`, sc[0]];
+    }
+  }
 ];
 
+/** Baja medio tono una nota conservando su letra (D → Db, F# → F). */
+export function flattenNote(note) {
+  const { letter, acc } = parseNote(note);
+  if (acc.startsWith('#')) return letter + acc.slice(1);
+  return `${letter}${acc}b`;
+}
+
 export function progressionChords(tonic, progression) {
+  if (typeof progression.resolve === 'function') return progression.resolve(tonic);
   const chords = diatonicChords(tonic);
   return progression.degrees.map(d => chords[d].chord);
 }
+
+// ---------------------------------------------------------------------------
+// Según "Escalas, armaduras y tonalidades. El ciclo de quintas" (P. Fernández-Cid)
+// ---------------------------------------------------------------------------
+
+/** 15 armaduras: tónica mayor según tipo y número de alteraciones (0–7). */
+export const SHARP_KEYS = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'];
+export const FLAT_KEYS = ['C', 'F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Cb'];
+
+export function keyFromSignature(type, count) {
+  const n = Math.max(0, Math.min(7, Number(count) || 0));
+  const major = type === 'flats' ? FLAT_KEYS[n] : SHARP_KEYS[n];
+  return { major, minor: relativeMinor(major), signature: keySignature(major) };
+}
+
+/** Truco para reconocer la tonalidad desde la armadura. */
+export function signatureTrick(type, count) {
+  const n = Math.max(0, Math.min(7, Number(count) || 0));
+  if (n === 0) return 'Sin alteraciones: Do Mayor (o La menor).';
+  if (type === 'sharps') {
+    const last = SHARP_ORDER[n - 1];
+    return `El último sostenido es ${noteEs(last)}: medio tono arriba está la tónica, ${noteEs(SHARP_KEYS[n])} Mayor. En el reloj: ${n} sostenido(s) = las ${n} en punto.`;
+  }
+  if (n === 1) return 'Un solo bemol (Si♭) es Fa Mayor: se memoriza aparte.';
+  return `El penúltimo bemol es ${noteEs(FLAT_ORDER[n - 2])}: esa es la tónica, ${noteEs(FLAT_KEYS[n])} Mayor. En el reloj: ${n} bemoles = las ${12 - n} en punto.`;
+}
+
+/** Relativa mayor de una tonalidad menor: una tercera menor arriba (misma armadura). */
+export function relativeMajor(minorChord) {
+  const root = String(minorChord).replace(/m$/, '');
+  const { letter, pc } = parseNote(root);
+  const L = LETTERS[(LETTERS.indexOf(letter) + 2) % 7];
+  let diff = (((pc + 3) - LETTER_PC[L]) % 12 + 12) % 12;
+  if (diff > 6) diff -= 12;
+  return L + (diff > 0 ? '#'.repeat(diff) : 'b'.repeat(-diff));
+}
+
+/** Los 7 grados de una tonalidad ocupan posiciones contiguas: IV I V ii vi iii vii°. */
+export function scaleArc(tonic) {
+  const i = circleIndex(tonic);
+  const labels = ['IV', 'I', 'V', 'II', 'VI', 'III', 'VII'];
+  return labels.map((degree, k) => ({ degree, index: (i - 1 + k + 12) % 12 }));
+}
+
+/** La tonalidad opuesta (a un tritono) es la más alejada: comparte menos notas. */
+export function tritoneKey(tonic) {
+  return CIRCLE_MAJORS[(circleIndex(tonic) + 6) % 12];
+}
+
+/** Pasos del método "aprende a pintar el ciclo". */
+export const DRAW_STEPS = [
+  { title: '1. Las siete naturales', text: 'Escribe Fa, Do, Sol, Re, La, Mi, Si: Do arriba ("a las doce"), Fa a su izquierda y el resto hacia la derecha, como las horas del reloj.', reveal: ['F', 'C', 'G', 'D', 'A', 'E', 'B'], minors: false },
+  { title: '2. Los bemoles, al revés', text: 'Rellena el hueco de la izquierda con la misma serie al revés y con bemol: Si♭, Mi♭, La♭, Re♭, Sol♭. (Do♭ y Fa♭ ya no caben).', reveal: ['F', 'C', 'G', 'D', 'A', 'E', 'B', 'Bb', 'Eb', 'Ab', 'Db', 'F#'], minors: false },
+  { title: '3. Las enarmonías', text: 'Abajo coinciden dos nombres para el mismo sonido: Si = Do♭, Fa♯ = Sol♭ y Re♭ = Do♯. Por eso hay 15 armaduras pero solo 12 tonalidades.', reveal: 'all', minors: false },
+  { title: '4. Las menores: tres horas', text: 'La relativa menor está "tres horas" más adelante: Do Mayor → La menor. Gira el anillo interior para que La quede bajo Do y escríbelas con minúscula.', reveal: 'all', minors: true }
+];
 
 /** Tonalidades cómodas en guitarra con acordes abiertos (sin cejilla en I, IV y V). */
 export const GUITAR_FRIENDLY = ['C', 'G', 'D', 'A', 'E'];
@@ -186,7 +265,7 @@ export function makeCircleQuestion(rng = Math.random) {
   const pick = arr => arr[Math.floor(rng() * arr.length)];
   const key = pick(CIRCLE_MAJORS);
   const sig = keySignature(key);
-  const kinds = ['signature', 'relative', 'dominant', 'subdominant'];
+  const kinds = ['signature', 'relative', 'dominant', 'subdominant', 'fromSignature', 'minorSignature'];
   const kind = pick(kinds);
   const distract = (correct, pool) => {
     const opts = new Set([correct]);
@@ -197,6 +276,19 @@ export function makeCircleQuestion(rng = Math.random) {
     const label = sig.count === 0 ? 'Ninguna alteración' : `${sig.count} ${sig.type === 'sharps' ? 'sostenido(s)' : 'bemol(es)'}`;
     const pool = ['Ninguna alteración', ...[1, 2, 3, 4, 5].flatMap(n => [`${n} sostenido(s)`, `${n} bemol(es)`])];
     return { kind, key, prompt: `¿Qué armadura tiene ${noteEs(key)} Mayor?`, answer: label, options: distract(label, pool) };
+  }
+  if (kind === 'fromSignature') {
+    const type = rng() < 0.5 ? 'sharps' : 'flats';
+    const n = 1 + Math.floor(rng() * 6);
+    const ans = keyFromSignature(type, n).major;
+    const pool = [...SHARP_KEYS.slice(1, 7), ...FLAT_KEYS.slice(1, 7)];
+    return { kind, key: ans, prompt: `¿Qué tonalidad mayor tiene ${n} ${type === 'sharps' ? 'sostenido(s)' : 'bemol(es)'}?`, answer: ans, options: distract(ans, pool) };
+  }
+  if (kind === 'minorSignature') {
+    const minor = relativeMinor(key);
+    const label = sig.count === 0 ? 'Ninguna alteración' : `${sig.count} ${sig.type === 'sharps' ? 'sostenido(s)' : 'bemol(es)'}`;
+    const pool = ['Ninguna alteración', ...[1, 2, 3, 4, 5].flatMap(n => [`${n} sostenido(s)`, `${n} bemol(es)`])];
+    return { kind, key, prompt: `¿Qué armadura tiene ${noteEs(minor.slice(0, -1))} menor? (pista: sube 3 semitonos)`, answer: label, options: distract(label, pool) };
   }
   if (kind === 'relative') {
     const ans = relativeMinor(key);

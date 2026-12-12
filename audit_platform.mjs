@@ -83,9 +83,15 @@ import {
   capoFret,
   bestCapoShape,
   triadMidis,
-  makeCircleQuestion
+  makeCircleQuestion,
+  keyFromSignature,
+  signatureTrick,
+  relativeMajor,
+  scaleArc,
+  tritoneKey,
+  DRAW_STEPS
 } from './js/circle-of-fifths.js';
-import { CIRCLE_THEORY_CARDS } from './js/circle-view.js';
+import { CIRCLE_THEORY_CARDS, CIRCLE_SOURCE } from './js/circle-view.js';
 import { BOOKS, CONTRIBUTIONS, COPYRIGHT, groupWorksByAuthor, normalizeAuthor, renderCreditsHTML } from './js/credits.js';
 import {
   OnsetDetector,
@@ -1209,8 +1215,30 @@ async function runAudit() {
     }
   }
   assert(true, 'Las preguntas de práctica tienen 4 opciones únicas e incluyen la respuesta correcta (60 generadas)');
-  assert(CIRCLE_THEORY_CARDS.length >= 8 && CIRCLE_THEORY_CARDS.every(c => countWords(c.body) <= 60), 'Teoría del círculo: 8 tarjetas de una idea (≤ 60 palabras)');
+  assert(CIRCLE_THEORY_CARDS.length >= 15 && CIRCLE_THEORY_CARDS.every(c => countWords(c.body) <= 60), `Teoría del círculo: ${CIRCLE_THEORY_CARDS.length} tarjetas de una idea (≤ 60 palabras)`);
   assert(/data-nav="circle"/.test(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8')) && /CircleOfFifthsView/.test(appSrc), 'El círculo de quintas es una sección propia en la navegación');
+
+  // 17.b Contenido basado en «El ciclo de quintas» (P. Fernández-Cid)
+  const SIG15 = { sharps: ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'], flats: ['C', 'F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Cb'] };
+  for (const type of ['sharps', 'flats']) {
+    for (let n = 0; n <= 7; n++) {
+      const r = keyFromSignature(type, n);
+      if (r.major !== SIG15[type][n] || r.signature.count !== n) assert(false, `keyFromSignature(${type}, ${n}) incorrecto`);
+    }
+  }
+  assert(true, 'Las 15 armaduras (0–7 sostenidos y 0–7 bemoles) dan su tonalidad mayor correcta, incluidas Do#, Solb y Dob');
+  assert(keyFromSignature('flats', 3).minor === 'Cm' && keyFromSignature('sharps', 4).minor === 'C#m', 'Cada armadura indica también su relativa menor');
+  assert(/Re Mayor/.test(signatureTrick('sharps', 2)) && /Mib Mayor/.test(signatureTrick('flats', 3)) && /Fa Mayor/.test(signatureTrick('flats', 1)),
+    'Trucos: último sostenido + semitono; penúltimo bemol; un bemol = Fa Mayor');
+  assert(relativeMajor('C#m') === 'E' && relativeMajor('Gm') === 'Bb' && relativeMajor('D#m') === 'F#', 'Armadura menor: relativa mayor a tres semitonos (Do#m → Mi)');
+  assert(scaleArc('C').map(a => a.index).join(',') === '11,0,1,2,3,4,5' && scaleArc('C').map(a => a.degree).join(' ') === 'IV I V II VI III VII',
+    'Los 7 grados de una tonalidad ocupan posiciones contiguas (IV I V II VI III VII)');
+  assert(tritoneKey('C') === 'F#' && tritoneKey('G') === 'Db', 'La tonalidad opuesta del círculo está a un tritono');
+  assert(progressionChords('C', PROGRESSIONS.find(p => p.id === 'ii-bII7-I')).join(' ') === 'Dm Db7 C' && progressionChords('C', PROGRESSIONS.find(p => p.id === 'iii-vi-ii-V-I')).join(' ') === 'Em Am Dm G C',
+    'Progresiones nuevas: iii–vi–ii–V–I y sustituto tritonal ii–♭II7–I');
+  assert(triadMidis('Db7').map(m => m % 12).join(',') === '1,5,8,11' && triadMidis('Cmaj7').map(m => m % 12).join(',') === '0,4,7,11', 'Acordes de séptima para escuchar (dominante y mayor 7)');
+  assert(DRAW_STEPS.length === 4 && DRAW_STEPS[0].reveal.join(' ') === 'F C G D A E B' && DRAW_STEPS[3].minors, 'Método para dibujar el círculo en 4 pasos (Fa-Do-Sol-Re-La-Mi-Si → bemoles → enarmonías → menores)');
+  assert(CIRCLE_SOURCE.author === 'Pablo Fernández-Cid' && BOOKS.some(b => /ciclo de quintas/i.test(b.title)), 'La fuente del círculo de quintas está acreditada en la sección y en Créditos');
 
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);

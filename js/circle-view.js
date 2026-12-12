@@ -24,8 +24,21 @@ import {
   progressionChords,
   GUITAR_FRIENDLY,
   bestCapoShape,
-  makeCircleQuestion
+  makeCircleQuestion,
+  keyFromSignature,
+  signatureTrick,
+  scaleArc,
+  tritoneKey,
+  circleIndex,
+  DRAW_STEPS
 } from './circle-of-fifths.js';
+
+export const CIRCLE_SOURCE = {
+  title: 'Escalas, armaduras y tonalidades. El ciclo de quintas',
+  author: 'Pablo Fernández-Cid',
+  year: 2011,
+  url: 'https://cicloquintas.es'
+};
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const accLabel = n => String(n).replace(/#/g, '♯').replace(/b$/, '♭').replace(/b(m|dim)/, '♭$1');
@@ -40,6 +53,13 @@ export const CIRCLE_THEORY_CARDS = [
   { title: 'Relativos menores', body: 'En el anillo interior está la relativa menor de cada tonalidad: comparte la misma armadura y las mismas notas. Se encuentra bajando tres semitonos desde la tónica mayor: Do → La menor, Sol → Mi menor, Re → Si menor.' },
   { title: 'La familia de acordes vecinos', body: 'La tonalidad elegida, su vecina de la derecha (dominante, V) y la de la izquierda (subdominante, IV), más sus tres relativas menores (vi, iii y ii), son los seis acordes principales de la tonalidad. Casi todas las canciones populares usan esa porción del círculo.' },
   { title: 'Progresiones que giran en el círculo', body: 'Moverse en sentido antihorario produce resoluciones fuertes: ii → V → I (Rem → Sol → Do). Las cadenas largas, como vi → ii → V → I, recorren el círculo paso a paso. Por eso los dominantes secundarios (Si7 antes de Mim) suenan tan naturales.' },
+  { title: 'El reloj de las armaduras', body: 'Piensa el círculo como un reloj con Do a las doce. Tres sostenidos: ve a las tres en punto (La Mayor). Tres bemoles: retrocede tres horas, a las nueve (Mi♭ Mayor). Con práctica, la armadura te dice la tonalidad al instante.' },
+  { title: 'Qué nota se altera en cada paso', body: 'Al avanzar en sentido horario, el nuevo sostenido cae sobre el grado IV de la tonalidad anterior (Do → Sol: Fa se vuelve Fa♯). Al avanzar en sentido antihorario, el nuevo bemol cae sobre el grado VII (Do → Fa: Si se vuelve Si♭). Por eso vecinas difieren en una sola nota.' },
+  { title: 'Los 7 grados quedan juntos', body: 'Las siete notas de cualquier escala mayor ocupan siete posiciones seguidas del círculo: IV, I, V, II, VI, III y VII. Gira el círculo para poner la tónica arriba y lee sus notas en orden. Activa "Ver los 7 grados" para comprobarlo.' },
+  { title: '15 armaduras, 12 tonalidades', body: 'Hay una armadura sin alteraciones, siete con sostenidos y siete con bemoles: 15 en total. Pero abajo del círculo tres pares suenan igual (Si = Do♭, Fa♯ = Sol♭, Do♯ = Re♭), así que solo existen 12 tonalidades mayores distintas.' },
+  { title: 'Armaduras de las tonalidades menores', body: 'Una tonalidad menor usa la misma armadura que su relativa mayor, que está tres semitonos arriba. Do♯ menor: sube tres semitonos y llegas a Mi Mayor, así que tiene cuatro sostenidos (Fa, Do, Sol, Re).' },
+  { title: 'El tritono: el opuesto del círculo', body: 'La tonalidad más alejada de cualquier otra está justo enfrente: de Do Mayor, Fa♯ Mayor. La distancia entre ambas es un tritono, la mitad exacta de la octava. Son las que menos notas comparten.' },
+  { title: 'Sustituto tritonal (avanzado)', body: 'El acorde opuesto al V7 en el círculo, el ♭II7, comparte sus notas guía (la 3ª y la 7ª intercambiadas). Por eso ii – V – I puede tocarse como ii – ♭II7 – I: el bajo desciende por semitonos (Rem – Re♭7 – Do), muy usado en jazz y bolero.' },
   { title: 'Aplicación en guitarra', body: 'Las tonalidades más cómodas con acordes abiertos son Do, Sol, Re, La y Mi: están juntas en el círculo. Para otra tonalidad usa capotraste: toca las formas de una tonalidad cercana y sube el capo los trastes que falten. Ejemplo: Si♭ = formas de La con capo en el traste 1.' }
 ];
 
@@ -50,6 +70,9 @@ export class CircleOfFifthsView {
     this.selected = 'C';
     this.showMinor = false;
     this.quiz = { question: null, answered: false, correct: 0, total: 0 };
+    this.showArc = false;
+    this.drawStep = null;
+    this.sigTool = { type: 'sharps', count: 3 };
     this.timers = [];
   }
 
@@ -85,6 +108,10 @@ export class CircleOfFifthsView {
     const nb = neighbors(this.selected);
     const famIdx = new Set([nb.I, nb.IV, nb.V].map(n => CIRCLE_MAJORS.findIndex(k => majorScale(k).join() === majorScale(n).join())));
     const selIdx = CIRCLE_MAJORS.indexOf(this.selected);
+    const step = this.drawStep !== null ? DRAW_STEPS[this.drawStep] : null;
+    const revealed = step && step.reveal !== 'all' ? new Set(step.reveal) : null;
+    const arc = this.showArc && !step ? new Map(scaleArc(this.selected).map(a => [a.index, a.degree])) : null;
+    const tritoneIdx = this.showArc && !step ? circleIndex(tritoneKey(this.selected)) : -1;
     const parts = [];
     CIRCLE_MAJORS.forEach((key, i) => {
       const a0 = ((i * 30) - 105) * Math.PI / 180;
@@ -94,8 +121,17 @@ export class CircleOfFifthsView {
       const minor = relativeMinor(key);
       const isSel = i === selIdx;
       const inFam = famIdx.has(i);
-      const outerCls = isSel ? 'cof-sel' : inFam ? 'cof-fam' : '';
-      const innerCls = isSel ? (this.showMinor ? 'cof-sel' : 'cof-fam') : inFam ? 'cof-fam' : '';
+      const hiddenOuter = revealed && !revealed.has(key);
+      const hiddenInner = step ? !step.minors : false;
+      const outerCls = step
+        ? (hiddenOuter ? 'cof-hidden' : 'cof-drawn')
+        : arc ? (isSel ? 'cof-sel' : arc.has(i) ? 'cof-arc' : i === tritoneIdx ? 'cof-tritone' : '')
+          : isSel ? 'cof-sel' : inFam ? 'cof-fam' : '';
+      const innerCls = step
+        ? (hiddenInner ? 'cof-hidden' : 'cof-drawn')
+        : isSel ? (this.showMinor ? 'cof-sel' : 'cof-fam') : (!arc && inFam) ? 'cof-fam' : '';
+      const subTxt = arc && arc.has(i) ? arc.get(i) : i === tritoneIdx ? '⇔' : noteEs(key).replace('#', '♯').replace(/b$/, '♭');
+      const showEnh = step && this.drawStep >= 2 && ENHARMONIC_MAJORS[key];
       const lx = r => (cx + r * Math.cos(mid)).toFixed(1);
       const ly = r => (cy + r * Math.sin(mid)).toFixed(1);
       const enh = ENHARMONIC_MAJORS[key] ? ` / ${noteEs(ENHARMONIC_MAJORS[key])}` : '';
@@ -105,7 +141,7 @@ export class CircleOfFifthsView {
            aria-label="${esc(`${noteEs(key)} Mayor${enh}, ${sig.count ? `${sig.count} ${sig.type === 'sharps' ? 'sostenidos' : 'bemoles'}` : 'sin alteraciones'}`)}">
           <path d="${this._wedgePath(cx, cy, 122, 188, a0, a1)}"></path>
           <text x="${lx(162)}" y="${ly(162)}" class="cof-txt-major">${esc(accLabel(key))}</text>
-          <text x="${lx(141)}" y="${ly(141)}" class="cof-txt-sub">${esc(noteEs(key).replace('#', '♯').replace(/b$/, '♭'))}</text>
+          <text x="${lx(141)}" y="${ly(141)}" class="cof-txt-sub ${arc && arc.has(i) ? 'cof-txt-degree' : ''}">${esc(showEnh ? `= ${accLabel(ENHARMONIC_MAJORS[key])}` : subTxt)}</text>
           <text x="${lx(198)}" y="${ly(198)}" class="cof-txt-sig">${esc(sigTxt)}</text>
         </g>
         <g class="cof-wedge cof-minor ${innerCls}" role="button" tabindex="0" data-cof-key="${esc(key)}" data-cof-minor="1"
@@ -154,6 +190,8 @@ export class CircleOfFifthsView {
         <p><strong>Armadura:</strong> ${esc(sigText)}.
           <small class="muted-hint">${sig.type === 'flats' ? `Orden de bemoles: ${FLAT_MNEMONIC}` : `Orden de sostenidos: ${SHARP_MNEMONIC}`}</small></p>
         <p><strong>Escala:</strong> ${majorScale(key).map(n => esc(noteEs(n))).join(' · ')}</p>
+        <p><strong>Tonalidad más alejada (a un tritono):</strong> ${esc(noteEs(tritoneKey(key)))} Mayor.
+          <label class="drill-toggle cof-inline-toggle"><input type="checkbox" id="cof-arc-toggle" ${this.showArc ? 'checked' : ''}> Ver los 7 grados en el círculo</label></p>
 
         <h3>Acordes de la tonalidad</h3>
         <div class="cof-chord-row">
@@ -181,6 +219,50 @@ export class CircleOfFifthsView {
           : capo
             ? `🎚️ Usa las formas de <strong>${esc(noteEs(capo.shape))} Mayor</strong> con el capotraste en el <strong>traste ${capo.fret}</strong> para sonar en ${esc(noteEs(key))} Mayor sin cejilla.`
             : 'Esta tonalidad requiere cejilla o capotraste alto.'}</p>
+      </div>`;
+  }
+
+  // ---------------- Armadura → tonalidad ----------------
+  _renderSignatureTool() {
+    const { type, count } = this.sigTool;
+    const res = keyFromSignature(type, count);
+    return `
+      <div class="duo-card cof-tool" id="cof-sig-tool">
+        <h3>🔎 ¿Qué tonalidad tiene esta armadura?</h3>
+        <div class="cof-tool-row" role="group" aria-label="Tipo de alteración">
+          <button class="mini-pill ${type === 'sharps' ? 'active' : ''}" data-sig-type="sharps">♯ Sostenidos</button>
+          <button class="mini-pill ${type === 'flats' ? 'active' : ''}" data-sig-type="flats">♭ Bemoles</button>
+        </div>
+        <div class="cof-tool-row" role="group" aria-label="Número de alteraciones">
+          ${[0, 1, 2, 3, 4, 5, 6, 7].map(n => `<button class="mini-pill ${n === count ? 'active' : ''}" data-sig-count="${n}">${n}</button>`).join('')}
+        </div>
+        <p class="cof-tool-result"><strong>${esc(noteEs(res.major))} Mayor</strong> (${esc(accLabel(res.major))}) · relativa: <strong>${esc(noteEs(res.minor.slice(0, -1)))} menor</strong> (${esc(accLabel(res.minor))})</p>
+        ${res.signature.count ? `<p class="muted-hint">Alteraciones: ${res.signature.accidentals.map(n => esc(noteEs(n))).join(', ')}</p>` : ''}
+        <p>💡 ${esc(signatureTrick(type, count))}</p>
+        <button class="duo-btn btn-blue btn-sm" id="cof-sig-show">⭕ Ver en el círculo</button>
+      </div>`;
+  }
+
+  // ---------------- Aprende a pintar el ciclo ----------------
+  _renderDrawTool() {
+    const i = this.drawStep;
+    return `
+      <div class="duo-card cof-tool" id="cof-draw-tool">
+        <h3>🖌️ Aprende a dibujar el círculo</h3>
+        ${i === null ? `
+          <p>Basta memorizar una serie: <strong>Fa, Do, Sol, Re, La, Mi, Si</strong>. Con ella dibujas todo el círculo en cuatro pasos.</p>
+          <button class="duo-btn btn-green btn-sm" data-draw-go="0">▶ Empezar</button>
+        ` : `
+          <p class="cof-step-title"><strong>${esc(DRAW_STEPS[i].title)}</strong></p>
+          <p>${esc(DRAW_STEPS[i].text)}</p>
+          <div class="cof-tool-row">
+            <button class="duo-btn btn-outline btn-sm" data-draw-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Anterior</button>
+            ${i < DRAW_STEPS.length - 1
+              ? `<button class="duo-btn btn-green btn-sm" data-draw-go="${i + 1}">Siguiente →</button>`
+              : '<button class="duo-btn btn-green btn-sm" data-draw-go="end">✅ Terminar</button>'}
+          </div>
+          <p class="muted-hint">Mira el círculo: se completa en cada paso.</p>
+        `}
       </div>`;
   }
 
@@ -231,6 +313,10 @@ export class CircleOfFifthsView {
           </div>
           ${this._renderKeyPanel()}
         </div>
+        <div class="cof-tools">
+          ${this._renderDrawTool()}
+          ${this._renderSignatureTool()}
+        </div>
         <div class="cof-cards">
           ${CIRCLE_THEORY_CARDS.map((c, i) => `
             <article class="duo-card cof-card">
@@ -240,11 +326,13 @@ export class CircleOfFifthsView {
             </article>`).join('')}
         </div>
         ${this._renderQuiz()}
+        <p class="muted-hint cof-source">Fuente principal de esta sección: «${esc(CIRCLE_SOURCE.title)}», ${esc(CIRCLE_SOURCE.author)} (${CIRCLE_SOURCE.year}), <a href="${esc(CIRCLE_SOURCE.url)}" target="_blank" rel="noopener">cicloquintas.es</a>. Su autor autoriza la libre difusión de sus apuntes; aquí se resumen con nuestras palabras.</p>
       </div>`;
     this._bind();
   }
 
   _select(key, minor) {
+    this.drawStep = null;
     this.selected = key;
     this.showMinor = Boolean(minor);
     this.render();
@@ -261,6 +349,22 @@ export class CircleOfFifthsView {
       });
     });
     c.querySelector('#cof-minor-toggle')?.addEventListener('change', e => { this.showMinor = e.target.checked; this.render(); });
+    c.querySelector('#cof-arc-toggle')?.addEventListener('change', e => { this.showArc = e.target.checked; this.drawStep = null; this.render(); });
+    c.querySelectorAll('[data-sig-type]').forEach(b => b.addEventListener('click', () => { this.sigTool.type = b.dataset.sigType; this.render(); }));
+    c.querySelectorAll('[data-sig-count]').forEach(b => b.addEventListener('click', () => { this.sigTool.count = Number(b.dataset.sigCount); this.render(); }));
+    c.querySelector('#cof-sig-show')?.addEventListener('click', () => {
+      const { major } = keyFromSignature(this.sigTool.type, this.sigTool.count);
+      this.drawStep = null;
+      this._select(CIRCLE_MAJORS[circleIndex(major)], false);
+      c.querySelector('.cof-circle-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    c.querySelectorAll('[data-draw-go]').forEach(b => b.addEventListener('click', () => {
+      const go = b.dataset.drawGo;
+      this.drawStep = go === 'end' ? null : Math.max(0, Math.min(DRAW_STEPS.length - 1, Number(go)));
+      this.showArc = false;
+      this.render();
+      if (this.drawStep !== null) c.querySelector('.cof-circle-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
     c.querySelectorAll('[data-cof-chord]').forEach(btn => btn.addEventListener('click', () => this.playChord(btn.dataset.cofChord)));
     c.querySelectorAll('[data-cof-prog]').forEach(btn => btn.addEventListener('click', () => {
       const p = PROGRESSIONS.find(x => x.id === btn.dataset.cofProg);

@@ -4965,3 +4965,18 @@ button, select, input {
   display: flex; align-items: center; justify-content: center;
 }
 .cof-quiz-q { font-weight: 800; color: var(--ink-main); font-size: 1.05rem; }
+.cof-wedge.cof-hidden path { fill: #F1F5F9; stroke-dasharray: 3 3; stroke: var(--border-3d); }
+.cof-wedge.cof-hidden text { fill: transparent; }
+.cof-wedge.cof-drawn path { fill: #FEF9C3; }
+.cof-wedge.cof-arc path { fill: #BAE6FD; }
+.cof-wedge.cof-tritone path { fill: #FEE2E2; stroke: var(--duo-red); stroke-dasharray: 4 3; }
+.cof-txt-degree { font-weight: 900; fill: #075985; font-size: 11px; }
+.cof-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.cof-tool h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink-main); }
+.cof-tool p { color: var(--ink-body); line-height: 1.5; }
+.cof-tool-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.cof-tool-result { font-size: 1.05rem; }
+.cof-step-title { margin-bottom: 0; }
+.cof-inline-toggle { display: inline-flex; margin-left: 8px; }
+.cof-source { text-align: center; }
+.cof-source a { color: var(--duo-blue-dark); }

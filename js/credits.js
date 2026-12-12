@@ -58,6 +58,11 @@ export const BOOKS = [
     use: 'Ejercicio cromático "La Arañita" (1-2-3-4) e independencia de dedos.'
   },
   {
+    title: 'Escalas, armaduras y tonalidades. El ciclo de quintas',
+    author: 'Pablo Fernández-Cid (cicloquintas.es, 2011)',
+    use: 'Construcción del ciclo de quintas, armaduras, identificación de tonalidades, progresiones y sustituto tritonal (sección Círculo de Quintas). El autor autoriza su libre difusión.'
+  },
+  {
     title: 'Curso Completo para Aprender a Tocar la Guitarra',
     author: 'Autor no identificado en el documento',
     use: 'Consulta general de acordes y técnica básica.'

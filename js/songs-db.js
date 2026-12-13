@@ -998,6 +998,39 @@ una yegua muy blanquita y una buena [Am]suegra.
 Me dejó una [E7]chiva, una burra negra, una yegua blanca y una buena [Am]suegra;
 me dejó cosa muy [E7]buena, cosa muy bo[Am]nita.`
   },
+
+  {
+    id: 'col_cuando_escuches_este_vals',
+    title: 'Cuando Escuches Este Vals',
+    author: 'Tradicional · popular mexicana (Libro Keyner Ramírez p.21)',
+    category: 'popular',
+    occasion: 'Serenata',
+    sourceMethod: 'keyner',
+    liturgicalType: 'Vals',
+    key: 'G',
+    rhythmId: 'vals',
+    bpm: 96,
+    difficulty: 1,
+    featured: true,
+    keynerIntro: '23-22-23-10-23-20-21 · 12-12-13-15-13-12-13 · 17-17-17-18-17-13-15 · 15-13-12 · 13 · 12-10-23 (BIS) (Cód. Keyner)',
+    youtubeQuery: 'cuando escuches este vals guitarra acordes',
+    theoryNote: 'Vals de dos acordes en las estrofas: SOL+ (G, tónica) y 5ª de Sol (D7, dominante). El estribillo añade DO+ (C, subdominante): I – IV – V7 completos. Ideal para el BUM-chas-chas en 3/4. Activa la notación "Método Keyner" para ver SOL+, 5ª DE SOL y DO+.',
+    progressionLoop: ['G', 'D7', 'G', 'C', 'G', 'D7', 'G'],
+    content: `ESTROFA 1
+[G]Cuando escuches este [D7]vals... has un recuerdo de [G]mí...
+Piensa en los besos de a[D7]mor... que me diste y que te [G]di...
+Y si alguien quiere ro[D7]bar... tu divino cora[G]zón...
+Dile que mi alma es de [D7]ti... y la tuya... tengo [G]yo.
+
+ESTROFA 2
+Cómo qu[D7]ieres... ángel mío... que te olvide si eres mi ilu[G]sión...
+Si en el cielo, en la tierra y el [D7]mar... en la tumba estaremos los [G]dos...
+Cómo qu[D7]ieres... ángel mío... que te olvide si eres mi ilu[G]sión...
+
+ESTRIBILLO (BIS)
+Si mi [C]vida... solo es [G]tuya... y tu[D7]yo es mi cora[G]zón...
+Si mi [C]vida... solo es [G]tuya... y tu[D7]yo es mi cora[G]zón...`
+  },
   // ==========================================================================
   // CANCIONES PARA TODOS (DOMINIO PÚBLICO / TRADICIONALES)
   // Repertorio que todo guitarrista debería saber tocar en una reunión.

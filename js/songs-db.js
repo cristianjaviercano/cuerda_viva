@@ -783,28 +783,35 @@ tu [E7]suelo es una oración y es un canto de la [A]vida.`
   {
     id: 'col_carmen_de_bolivar',
     title: 'Carmen de Bolívar',
-    author: 'Lucho Bermúdez',
+    author: 'Lucho Bermúdez (Libro Keyner Ramírez p.41)',
     category: 'vallenato',
+    sourceMethod: 'keyner',
     liturgicalType: 'Porro Colombiano',
-    key: 'Dm',
+    key: 'A',
     rhythmId: 'porro_colombiano',
     bpm: 108,
-    difficulty: 2,
+    difficulty: 1,
     featured: true,
+    linkedTabId: 'tab_keyner_carmen_bolivar',
+    keynerIntro: '22-22-23-10 · 24-10-12-10 · 24-10-24-10 · 12-10 · 24-10-24-10-24-10-10-12-23 · 52-42-31-23 · 22-20 · 52-42-31-23 · 22-20 · 52-42-31-10-10-10-12-10-22-32 (BIS) (Cód. Keyner)',
     youtubeQuery: 'carmen de bolivar guitarra acordes porro tutorial',
-    theoryNote: 'El porro más emblemático de Colombia. Igual que en Colombia Tierra Querida, arranca en Re Menor (Dm - Gm - A7) y estalla de sol en Re Mayor (D - A7 - G - D) en el estribillo.',
-    progressionLoop: ['Dm', 'A7', 'Dm', 'Gm', 'D', 'A7', 'G', 'D'],
-    content: `ESTROFA (En Re Menor)
-[Dm]Carmen querida, tierra de a[A7]mores,
-hay luz y en[Gm]sueños bajo tu [Dm]cielo;
-y primavera [D7]siempre en tu [Gm]suelo,
-bajo tus [Dm]soles [A7]llenos de ar[Dm]dores.
+    theoryNote: 'El porro más emblemático de Colombia (Lucho Bermúdez, nacido en El Carmen de Bolívar en 1912) en el arreglo de Keyner Ramírez: solo dos acordes, LA+ (A, tónica) y 5ª de La (E7, dominante). Ideal para dominar el rasgueo de porro sin preocuparte por los cambios. Toca la introducción en la TAB vinculada.',
+    progressionLoop: ['A', 'E7', 'A', 'E7', 'A'],
+    content: `ESTROFA 1
+Carmen [A]querida tierra de amores, hay luz y ensueño bajo tu [E7]cielo...
+Y primavera siempre en tu suelo, bajo tus soles llenos de ar[A]dores...
+Como las mieles que dan tus cañas, tienen tus hembras los labios [E7]rojos...
+Toda la fiebre de tus montañas, las llevan ellas dentro de los [A]ojos.
 
-CORO (Estallido Festivo en Re Mayor)
-¡Tierra de pla[D]ceres, de luz y ale[A7]gría,
-de lindas mu[Em]jeres, [A7]Carmen tierra [D]mía!
-¡Tierra de pla[D7]ceres, de luz y ale[G]gría,
-de lindas mu[D]jeres, [A7]Carmen tierra [D]mía!`
+ESTRIBILLO (BIS)
+Tierra de pla[E7]ceres... de luz y ale[A]gría...
+De lindas mu[E7]jeres... Carmen tierra [A]mía...
+
+ESTROFA 2
+Llega la [A]fiesta de la Patrona, ahí va la chica guapa y mo[E7]rena...
+El toro criollo salta a la arena... y el más cobarde se enguape[A]tona...
+Baila la gente y a manantiales, corren los besos y los li[E7]cores...
+Y unos ojazos ensoñadores, nos asesinan como pu[A]ñales...`
   },
 
   // ==========================================================================

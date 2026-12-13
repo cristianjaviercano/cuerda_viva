@@ -1038,6 +1038,47 @@ ESTRIBILLO (BIS)
 Si mi [C]vida... solo es [G]tuya... y tu[D7]yo es mi cora[G]zón...
 Si mi [C]vida... solo es [G]tuya... y tu[D7]yo es mi cora[G]zón...`
   },
+
+  {
+    id: 'col_a_la_nanita_nana',
+    title: 'A la Nanita Nana',
+    author: 'Tradicional española · atribuida a José Ramón Gomis (1904) (Libro Keyner Ramírez)',
+    category: 'popular',
+    occasion: 'Navidad',
+    sourceMethod: 'keyner',
+    liturgicalType: 'Villancico · Vals',
+    key: 'Am',
+    rhythmId: 'vals',
+    bpm: 88,
+    difficulty: 2,
+    featured: true,
+    keynerIntro: '32 · 32-20-21-23-10 · 10 · 10-11-23-10 · 10 · 10-11-23-15 · 10 · 23 · 10-11-13-11-10 · 21 · 23-10-21-23 · 20 · 21-23-20-21 · 32 (BIS) (Cód. Keyner)',
+    youtubeQuery: 'a la nanita nana guitarra acordes villancico',
+    theoryNote: 'Villancico de cuna en 3/4. La estrofa está en La menor (LA- = Am, RE- = Dm, 5ª de La = E7) y la parte de "Fuentecilla" pasa a su homónimo La Mayor (LA+ = A): misma dominante E7 para ambos modos. Activa la notación "Método Keyner" para ver LA-, LA+, RE- y 5LA.',
+    progressionLoop: ['Am', 'Dm', 'Am', 'E7', 'Am', 'A', 'E7', 'A', 'Dm', 'A', 'E7', 'A'],
+    content: `ESTROFA 1 (La menor — BIS)
+[Am]A la nanita nana... nanita
+nana... nanita ea... [Dm]mi... Jesús
+tiene [Am]sueño... bendito [E7]sea...
+bendito [Am]sea...
+
+FUENTECILLA (La Mayor — BIS)
+Fuente[A]cilla que corres... [E7]clara y
+so[A]nora... ruiseñor que en la selva...
+can[E7]tando [A]llora... [Dm]callad mientras
+la [A]cuna... [E7]se balan[A]cea... [Dm]a la
+nanita [A]nana... [E7]nanita [A]ea...
+
+ESTROFA 2
+[Am]A la nanita nana... nanita nana... nanita ea [Dm]mi Jesús tiene [Am]sueño bendito
+[E7]sea... bendito [Am]sea... mano[A]jito de rosas... [E7]y de ale[A]líes, ¿qué es lo que estás
+soñando... [E7]que te son[A]ríes...? ¿[Dm]Cuáles son esos [A]sueños... [E7]dilo alma [A]mía...?
+[Dm]¿Qué es lo que mur[A]muras [E7]que te son[A]ríes...?
+
+FINAL
+[Am]A la nanita nana... nanita nana... nanita ea [Dm]mi Jesús tiene [Am]sueño bendito
+[E7]sea... bendito [Am]sea...`
+  },
   // ==========================================================================
   // CANCIONES PARA TODOS (DOMINIO PÚBLICO / TRADICIONALES)
   // Repertorio que todo guitarrista debería saber tocar en una reunión.

@@ -75,7 +75,7 @@ export function buildKeynerPatterns() {
     const { steps, syllables, percussion } = keynerSignsToSteps(r.signs);
     out[r.id] = {
       id: r.id,
-      name: `${r.n}. ${r.name} (Keyner)`,
+      name: `${r.n}. ${r.name} (libro)`,
       category: 'keyner',
       meter: r.meter,
       subdivision: r.subdivision,
@@ -84,7 +84,7 @@ export function buildKeynerPatterns() {
       counts: steps.map((_, i) => (i % r.subdivision === 0 ? String(i / r.subdivision + 1) : '·')),
       syllables,
       percussion,
-      usage: `Libro Keyner Ramírez, "De los Ritmos": ${r.bookText}${r.note ? ` (${r.note})` : ''}`,
+      usage: `libro «Haga Música con la Guitarra», "De los Ritmos": ${r.bookText}${r.note ? ` (${r.note})` : ''}`,
       exampleChords: ['G', 'D7', 'G', 'C'],
       keynerSigns: r.signs,
       bookText: r.bookText

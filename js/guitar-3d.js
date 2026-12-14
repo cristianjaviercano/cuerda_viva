@@ -42,7 +42,7 @@ export const GUITAR_PARTS_3D = [
     category: 'Diapasón',
     color: '#F8FAFC',
     pos: [0, 2.75, 0.14],
-    desc: 'Pieza blanca acanalada que guía las 6 cuerdas al aire (códigos 10, 20, 30, 40, 50, 60 en Keyner).'
+    desc: 'Pieza blanca acanalada que guía las 6 cuerdas al aire (códigos 10, 20, 30, 40, 50, 60 en el método numérico).'
   },
   {
     id: 'trastes',
@@ -118,24 +118,24 @@ export const NANO_BANANA_GALLERY = [
   {
     id: 'parts',
     title: 'Anatomía Completa de la Guitarra',
-    subtitle: 'Clavijero, Ceja, Trastes, Espacios, Boca y Puente (Keyner p.4)',
+    subtitle: 'Clavijero, Ceja, Trastes, Espacios, Boca y Puente (libro p.4)',
     src: './assets/img/guitar_parts_diagram.jpg'
   },
   {
     id: 'posture',
     title: 'Postura Clásica (45°) vs. Popular',
-    subtitle: 'Banquito izquierdo frente a apoyo popular vertical (Keyner p.4)',
+    subtitle: 'Banquito izquierdo frente a apoyo popular vertical (libro p.4)',
     src: './assets/img/guitar_posture_styles.jpg'
   },
   {
     id: 'hands',
     title: 'Numeración de Manos (1-2-3-4 / P-I-M-A-m) y Uñas',
-    subtitle: 'Uñas cortas izquierda / redondeadas derecha (Keyner p.5)',
+    subtitle: 'Uñas cortas izquierda / redondeadas derecha (libro p.5)',
     src: './assets/img/guitar_hands_numbering.jpg'
   },
   {
     id: 'keyner_grid',
-    title: 'Método Numérico Keyner: Cuerda + Espacio (10–60)',
+    title: 'Método Numérico: Cuerda + Espacio (10–60)',
     subtitle: 'Primer dígito = Cuerda (1–6) + Segundo dígito = Espacio (p.6–8)',
     src: './assets/img/keyner_numeric_fretboard.jpg'
   }
@@ -168,7 +168,7 @@ export class Guitar3DStudio {
     this.activeTab = 'anatomy'; // 'anatomy' | 'posture' | 'keyner_map' | 'gallery'
     this.selectedPartId = 'boca';
     this.postureStyle = 'popular'; // 'popular' | 'clasica'
-    this.selectedCoord = { s: 4, f: 3 }; // 43 Keyner por defecto
+    this.selectedCoord = { s: 4, f: 3 }; // código 43 por defecto
     this.selectedHarmonicKey = 'C';
     this.activeGalleryId = 'keyner_grid';
 
@@ -661,16 +661,16 @@ export class Guitar3DStudio {
           <div class="g3d-hero-top">
             <div>
               <div class="tab-badges-line">
-                <span class="badge-vivid badge-purple">📕 Haga Música con la Guitarra (Keyner Ramírez)</span>
+                <span class="badge-vivid badge-purple">📕 Haga Música con la Guitarra (K. Ramírez Mojica)</span>
                 <span class="badge-vivid badge-teal" id="g3d-engine-badge">${this.engineLabel}</span>
               </div>
-              <h2 class="section-vivid-title">📐 Guitarra 3D, Partes, Postura &amp; Método Keyner</h2>
+              <h2 class="section-vivid-title">📐 Guitarra 3D, Partes, Postura &amp; Método numérico</h2>
               <p class="tab-subtitle">Rota libremente la guitarra en 3D, inspecciona cada componente, compara postura Clásica vs Popular y pulsa coordenadas numéricas <strong>10–60</strong> en vivo.</p>
             </div>
             <div class="g3d-mode-pills">
               <button class="duo-pill ${this.activeTab === 'anatomy' ? 'active' : ''}" data-g3dtab="anatomy">🔍 Partes 3D</button>
               <button class="duo-pill pill-blue ${this.activeTab === 'posture' ? 'active' : ''}" data-g3dtab="posture">🪑 Postura 3D</button>
-              <button class="duo-pill pill-purple ${this.activeTab === 'keyner_map' ? 'active' : ''}" data-g3dtab="keyner_map">🔢 Diapasón Keyner 10-60</button>
+              <button class="duo-pill pill-purple ${this.activeTab === 'keyner_map' ? 'active' : ''}" data-g3dtab="keyner_map">🔢 Diapasón Numérico 10-60</button>
               <button class="duo-pill pill-orange ${this.activeTab === 'gallery' ? 'active' : ''}" data-g3dtab="gallery">🖼️ Láminas Ilustradas &amp; Tabla Armónica</button>
             </div>
           </div>
@@ -742,7 +742,7 @@ export class Guitar3DStudio {
                   <h4>${this.postureStyle === 'clasica' ? 'Posición Clásica / Académica' : 'Posición Popular / Despreocupada'}</h4>
                   <p>${this.postureStyle === 'clasica'
                     ? 'La cintura de la guitarra apoya sobre el muslo izquierdo con un banquito en el pie izquierdo (mástil elevado a 45°). Da máxima apertura a la muñeca para punteos rápidos, arpegios y cejillas.'
-                    : 'Apoyo cómodo sobre el muslo derecho. Recuerda la regla de oro de Keyner Ramírez: "La cara de la guitarra debe mirar hacia el frente verticalmente, nunca acostada hacia el techo".'
+                    : 'Apoyo cómodo sobre el muslo derecho. Recuerda la regla de oro del libro: "La cara de la guitarra debe mirar hacia el frente verticalmente, nunca acostada hacia el techo".'
                   }</p>
                 </div>
 
@@ -753,10 +753,10 @@ export class Guitar3DStudio {
               ` : ''}
 
               ${this.activeTab === 'keyner_map' ? `
-                <h3>🔢 Diapasón Numérico Keyner (10–60)</h3>
+                <h3>🔢 Diapasón Numérico (10–60)</h3>
                 <div class="keyner-readout-card">
                   <div class="kr-badge-big" style="background:${coordInfo.color.bg};border-color:${coordInfo.color.border};color:${coordInfo.color.text}">
-                    <span>CÓDIGO KEYNER</span>
+                    <span>CÓDIGO NUMÉRICO</span>
                     <strong>${keynerCode}</strong>
                   </div>
                   <div class="kr-info-lines">
@@ -790,13 +790,13 @@ export class Guitar3DStudio {
 
                 <div class="keyner-quick-demos">
                   <button class="duo-btn btn-green btn-sm" id="g3d-play-coord">🔊 Hacer Sonar Cód. ${keynerCode}</button>
-                  <button class="duo-btn btn-purple btn-sm" id="g3d-play-scale">🎵 Escala Do Keyner (53→18)</button>
+                  <button class="duo-btn btn-purple btn-sm" id="g3d-play-scale">🎵 Escala de Do del libro (53→18)</button>
                 </div>
               ` : ''}
             </div>
           </div>
         ` : `
-          <!-- MODO 4: GALERÍA DE LÁMINAS + TABLA RELACIONES ARMÓNICAS DE KEYNER -->
+          <!-- MODO 4: GALERÍA DE LÁMINAS + TABLA RELACIONES ARMÓNICAS -->
           <div class="g3d-gallery-grid">
             <div class="duo-card g3d-poster-viewer">
               <div class="g3d-poster-tabs">
@@ -814,7 +814,7 @@ export class Guitar3DStudio {
             </div>
 
             <div class="duo-card g3d-harmonic-table-card">
-              <h3>🔗 Tabla: Relaciones Armónicas de los Tonos (Libro Keyner p.5)</h3>
+              <h3>🔗 Tabla: Relaciones Armónicas de los Tonos («Haga Música con la Guitarra», p.5)</h3>
               <p class="tab-subtitle">Selecciona un <strong>Tono Primitivo</strong> para explorar y escuchar su Relativo, Subdominante y su <strong>5ª Dominante</strong> tal como aparece en las canciones del libro físico:</p>
 
               <div class="ht-key-pills">
@@ -886,7 +886,7 @@ export class Guitar3DStudio {
         const f = Number(btn.dataset.kf);
         this.selectedCoord = { s, f };
         this._pluckVisualAndAudio(s, f);
-        if (this.onAwardXP) this.onAwardXP(2, `Exploraste Cód. Keyner ${toKeynerFretCode(s, f)}`);
+        if (this.onAwardXP) this.onAwardXP(2, `Exploraste Cód. numérico ${toKeynerFretCode(s, f)}`);
         this.render();
       });
     });
@@ -906,7 +906,7 @@ export class Guitar3DStudio {
           this._pluckVisualAndAudio(s, f);
         }, idx * 240);
       });
-      if (this.onAwardXP) this.onAwardXP(10, 'Escala de Do Keyner en 3D');
+      if (this.onAwardXP) this.onAwardXP(10, 'Escala de Do del libro en 3D');
     });
 
     this.container.querySelectorAll('[data-galid]').forEach(btn => {

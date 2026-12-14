@@ -783,7 +783,7 @@ tu [E7]suelo es una oración y es un canto de la [A]vida.`
   {
     id: 'col_carmen_de_bolivar',
     title: 'Carmen de Bolívar',
-    author: 'Lucho Bermúdez (Libro Keyner Ramírez p.41)',
+    author: 'Lucho Bermúdez (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.41)',
     category: 'vallenato',
     sourceMethod: 'keyner',
     liturgicalType: 'Porro Colombiano',
@@ -794,9 +794,9 @@ tu [E7]suelo es una oración y es un canto de la [A]vida.`
     difficulty: 1,
     featured: true,
     linkedTabId: 'tab_keyner_carmen_bolivar',
-    keynerIntro: '22-22-23-10 · 24-10-12-10 · 24-10-24-10 · 12-10 · 24-10-24-10-24-10-10-12-23 · 52-42-31-23 · 22-20 · 52-42-31-23 · 22-20 · 52-42-31-10-10-10-12-10-22-32 (BIS) (Cód. Keyner)',
+    keynerIntro: '22-22-23-10 · 24-10-12-10 · 24-10-24-10 · 12-10 · 24-10-24-10-24-10-10-12-23 · 52-42-31-23 · 22-20 · 52-42-31-23 · 22-20 · 52-42-31-10-10-10-12-10-22-32 (BIS) (Cód. numérico)',
     youtubeQuery: 'carmen de bolivar guitarra acordes porro tutorial',
-    theoryNote: 'El porro más emblemático de Colombia (Lucho Bermúdez, nacido en El Carmen de Bolívar en 1912) en el arreglo de Keyner Ramírez: solo dos acordes, LA+ (A, tónica) y 5ª de La (E7, dominante). Ideal para dominar el rasgueo de porro sin preocuparte por los cambios. Toca la introducción en la TAB vinculada.',
+    theoryNote: 'El porro más emblemático de Colombia (Lucho Bermúdez, nacido en El Carmen de Bolívar en 1912) en el arreglo del libro: solo dos acordes, LA+ (A, tónica) y 5ª de La (E7, dominante). Ideal para dominar el rasgueo de porro sin preocuparte por los cambios. Toca la introducción en la TAB vinculada.',
     progressionLoop: ['A', 'E7', 'A', 'E7', 'A'],
     content: `ESTROFA 1
 Carmen [A]querida tierra de amores, hay luz y ensueño bajo tu [E7]cielo...
@@ -821,7 +821,7 @@ Y unos ojazos ensoñadores, nos asesinan como pu[A]ñales...`
   {
     id: 'col_pueblito_viejo',
     title: 'Pueblito Viejo',
-    author: 'José A. Morales (Libro Keyner Ramírez p.23)',
+    author: 'José A. Morales (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.23)',
     category: 'vallenato',
     sourceMethod: 'keyner',
     liturgicalType: 'Vals Colombiano',
@@ -832,9 +832,9 @@ Y unos ojazos ensoñadores, nos asesinan como pu[A]ñales...`
     difficulty: 2,
     featured: true,
     linkedTabId: 'tab_keyner_pueblito_viejo',
-    keynerIntro: '32-21-20-32-30-43 · 43-42-40 · 32-20-32-30-43-42 · 42-40-53 (Cód. Keyner)',
+    keynerIntro: '32-21-20-32-30-43 · 43-42-40 · 32-20-32-30-43-42 · 42-40-53 (Cód. numérico)',
     youtubeQuery: 'pueblito viejo guitarra acordes jose a morales tutorial',
-    theoryNote: 'Joya del repertorio de "Haga Música con la Guitarra": inicia en La Menor (LA-, 5ª de Re=A7, Re-, 5ª de La=E7) y en el coro modula luminosamente a su Homónimo Mayor (LA+, 5ª de Si=F#7, Si-, 5ª de La=E7). Activa la notación "Método Keyner" arriba para ver LA-, LA+ y 5ª DE.',
+    theoryNote: 'Joya del repertorio de "Haga Música con la Guitarra": inicia en La Menor (LA-, 5ª de Re=A7, Re-, 5ª de La=E7) y en el coro modula luminosamente a su Homónimo Mayor (LA+, 5ª de Si=F#7, Si-, 5ª de La=E7). Activa el cifrado "DO+, LA-, 5ª" arriba para ver LA-, LA+ y 5ª DE.',
     progressionLoop: ['Am', 'A7', 'Dm', 'E7', 'Am', 'A', 'F#7', 'Bm', 'E7', 'A'],
     content: `ESTROFA (Tonalidad La Menor — LA-)
 Lu[Am]nita consentida, col[A7]gada del [Dm]cielo,
@@ -857,7 +857,7 @@ bajo la luz del cielo que un día me vio na[A]cer.`
   {
     id: 'col_espumas',
     title: 'Espumas',
-    author: 'Jorge Villamil (Libro Keyner Ramírez p.28)',
+    author: 'Jorge Villamil (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.28)',
     category: 'vallenato',
     sourceMethod: 'keyner',
     liturgicalType: 'Pasillo Colombiano',
@@ -870,7 +870,7 @@ bajo la luz del cielo que un día me vio na[A]cer.`
     linkedTabId: 'tab_keyner_espumas',
     keynerIntro: '10-10-10-12-12-10-10-23 · 23-12-12-10-10-23-23-10 · 32-32-32-31-20-32-44-23',
     youtubeQuery: 'espumas pasillo jorge villamil guitarra acordes tutorial',
-    theoryNote: 'Pasillo clásico del Huila transcrito de Keyner Ramírez: combina Tónica (A), 5ª de Si (F#7 → Bm) y 5ª de Re (A7 → D). Excelente para practicar el patrón de Pasillo Andino en 3/4.',
+    theoryNote: 'Pasillo clásico del Huila transcrito del libro «Haga Música con la Guitarra»: combina Tónica (A), 5ª de Si (F#7 → Bm) y 5ª de Re (A7 → D). Excelente para practicar el patrón de Pasillo Andino en 3/4.',
     progressionLoop: ['A', 'F#7', 'Bm', 'E7', 'A', 'A7', 'D', 'E7'],
     content: `ESTROFA 1
 A[A]mores que se [F#7]fueron, a[Bm]mores peregri[E7]nos,
@@ -889,7 +889,7 @@ que depararon [A]dichas pasa[D]jeras, como las ilu[A]siones.`
   {
     id: 'col_oropel',
     title: 'Oropel',
-    author: 'Jorge Villamil (Libro Keyner Ramírez p.20)',
+    author: 'Jorge Villamil (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.20)',
     category: 'vallenato',
     sourceMethod: 'keyner',
     liturgicalType: 'Vals / Pasillo',
@@ -921,7 +921,7 @@ to[B7]memos este trago, brin[E]demos por la vida, pues todo es oro[E]pel.`
   {
     id: 'col_pescador_lucero',
     title: 'Pescador, Lucero y Río',
-    author: 'José A. Morales (Libro Keyner Ramírez p.31)',
+    author: 'José A. Morales (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.31)',
     category: 'vallenato',
     sourceMethod: 'keyner',
     liturgicalType: 'Pasillo Colombiano',
@@ -955,7 +955,7 @@ en[B7]tró al bo[Em]hío y [A7]se robó el lu[D]cero.`
   {
     id: 'col_al_sur',
     title: 'Al Sur (Canto del Tolima Grande)',
-    author: 'Jorge Villamil (Libro Keyner Ramírez p.24)',
+    author: 'Jorge Villamil (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.24)',
     category: 'vallenato',
     sourceMethod: 'keyner',
     liturgicalType: 'Vals / Sanjuanero',
@@ -967,7 +967,7 @@ en[B7]tró al bo[Em]hío y [A7]se robó el lu[D]cero.`
     featured: true,
     keynerIntro: '50-52-53-40 · 40-40-43 · 43-43-53 · 53-53-42 · 42-42-52 · 52-52-40-53-52-50',
     youtubeQuery: 'al sur jorge villamil guitarra acordes tutorial',
-    theoryNote: 'Ejemplo perfecto de la Tabla de Relaciones Armónicas de Keyner: usa Tónica (Am), 5ª de La (E7), 5ª de Do (G7 → C), Subdominante (Dm) y modula a La Mayor (A - D - E7) al decir "¡Al sur!".',
+    theoryNote: 'Ejemplo perfecto de la Tabla de Relaciones Armónicas: usa Tónica (Am), 5ª de La (E7), 5ª de Do (G7 → C), Subdominante (Dm) y modula a La Mayor (A - D - E7) al decir "¡Al sur!".',
     progressionLoop: ['Am', 'E7', 'G7', 'C', 'Dm', 'A', 'D', 'E7'],
     content: `ESTROFA (En La Menor — LA-)
 A[Am]zules se miran los [E7]cerros en la leja[Am]nía,
@@ -986,7 +986,7 @@ está la tierra bo[A]nita, la tierra del [E7]Huila que me vio na[A]cer.`
   {
     id: 'col_el_ano_viejo',
     title: 'El Año Viejo',
-    author: 'Crescencio Salcedo (Libro Keyner Ramírez p.40)',
+    author: 'Crescencio Salcedo (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.40)',
     category: 'vallenato',
     sourceMethod: 'keyner',
     liturgicalType: 'Porro / Parranda',
@@ -999,7 +999,7 @@ está la tierra bo[A]nita, la tierra del [E7]Huila que me vio na[A]cer.`
     linkedTabId: 'tab_keyner_el_ano_viejo',
     keynerIntro: '50-42-32-21-20-32-21-20-23 · 20 · 52-42-31-20-20-23-21-10',
     youtubeQuery: 'el ano viejo guitarra acordes tutorial facil',
-    theoryNote: '¡El himno colombiano de fin de año! Ideal para principiantes: toda la canción gira únicamente entre dos acordes en Keyner: La Menor (LA-) y 5ª de La (E7), entrenando la alternancia de Bajos B1 y B2.',
+    theoryNote: '¡El himno colombiano de fin de año! Ideal para principiantes: toda la canción gira únicamente entre dos acordes en el método numérico: La Menor (LA-) y 5ª de La (E7), entrenando la alternancia de Bajos B1 y B2.',
     progressionLoop: ['Am', 'E7', 'E7', 'Am'],
     content: `ESTROFA 1
 Yo no ol[Am]vido el año [E7]viejo porque me ha dejado cosas muy [Am]buenas;
@@ -1016,7 +1016,7 @@ me dejó cosa muy [E7]buena, cosa muy bo[Am]nita.`
   {
     id: 'col_cuando_escuches_este_vals',
     title: 'Cuando Escuches Este Vals',
-    author: 'Tradicional · popular mexicana (Libro Keyner Ramírez p.21)',
+    author: 'Tradicional · popular mexicana (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.21)',
     category: 'popular',
     occasion: 'Serenata',
     sourceMethod: 'keyner',
@@ -1027,9 +1027,9 @@ me dejó cosa muy [E7]buena, cosa muy bo[Am]nita.`
     bpm: 96,
     difficulty: 1,
     featured: true,
-    keynerIntro: '23-22-23-10-23-20-21 · 12-12-13-15-13-12-13 · 17-17-17-18-17-13-15 · 15-13-12 · 13 · 12-10-23 (BIS) (Cód. Keyner)',
+    keynerIntro: '23-22-23-10-23-20-21 · 12-12-13-15-13-12-13 · 17-17-17-18-17-13-15 · 15-13-12 · 13 · 12-10-23 (BIS) (Cód. numérico)',
     youtubeQuery: 'cuando escuches este vals guitarra acordes',
-    theoryNote: 'Vals de dos acordes en las estrofas: SOL+ (G, tónica) y 5ª de Sol (D7, dominante). El estribillo añade DO+ (C, subdominante): I – IV – V7 completos. Ideal para el BUM-chas-chas en 3/4. Activa la notación "Método Keyner" para ver SOL+, 5ª DE SOL y DO+.',
+    theoryNote: 'Vals de dos acordes en las estrofas: SOL+ (G, tónica) y 5ª de Sol (D7, dominante). El estribillo añade DO+ (C, subdominante): I – IV – V7 completos. Ideal para el BUM-chas-chas en 3/4. Activa el cifrado "DO+, LA-, 5ª" para ver SOL+, 5ª DE SOL y DO+.',
     progressionLoop: ['G', 'D7', 'G', 'C', 'G', 'D7', 'G'],
     content: `ESTROFA 1
 [G]Cuando escuches este [D7]vals... has un recuerdo de [G]mí...
@@ -1050,7 +1050,7 @@ Si mi [C]vida... solo es [G]tuya... y tu[D7]yo es mi cora[G]zón...`
   {
     id: 'col_a_la_nanita_nana',
     title: 'A la Nanita Nana',
-    author: 'Tradicional española · atribuida a José Ramón Gomis (1904) (Libro Keyner Ramírez)',
+    author: 'Tradicional española · atribuida a José Ramón Gomis (1904) (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra»)',
     category: 'popular',
     occasion: 'Navidad',
     sourceMethod: 'keyner',
@@ -1061,9 +1061,9 @@ Si mi [C]vida... solo es [G]tuya... y tu[D7]yo es mi cora[G]zón...`
     bpm: 88,
     difficulty: 2,
     featured: true,
-    keynerIntro: '32 · 32-20-21-23-10 · 10 · 10-11-23-10 · 10 · 10-11-23-15 · 10 · 23 · 10-11-13-11-10 · 21 · 23-10-21-23 · 20 · 21-23-20-21 · 32 (BIS) (Cód. Keyner)',
+    keynerIntro: '32 · 32-20-21-23-10 · 10 · 10-11-23-10 · 10 · 10-11-23-15 · 10 · 23 · 10-11-13-11-10 · 21 · 23-10-21-23 · 20 · 21-23-20-21 · 32 (BIS) (Cód. numérico)',
     youtubeQuery: 'a la nanita nana guitarra acordes villancico',
-    theoryNote: 'Villancico de cuna en 3/4. La estrofa está en La menor (LA- = Am, RE- = Dm, 5ª de La = E7) y la parte de "Fuentecilla" pasa a su homónimo La Mayor (LA+ = A): misma dominante E7 para ambos modos. Activa la notación "Método Keyner" para ver LA-, LA+, RE- y 5LA.',
+    theoryNote: 'Villancico de cuna en 3/4. La estrofa está en La menor (LA- = Am, RE- = Dm, 5ª de La = E7) y la parte de "Fuentecilla" pasa a su homónimo La Mayor (LA+ = A): misma dominante E7 para ambos modos. Activa el cifrado "DO+, LA-, 5ª" para ver LA-, LA+, RE- y 5LA.',
     progressionLoop: ['Am', 'Dm', 'Am', 'E7', 'Am', 'A', 'E7', 'A', 'Dm', 'A', 'E7', 'A'],
     content: `ESTROFA 1 (La menor — BIS)
 [Am]A la nanita nana... nanita
@@ -1092,7 +1092,7 @@ FINAL
   {
     id: 'col_vamos_pastorcitos',
     title: 'Vamos, Vamos Pastorcitos',
-    author: 'Villancico tradicional · atribuido a Fray Tomás Becerra (Libro Keyner Ramírez p.100)',
+    author: 'Villancico tradicional · atribuido a Fray Tomás Becerra (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.100)',
     category: 'popular',
     occasion: 'Navidad',
     sourceMethod: 'keyner',
@@ -1103,9 +1103,9 @@ FINAL
     bpm: 150,
     difficulty: 2,
     featured: true,
-    keynerIntro: '10-10-10-10-12-10-12-10-12-10-14 · 23 · 23-23-23-23-10-23-10-23-10-23-12 · 22 · 10-10-10-10-12-10 · 10-10-15-14-14-12 · 17-15-14-15-14-12-12-10 · 10-10-10-12-14-12-10-23-22-20-32 (Cód. Keyner)',
+    keynerIntro: '10-10-10-10-12-10-12-10-12-10-14 · 23 · 23-23-23-23-10-23-10-23-10-23-12 · 22 · 10-10-10-10-12-10 · 10-10-15-14-14-12 · 17-15-14-15-14-12-12-10 · 10-10-10-12-14-12-10-23-22-20-32 (Cód. numérico)',
     youtubeQuery: 'vamos vamos pastorcitos villancico guitarra acordes',
-    theoryNote: 'Vals rápido en La Mayor: LA+ (A) y 5ª de La (E7) sostienen casi toda la canción. En "veremos todos al Dios del amor" aparece la 5ª de Re (A7), dominante secundaria que lleva a RE+ (D, subdominante): I – V7/IV – IV. Activa la notación "Método Keyner" para ver LA+, 5LA, 5RE y RE+.',
+    theoryNote: 'Vals rápido en La Mayor: LA+ (A) y 5ª de La (E7) sostienen casi toda la canción. En "veremos todos al Dios del amor" aparece la 5ª de Re (A7), dominante secundaria que lleva a RE+ (D, subdominante): I – V7/IV – IV. Activa el cifrado "DO+, LA-, 5ª" para ver LA+, 5LA, 5RE y RE+.',
     progressionLoop: ['A', 'E7', 'A', 'A7', 'D', 'A', 'E7', 'A'],
     content: `ESTROFA 1
 [A]Vamos, vamos, vamos, vamos

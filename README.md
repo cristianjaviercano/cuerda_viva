@@ -1,6 +1,6 @@
 # 🎸 CuerdaViva! — Plataforma Interactiva de Guitarra (Teoría, Práctica & Folclor)
 
-Plataforma web gamificada al mejor estilo **Duolingo** para aprender, practicar y perfeccionar guitarra acústica/clásica desde nivel básico hasta intermedio, con enfoque en **Alabanzas Católicas** y **Folclor Colombiano** (**Vallenatos, Cumbias, Porros, Pasillos y Bambucos**), junto al **Método Numérico de Keyner Ramírez Mojica** (*Haga Música con la Guitarra*).
+Plataforma web gamificada al mejor estilo **Duolingo** para aprender, practicar y perfeccionar guitarra acústica/clásica desde nivel básico hasta intermedio, con enfoque en **Alabanzas Católicas** y **Folclor Colombiano** (**Vallenatos, Cumbias, Porros, Pasillos y Bambucos**), junto al **Método Numérico** (fuente: K. Ramírez Mojica, *Haga Música con la Guitarra*).
 
 Optimizado al 100% para computadores de escritorio, portátiles y **teléfonos celulares (iOS Safari y Android Chrome)** con controles táctiles ergonómicos, desbloqueo automático de audio Web Audio API y diseño responsivo fluido.
 
@@ -33,7 +33,7 @@ Repositorio oficial: [https://github.com/cristianjaviercano/cuerda_viva](https:/
   - Monitor de teorías pendientes de repaso y tasas de consolidación.
   - Exportación de métricas en **CSV** (compatible con Excel) y **JSON**.
 
-### 2. 📖 Método Numérico de Keyner Ramírez Mojica (*Haga Música con la Guitarra*)
+### 2. 📖 Método Numérico (fuente: K. Ramírez Mojica, *Haga Música con la Guitarra*)
 * **Notación Cifra Cuerda-Traste (`10–60`)**:
   - `10` = 1ª cuerda al aire, `11` = 1ª cuerda traste 1, `43` = 4ª cuerda traste 3, etc.
   - Símbolos armónicos auténticos del libro: `DO+` (Mayor), `LA-` (Menor), `5ª DO` (7ª Dominante), disminuidos y alteraciones.

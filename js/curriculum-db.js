@@ -9,7 +9,7 @@ export const THEORY_LIBRARY = {
   guitar_anatomy: {
     id: 'guitar_anatomy',
     title: 'Anatomía y Partes de la Guitarra',
-    badge: 'Organología · Keyner Ramírez & Camavaro',
+    badge: 'Organología · Libro & Camavaro',
     image: './assets/img/guitar_parts_diagram.jpg',
     summary: 'Conoce cada pieza acústica para afinar, pulsar y cuidar tu instrumento.',
     explanation: `• **Cabeza o Clavijero y Clavijas (6-5-4-3-2-1)**: alojan el mecanismo que tensa o afloja cada cuerda para afinar.\n• **Ceja / Cejuela (Traste 0)**: separa las cuerdas al aire del diapasón.\n• **Diapasón, Trastes y Espacios**: el diapasón es la madera frontal del mástil; los trastes son las barras metálicas y los espacios son las casillas donde pisan tus dedos.\n• **Caja de Resonancia (Tapa, Aros, Fondo, Boca y Puente)**: amplifica naturalmente la vibración; el hueso del puente transmite la energía hacia la tapa armónica.`,
@@ -19,7 +19,7 @@ export const THEORY_LIBRARY = {
   guitar_posture: {
     id: 'guitar_posture',
     title: 'Postura Ergonómica (Clásica vs. Popular)',
-    badge: 'Biomecánica · Keyner Ramírez p.4',
+    badge: 'Biomecánica · Libro, p.4',
     image: './assets/img/guitar_posture_styles.jpg',
     summary: 'Dos formas correctas de sentarte para tocar sin fatiga ni dolor lumbar.',
     explanation: `• **Posición Clásica (Académica)**: utiliza un banquito (15–18 cm) en el pie izquierdo; la cintura de la guitarra reposa en el muslo izquierdo y el mástil sube a ~45° para abrir la muñeca en punteos y cejillas.\n• **Posición Popular / Despreocupada**: la caja apoya en el muslo derecho y la cara frontal mira verticalmente hacia el frente ("nunca inclinada hacia el techo").\n• **Anclaje**: espalda recta, hombros relajados y codo izquierdo libre de tensiones.`,
@@ -29,7 +29,7 @@ export const THEORY_LIBRARY = {
   hands_nails: {
     id: 'hands_nails',
     title: 'Numeración de Manos (1-2-3-4 / p-i-m-a) y Uñas',
-    badge: 'Técnica Bimanual · Keyner Ramírez p.5',
+    badge: 'Técnica Bimanual · Libro, p.5',
     image: './assets/img/guitar_hands_numbering.jpg',
     summary: 'Cada mano cumple un rol complementario con preparación específica de uñas.',
     explanation: `• **Mano Izquierda (Diapasón)**: **1** Índice, **2** Medio, **3** Anular, **4** Meñique. El pulgar sirve de soporte **detrás del mástil**. Sus uñas deben estar **muy cortas y limadas** para pisar perpendicularmente.\n• **Mano Derecha (Pulsación)**: **p** Pulgar (bajos 6ª-5ª-4ª), **i** Índice (3ª), **m** Medio (2ª), **a** Anular (1ª), **ch/m** Meñique (solo rasgueos).\n• **Uñas mano derecha**: ligeramente más largas (1–2 mm) y redondeadas sin bordes ásperos para un ataque cálido.`,
@@ -47,31 +47,31 @@ export const THEORY_LIBRARY = {
   },
   notation_dual: {
     id: 'notation_dual',
-    title: 'Cifrado Americano, Latino y Simbología Keyner',
-    badge: 'Teoría Universal + Keyner Ramírez',
+    title: 'Cifrado Americano, Latino y Simbología + / - / 5ª',
+    badge: 'Teoría Universal + Método Numérico Ramírez',
     summary: 'Traduce al instante entre DO-RE-MI, C-D-E-F-G-A-B y la clave DO+/LA-/5ª.',
-    explanation: `• **Equivalencia alfabética**: **A=La**, **B=Si**, **C=Do**, **D=Re**, **E=Mi**, **F=Fa**, **G=Sol**.\n• **Cualidad**: Letra sola = Mayor (**G** / **SOL+**); **m** = Menor (**Am** / **LA-**); **7** = Dominante con 7ª.\n• **Clave Keyner Ramírez**: escribe **+** para Mayor (\` + '\`LA+\`' + \` = \` + '\`A\`' + \`), **-** para Menor (\` + '\`LA-\`' + \` = \` + '\`Am\`' + \`), y llama **5ª DE...** al acorde dominante de una tonalidad (\` + '\`5ª LA\`' + \` = \` + '\`E7\`' + \`, dominante de La).`,
+    explanation: `• **Equivalencia alfabética**: **A=La**, **B=Si**, **C=Do**, **D=Re**, **E=Mi**, **F=Fa**, **G=Sol**.\n• **Cualidad**: Letra sola = Mayor (**G** / **SOL+**); **m** = Menor (**Am** / **LA-**); **7** = Dominante con 7ª.\n• **Clave + / - / 5ª**: escribe **+** para Mayor (\` + '\`LA+\`' + \` = \` + '\`A\`' + \`), **-** para Menor (\` + '\`LA-\`' + \` = \` + '\`Am\`' + \`), y llama **5ª DE...** al acorde dominante de una tonalidad (\` + '\`5ª LA\`' + \` = \` + '\`E7\`' + \`, dominante de La).`,
     exampleTip: 'Recuerda: 5ª DE DO = G7, 5ª DE SOL = D7, 5ª DE LA = E7, 5ª DE RE = A7, 5ª DE MI = B7.',
     demoChord: 'E7'
   },
   keyner_numeric_grid: {
     id: 'keyner_numeric_grid',
-    title: 'Método Numérico de Keyner Ramírez (10–60)',
+    title: 'Método Numérico (10–60)',
     badge: 'Haga Música con la Guitarra · p.6–8',
     image: './assets/img/keyner_numeric_fretboard.jpg',
     summary: 'Sistema colombiano de 2 o 3 dígitos que indica cuerda exacta + traste sin saber solfeo.',
     explanation: `Cada posición del diapasón se escribe uniendo dos números:\n• **Primer dígito (1 a 6)** = Número de la **cuerda**.\n• **Dígito(s) siguientes (0 a 22)** = Número del **espacio/traste** (\` + '\`0\`' + \` = al aire).\nEjemplos reales del libro:\n• \` + '\`10, 20, 30, 40, 50, 60\`' + \` = cuerdas 1ª a 6ª al aire.\n• \` + '\`43\`' + \` = **4ª cuerda, espacio 3** (nota Fa).\n• \` + '\`112\`' + \` = **1ª cuerda, espacio 12** (nota Mi octava alta).`,
-    exampleTip: 'Regla de dedo en Keyner: si termina en 1→Dedo 1, en 2→Dedo 2, en 3→Dedo 3, en 4→Dedo 4 (en posición I).',
+    exampleTip: 'Regla de dedo en el método numérico: si termina en 1→Dedo 1, en 2→Dedo 2, en 3→Dedo 3, en 4→Dedo 4 (en posición I).',
     demoNotes: [53, 55, 57, 59, 60]
   },
   keyner_semichords_scale: {
     id: 'keyner_semichords_scale',
     title: 'Semi-Acordes (21/32), Asterisco (*) y Escala Do a 2 Octavas',
-    badge: 'Lectura Numérica Avanzada · Keyner',
+    badge: 'Lectura Numérica Avanzada · Método numérico',
     image: './assets/img/keyner_numeric_fretboard.jpg',
     summary: 'Dobles cuerdas para pasillos, bajos de enlace (*) y escala diatónica completa.',
-    explanation: `• **Semi-acordes (\` + '\`21/32\`' + \`)**: barra inclinada \`/\` indica pulsar **dos cuerdas simultáneamente** en terceras o sextas (clásico en duetos de tiple/guitarra).\n• **Asterisco (\` + '\`*\`' + \` como \` + '\`53*\`' + \`)**: señala un **bajeo melódico de paso** con el pulgar conectando un acorde con el siguiente.\n• **Escala de Do Mayor (2 octavas, Keyner p.7)**: \` + '\`53-40-42-43-30-32-20-21-23-10-11-13-15-17-18\`' + \`.`,
-    exampleTip: 'En nuestra pestaña "🎯 Tablaturas", selecciona "Mostrar → Método Keyner (10-60)" para estudiar cualquier punteo en este código.',
+    explanation: `• **Semi-acordes (\` + '\`21/32\`' + \`)**: barra inclinada \`/\` indica pulsar **dos cuerdas simultáneamente** en terceras o sextas (clásico en duetos de tiple/guitarra).\n• **Asterisco (\` + '\`*\`' + \` como \` + '\`53*\`' + \`)**: señala un **bajeo melódico de paso** con el pulgar conectando un acorde con el siguiente.\n• **Escala de Do Mayor (2 octavas, libro p.7)**: \` + '\`53-40-42-43-30-32-20-21-23-10-11-13-15-17-18\`' + \`.`,
+    exampleTip: 'En nuestra pestaña "🎯 Tablaturas", selecciona "Mostrar → Método Numérico (10-60)" para estudiar cualquier punteo en este código.',
     demoNotes: [48, 50, 52, 53, 55, 57, 59, 60]
   },
   tab_reading_techniques: {
@@ -166,7 +166,7 @@ export const THEORY_LIBRARY = {
   },
   pasillo_bambuco_guabina: {
     id: 'pasillo_bambuco_guabina',
-    title: 'Pasillo, Bambuco y Guabina — Repertorio de Keyner Ramírez',
+    title: 'Pasillo, Bambuco y Guabina — Repertorio del libro «Haga Música con la Guitarra»',
     badge: 'Folclor Andino Colombiano · 3/4 y 6/8',
     summary: 'Domina el chasquido sincopado del pasillo y la polirritmia del bambuco.',
     explanation: `• **Pasillo Colombiano (3/4 vivo)**: rasgueo elegante con apagado acentuado en el tiempo 2 (\` + '\`Espumas\`' + \`, \` + '\`Oropel\`' + \`, \` + '\`Pescador, Lucero y Río\`' + \`).\n• **Bambuco (6/8 ↔ 3/4)**: alterna acentos en 3 y 6 con apagado percusivo (B1 ↓ ✕ B2 ↓ ✕).\n• **Guabina (3/4 dulce)**: cadencia cantable andina muy favorable para alternar B1 y B2 con dulzura.`,
@@ -185,7 +185,7 @@ export const THEORY_LIBRARY = {
   homonymous_modulation_dim: {
     id: 'homonymous_modulation_dim',
     title: 'Modulación Homónima (Menor ↔ Mayor) y Acorde Disminuido (DIS.)',
-    badge: 'Armonía Expresiva · Keyner & Folclor',
+    badge: 'Armonía Expresiva · Método numérico & Folclor',
     summary: 'Cómo dar un giro dramático entre melancolía y alegría usando la misma nota tónica.',
     explanation: `• **Modulación Homónima**: pasa de una tonalidad **Menor** a **Mayor manteniendo el mismo nombre** (**Am → A** en *Pueblito Viejo* y *Al Sur*; **Em → E** en *Oropel*; **Dm → D** en *Carmen de Bolívar*).\n• **Acorde Disminuido 7 (DIS.)**: súper tensión simétrica por terceras menores (**D#dim7** en *Oropel*) que crea drama antes de caer al acorde dominante (**B7 / 5ª de Mi**).`,
     exampleTip: 'Cambia de LA- a LA+ cuando quieras abrir la canción hacia la luz, ¡sin cambiar de centro tonal!',
@@ -193,11 +193,11 @@ export const THEORY_LIBRARY = {
   },
   keyner_harmonic_relations: {
     id: 'keyner_harmonic_relations',
-    title: 'Relaciones Armónicas de Keyner ("5ª de...", Primitivo y Relativo)',
-    badge: 'Tabla Maestra · Keyner Ramírez p.5',
+    title: 'Relaciones Armónicas ("5ª de...", Primitivo y Relativo)',
+    badge: 'Tabla Maestra · Libro, p.5',
     summary: 'Comprende la familia natural de acordes de cualquier tonalidad antes de tocar de oído.',
-    explanation: `En la página 5 de Keyner Ramírez se estructuran 6 pilares para cada tono:\n• **1. Tono Primitivo (I)**: acorde principal (ej. **Do Mayor** / **La Menor**).\n• **2. Relativo (VIm o III)**: comparten exactamente las mismas notas de la escala (**C ↔ Am**, **G ↔ Em**, **D ↔ Bm**).\n• **3. 5ª Siguiente (Dominante V7)**: acorde con 7ª que llama directamente al Primitivo (**5ª de Do = G7**, **5ª de Sol = D7**, **5ª de La = E7**).\n• **4. Subdominante (IV)**: abre el camino armónico (**F** en Do, **C** en Sol, **Dm** en Am).`,
-    exampleTip: 'Si ves "5ª RE" en el libro de Keyner, recuerda contar 5 notas desde Re (Re-Mi-Fa-Sol-La): ¡su 5ª Dominante es LA7 (A7)!',
+    explanation: `En la página 5 del libro se estructuran 6 pilares para cada tono:\n• **1. Tono Primitivo (I)**: acorde principal (ej. **Do Mayor** / **La Menor**).\n• **2. Relativo (VIm o III)**: comparten exactamente las mismas notas de la escala (**C ↔ Am**, **G ↔ Em**, **D ↔ Bm**).\n• **3. 5ª Siguiente (Dominante V7)**: acorde con 7ª que llama directamente al Primitivo (**5ª de Do = G7**, **5ª de Sol = D7**, **5ª de La = E7**).\n• **4. Subdominante (IV)**: abre el camino armónico (**F** en Do, **C** en Sol, **Dm** en Am).`,
+    exampleTip: 'Si ves "5ª RE" en el libro «Haga Música con la Guitarra», recuerda contar 5 notas desde Re (Re-Mi-Fa-Sol-La): ¡su 5ª Dominante es LA7 (A7)!',
     demoChord: 'G'
   },
   secondary_dominants: {
@@ -242,7 +242,7 @@ export const THEORY_LIBRARY = {
     badge: 'Improvisación & Punteo · Folclor + Alabanza',
     summary: 'Tres mapas sonoros para inventar intros, respuestas melódicas y pases de acordeón.',
     explanation: `• **Pentatónica Menor / Mayor (5 notas)**: elimina las tensiones difíciles (4ª y 7ª). La Caja 1 de **Am (traste 5: 5-8, 5-7, 5-7, 5-7, 5-8, 5-8)** funciona sobre **Am Y Do Mayor (C)**.\n• **Modo Mixolidio (\`1-2-3-4-5-6-b7\`)**: añade la **séptima bemol**; es la firma melódica del Vallenato sobre acordes V7.\n• **Menor Armónica**: eleva un semitono la 7ª nota (\`Sol → Sol#\` en La menor = \`3ª cuerda traste 1\`) justo cuando suena **E7** en cumbias y vallenatos.`,
-    exampleTip: 'En La Gota Fría y La Piragua, esa nota Sol# (`31` en Keyner) sobre E7 es la que da todo el sabor latino tradicional.',
+    exampleTip: 'En La Gota Fría y La Piragua, esa nota Sol# (`31` en el método numérico) sobre E7 es la que da todo el sabor latino tradicional.',
     demoNotes: [57, 60, 62, 64, 67, 69]
   }
 };
@@ -259,7 +259,7 @@ export const SKILL_UNITS = [
     color: '#58CC02',
     borderColor: '#46A302',
     icon: '🎸',
-    sourceBook: 'Keyner Ramírez (p.4–5) & Camavaro',
+    sourceBook: 'libro (p.4–5) & Camavaro',
     lessons: [
       {
         id: 'u1_l1',
@@ -276,7 +276,7 @@ export const SKILL_UNITS = [
           {
             type: 'theory',
             theoryId: 'guitar_anatomy',
-            badge: 'Anatomía · Keyner Ramírez p.4',
+            badge: 'Anatomía · Libro, p.4',
             title: 'Conoce tu instrumento de la Cabeza al Puente',
             image: './assets/img/guitar_parts_diagram.jpg',
             body: `Antes de tocar una sola nota, identifica las piezas clave que aparecen en el diagrama:\n• **Clavijero y Clavijas (6-5-4-3-2-1)**: ajustan la tensión exacta para afinar.\n• **Ceja o Cejuela** y **Trastes / Espacios**: los trastes son las barritas metálicas; tus dedos pisan los **espacios** justo detrás del metal.\n• **Boca, Tapa Armónica, Aros, Puente y Hueso**: proyectan el sonido de tu guitarra hacia afuera.`,
@@ -286,7 +286,7 @@ export const SKILL_UNITS = [
           {
             type: 'theory',
             theoryId: 'guitar_posture',
-            badge: 'Ergonomía · Keyner Ramírez p.4',
+            badge: 'Ergonomía · Libro, p.4',
             title: 'Postura Clásica vs. Postura Popular',
             image: './assets/img/guitar_posture_styles.jpg',
             body: `Puedes estudiar en **Posición Clásica** (guitarra en muslo izquierdo + banquito bajo el pie izquierdo, mástil elevado a **~45°**) o en **Posición Popular / Despreocupada** (cintura apoyada en muslo derecho, ideal en Misa o parranda).\n• Regla de oro en ambos casos: **la cara frontal de la guitarra debe mirar al frente**, nunca acostada hacia el techo para espiar las cuerdas.`,
@@ -355,7 +355,7 @@ export const SKILL_UNITS = [
           {
             type: 'theory',
             theoryId: 'hands_nails',
-            badge: 'Técnica Bimanual · Keyner Ramírez p.5',
+            badge: 'Técnica Bimanual · Libro, p.5',
             title: 'Dos manos, dos códigos y el secreto de las uñas',
             image: './assets/img/guitar_hands_numbering.jpg',
             body: `• **Mano Izquierda (Diapasón)**: **1 (Índice)**, **2 (Medio)**, **3 (Anular)**, **4 (Meñique)**. El **pulgar** nunca pisa cuerdas adelante: es tu **ancla detrás del mástil**.\n• **Uñas mano izquierda**: **cortas y limadas** al ras para que la yema pise perpendicular sin tocar cuerdas vecinas.\n• **Mano Derecha (Pulsación)**: **p (Pulgar)**, **i (Índice)**, **m (Medio)**, **a (Anular)**, **ch/m (Meñique)**. Uñas redondeadas (1–2 mm) para ataque nítido.`,
@@ -373,7 +373,7 @@ export const SKILL_UNITS = [
           {
             type: 'quiz',
             theoryId: 'hands_nails',
-            question: 'Según Keyner Ramírez y los conservatorios clásicos, ¿cómo deben mantenerse las uñas de la mano IZQUIERDA?',
+            question: 'Según el libro «Haga Música con la Guitarra» y los conservatorios clásicos, ¿cómo deben mantenerse las uñas de la mano IZQUIERDA?',
             options: [
               'Largas (3–4 mm) para presionar el diapasón',
               'Bien cortas, para pisar con la punta del dedo',
@@ -737,13 +737,13 @@ export const SKILL_UNITS = [
       },
       {
         id: 'u1_l4',
-        title: 'Cifrado Americano, Español y Clave Keyner (+ / - / 5ª)',
+        title: 'Cifrado Americano, Español y Clave + / - / 5ª (+ / - / 5ª)',
         icon: '🔤',
         xp: 30,
-        summary: 'Traduce instantáneamente entre A-G, Do-Re-Mi y la notación clásica de Keyner Ramírez.',
+        summary: 'Traduce instantáneamente entre A-G, Do-Re-Mi y la notación clásica del libro.',
         objectives: [
           'Traducir un cifrado americano (G, Em, D7) al latino (Sol, Mi menor, Re7)',
-          'Leer los símbolos + y - de un cancionero Keyner',
+          'Leer los símbolos + y - de un cancionero con cifrado + / -',
           'Distinguir de oído Mayor (+) y menor (-) (3 de 4)'
         ],
         steps: [
@@ -752,7 +752,7 @@ export const SKILL_UNITS = [
             theoryId: 'notation_dual',
             badge: 'Lectura Universal · Cifrado Triple',
             title: 'Un mismo acorde escrito en 3 idiomas musicales',
-            body: `En nuestra app y en libros físicos verás 3 sistemas equivalentes:\n• **Americano**: **C = Do**, **D = Re**, **E = Mi**, **F = Fa**, **G = Sol**, **A = La**, **B = Si**. Letra + \`m\` = menor (\`Am\`), \`7\` = dominante (\`G7\`).\n• **Español**: \`Do, Rem, Sol7\`.\n• **Clave Keyner Ramírez**: \`DO+\` = Do Mayor, \`LA-\` = La Menor, y **5ª DE...** señala el dominante con 7ª de esa tonalidad (**5ª DO = G7**, **5ª LA = E7**, **5ª RE = A7**, **5ª MI = B7**).`,
+            body: `En nuestra app y en libros físicos verás 3 sistemas equivalentes:\n• **Americano**: **C = Do**, **D = Re**, **E = Mi**, **F = Fa**, **G = Sol**, **A = La**, **B = Si**. Letra + \`m\` = menor (\`Am\`), \`7\` = dominante (\`G7\`).\n• **Español**: \`Do, Rem, Sol7\`.\n• **Clave + / - / 5ª**: \`DO+\` = Do Mayor, \`LA-\` = La Menor, y **5ª DE...** señala el dominante con 7ª de esa tonalidad (**5ª DO = G7**, **5ª LA = E7**, **5ª RE = A7**, **5ª MI = B7**).`,
             highlightBox: '¡No te confundas con "5ª LA"! No es La5, es el acorde dominante de La Mayor/Menor: ¡Mi Séptima (E7)!',
             demoChord: 'E7'
           },
@@ -772,7 +772,7 @@ export const SKILL_UNITS = [
           {
             type: 'quiz',
             theoryId: 'notation_dual',
-            question: 'En "Haga Música con la Guitarra" de Keyner Ramírez, la canción "El Año Viejo" usa "LA-" y "5ª DE LA". ¿Qué acordes son en cifrado americano?',
+            question: 'En "Haga Música con la Guitarra", la canción "El Año Viejo" usa "LA-" y "5ª DE LA". ¿Qué acordes son en cifrado americano?',
             options: [
               'La Mayor (A) y La7 (A7)',
               'La Menor (Am) y Mi7 (E7)',
@@ -785,7 +785,7 @@ export const SKILL_UNITS = [
           {
             type: 'quiz',
             theoryId: 'notation_dual',
-            question: '¿Cómo escribe Keyner Ramírez el acorde DOMINANTE de Sol Mayor (Re Séptima / D7)?',
+            question: '¿Cómo escribe el libro el acorde DOMINANTE de Sol Mayor (Re Séptima / D7)?',
             options: ['RE+', '5ª SOL', 'SOL-', '5ª RE'],
             correctIndex: 1,
             explanation: '¡Exacto! D7 cumple función de 5ª de Sol, por eso en el libro figura como "5ª SOL".'
@@ -801,7 +801,7 @@ export const SKILL_UNITS = [
             type: 'ear_quality',
             theoryId: 'notation_dual',
             title: 'Oído: Mayor (+) o menor (-)',
-            instruction: 'En el cifrado latino y Keyner, + es Mayor y - es menor. Escucha y clasifica cada acorde.',
+            instruction: 'En el cifrado latino y + / - / 5ª, + es Mayor y - es menor. Escucha y clasifica cada acorde.',
             rounds: 4,
             minCorrect: 3
           }
@@ -1186,38 +1186,38 @@ export const SKILL_UNITS = [
   {
     id: 'unit_4',
     number: 4,
-    title: 'Lectura de Melodías: Tablatura y Método Keyner (10–60)',
+    title: 'Lectura de Melodías: Tablatura y Método Numérico (10–60)',
     subtitle: 'Lee punteos en TAB y en código cuerda + espacio, y toca tus primeras introducciones',
     color: '#A55EEA',
     borderColor: '#7C3AED',
     icon: '🔢',
-    sourceBook: 'Haga Música con la Guitarra — Keyner Ramírez',
+    sourceBook: 'Haga Música con la Guitarra — K. Ramírez Mojica',
     lessons: [
       {
         id: 'u2_l1',
         title: 'La Matriz Numérica 10–60 (Cuerda + Espacio)',
         icon: '🧭',
         xp: 30,
-        summary: 'Descifra el código de dos dígitos del libro de Keyner Ramírez sin dudar.',
+        summary: 'Descifra el código de dos dígitos del libro «Haga Música con la Guitarra» sin dudar.',
         objectives: [
-          'Convertir un código Keyner (p. ej. 32) en cuerda y traste',
+          'Convertir un código numérico (p. ej. 32) en cuerda y traste',
           'Ubicar en el mástil la nota de un código de 2 o 3 cifras'
         ],
         steps: [
           {
             type: 'theory',
             theoryId: 'keyner_numeric_grid',
-            badge: 'Método Keyner · Pág. 6–7',
+            badge: 'Método numérico · Pág. 6–7',
             title: 'La regla simple: Primer dígito = Cuerda, Resto = Espacio',
             image: './assets/img/keyner_numeric_fretboard.jpg',
-            body: `En el método de **Keyner Ramírez Mojica**, cualquier nota del mástil tiene una coordenada numérica exacta:\n• **Primer dígito (1 a 6)**: indica la **cuerda**.\n• **Segundo dígito (o últimos dos, de 0 a 22)**: indica el **espacio/traste**.\nPor ejemplo:\n• **10, 20, 30, 40, 50, 60**: todas terminan en \`0\` → son las cuerdas 1ª a 6ª **al aire**.\n• **43**: **4ª cuerda en el espacio 3** (nota Fa).\n• **112**: **1ª cuerda en el espacio 12** (no es "cuerda 11" porque solo existen 6 cuerdas!).`,
+            body: `En el método numérico, cualquier nota del mástil tiene una coordenada numérica exacta:\n• **Primer dígito (1 a 6)**: indica la **cuerda**.\n• **Segundo dígito (o últimos dos, de 0 a 22)**: indica el **espacio/traste**.\nPor ejemplo:\n• **10, 20, 30, 40, 50, 60**: todas terminan en \`0\` → son las cuerdas 1ª a 6ª **al aire**.\n• **43**: **4ª cuerda en el espacio 3** (nota Fa).\n• **112**: **1ª cuerda en el espacio 12** (no es "cuerda 11" porque solo existen 6 cuerdas!).`,
             highlightBox: '¡Truco infalible! Siempre lee primero el PRIMER dígito del 1 al 6; todo lo que queda a la derecha es el número de traste.',
             demoNotes: [53, 55, 57, 59, 60]
           },
           {
             type: 'quiz',
             theoryId: 'keyner_numeric_grid',
-            question: 'En el código numérico de Keyner Ramírez, ¿qué significa el número "32"?',
+            question: 'En el código Numérico, ¿qué significa el número "32"?',
             options: [
               '2ª cuerda en el espacio 3',
               '3ª cuerda en el espacio 2',
@@ -1243,7 +1243,7 @@ export const SKILL_UNITS = [
           {
             type: 'fretboard_find',
             theoryId: 'keyner_numeric_grid',
-            question: 'Haz clic en la posición correspondiente al código Keyner "43" (4ª cuerda, traste 3):',
+            question: 'Haz clic en la posición correspondiente al código numérico "43" (4ª cuerda, traste 3):',
             targetString: 4,
             targetFret: 3,
             hint: 'Cuenta hasta la 4ª cuerda (Re) y pulsa el espacio 3 (nota Fa).'
@@ -1251,7 +1251,7 @@ export const SKILL_UNITS = [
           {
             type: 'fretboard_find',
             theoryId: 'keyner_numeric_grid',
-            question: 'Ahora ubica el código Keyner "21" (2ª cuerda, traste 1 — nota Do central):',
+            question: 'Ahora ubica el código numérico "21" (2ª cuerda, traste 1 — nota Do central):',
             targetString: 2,
             targetFret: 1,
             hint: '2ª cuerda desde abajo, espacio 1.'
@@ -1266,18 +1266,18 @@ export const SKILL_UNITS = [
         summary: 'Lee dobles cuerdas armónicas, bajeos de enlace y la escala de 2 octavas de la pág. 7.',
         objectives: [
           'Tocar semiacordes como 21/32 pulsando dos cuerdas a la vez',
-          'Tocar la escala de Do en código Keyner desde el 53'
+          'Tocar la escala de Do en código numérico desde el 53'
         ],
         steps: [
           {
             type: 'theory',
             theoryId: 'keyner_semichords_scale',
-            badge: 'Simbología Completa · Keyner p.7–9',
+            badge: 'Simbología Completa · libro p.7–9',
             title: 'Doble cuerda, el asterisco (*) y los dedos por traste',
             image: './assets/img/keyner_numeric_fretboard.jpg',
-            body: `Además de notas sueltas, el método Keyner utiliza tres recursos súper prácticos:\n• **Semi-acordes con barra (\`21/32\`, \`10/21\`)**: se pisan y pulsan **ambas notas al mismo tiempo** para hacer duetos dulces de terceras.\n• **Asterisco (\`*\`)**: indica un **bajo de paso** (\`53*-52*-50*-63*\`) que camina con el pulgar entre dos acordes.\n• **Regla de dedos**: en primera posición, el segundo dígito sugiere tu dedo: espacio \`1\` → **Dedo 1**, espacio \`2\` → **Dedo 2**, \`3\` → **Dedo 3**, \`4\` → **Dedo 4**.`,
-            highlightBox: 'Escala de Do Mayor de Keyner (p.7): 53-40-42-43-30-32-20-21-23-10-11-13-15-17-18.',
-            actionTarget: { tab: 'tabs', itemId: 'tab_keyner_escala_do', label: 'Tocar Escala Do de Keyner en TAB' }
+            body: `Además de notas sueltas, el método numérico utiliza tres recursos súper prácticos:\n• **Semi-acordes con barra (\`21/32\`, \`10/21\`)**: se pisan y pulsan **ambas notas al mismo tiempo** para hacer duetos dulces de terceras.\n• **Asterisco (\`*\`)**: indica un **bajo de paso** (\`53*-52*-50*-63*\`) que camina con el pulgar entre dos acordes.\n• **Regla de dedos**: en primera posición, el segundo dígito sugiere tu dedo: espacio \`1\` → **Dedo 1**, espacio \`2\` → **Dedo 2**, \`3\` → **Dedo 3**, \`4\` → **Dedo 4**.`,
+            highlightBox: 'Escala de Do Mayor del libro (p.7): 53-40-42-43-30-32-20-21-23-10-11-13-15-17-18.',
+            actionTarget: { tab: 'tabs', itemId: 'tab_keyner_escala_do', label: 'Tocar Escala de Do del libro en TAB' }
           },
           {
             type: 'quiz',
@@ -1295,7 +1295,7 @@ export const SKILL_UNITS = [
           {
             type: 'quiz',
             theoryId: 'keyner_semichords_scale',
-            question: 'En primera posición bajo el método de Keyner, si aparece el código "43" seguido de "42", ¿qué dedos debes asignar respectivamente?',
+            question: 'En primera posición bajo el método numérico, si aparece el código "43" seguido de "42", ¿qué dedos debes asignar respectivamente?',
             options: [
               'Dedo 4 en el 43 y Dedo 3 en el 42',
               'Dedo 3 en el 43 y Dedo 2 en el 42',
@@ -1321,19 +1321,19 @@ export const SKILL_UNITS = [
           {
             type: 'play_guitar_note',
             theoryId: 'keyner_semichords_scale',
-            title: 'Práctica: Toca la nota "53" (Do Central grave · Inicio de la Escala Keyner)',
+            title: 'Práctica: Toca la nota "53" (Do Central grave · Inicio de la Escala del libro)',
             instruction: 'Pisa con el Dedo 3 la 5ª cuerda en el espacio 3 (53 = Do3) y hazla sonar clara.',
             targetMidi: 48,
-            targetLabel: 'C3 (Do · Cód. Keyner 53)'
+            targetLabel: 'C3 (Do · Cód. numérico 53)'
           }
         ]
       },
       {
         id: 'u2_l3',
-        title: 'Tablatura Moderna vs. Keyner y Expresión (h / p / slide)',
+        title: 'Tablatura Moderna vs. Método Numérico y Expresión (h / p / slide)',
         icon: '🎯',
         xp: 35,
-        summary: 'Conecta las 6 líneas horizontales de cualquier tablatura de internet con los números Keyner.',
+        summary: 'Conecta las 6 líneas horizontales de cualquier tablatura de internet con los números del método.',
         objectives: [
           'Leer una tablatura: líneas = cuerdas, números = trastes',
           'Reconocer y ejecutar h, p y slide en una frase'
@@ -1347,8 +1347,8 @@ export const SKILL_UNITS = [
             theoryId: 'tab_reading_techniques',
             badge: 'TAB + Expresión · Ligados y Slides',
             title: 'Cómo leer cualquier tablatura y darle sabor de acordeón/voz',
-            body: `• **Tablatura (6 líneas)**: arriba está la **1ª cuerda (Mi agudo)** y abajo la **6ª (Mi grave)**.\n• **Equivalencia total**: un \`3\` dibujado sobre la 2ª línea equivale exactamente al código Keyner **23**.\n• **Técnicas de fraseo**:\n  - **h (Hammer-on)**: tocas una nota y martillas el traste superior sin volver a pulsar derecha.\n  - **p (Pull-off)**: pellizcas hacia abajo soltando hacia una nota más grave.\n  - **/ (Slide)**: deslizas el dedo por la cuerda sin levantar la presión.`,
-            highlightBox: 'Prueba cambiar el selector "Mostrar → Método Keyner (10-60) / Traste+Nota" dentro de la pestaña Tablaturas.',
+            body: `• **Tablatura (6 líneas)**: arriba está la **1ª cuerda (Mi agudo)** y abajo la **6ª (Mi grave)**.\n• **Equivalencia total**: un \`3\` dibujado sobre la 2ª línea equivale exactamente al código numérico **23**.\n• **Técnicas de fraseo**:\n  - **h (Hammer-on)**: tocas una nota y martillas el traste superior sin volver a pulsar derecha.\n  - **p (Pull-off)**: pellizcas hacia abajo soltando hacia una nota más grave.\n  - **/ (Slide)**: deslizas el dedo por la cuerda sin levantar la presión.`,
+            highlightBox: 'Prueba cambiar el selector "Mostrar → Método Numérico (10-60) / Traste+Nota" dentro de la pestaña Tablaturas.',
             demoNotes: [64, 65, 67]
           },
           {
@@ -1380,7 +1380,7 @@ export const SKILL_UNITS = [
           {
             type: 'fretboard_find',
             theoryId: 'tab_reading_techniques',
-            question: 'Convierte la nota escrita en TAB como "3ª cuerda · Traste 2" (código Keyner 32 = La) haciéndole clic:',
+            question: 'Convierte la nota escrita en TAB como "3ª cuerda · Traste 2" (código numérico 32 = La) haciéndole clic:',
             targetString: 3,
             targetFret: 2,
             hint: '3ª cuerda desde abajo, traste 2 (Espacio 2).'
@@ -1388,7 +1388,7 @@ export const SKILL_UNITS = [
           {
             type: 'play_guitar_note',
             theoryId: 'tab_reading_techniques',
-            title: 'Verifica la 4ª cuerda al aire (40 en Keyner = Re3)',
+            title: 'Verifica la 4ª cuerda al aire (40 en el método numérico = Re3)',
             instruction: 'Toca la 4ª cuerda libre con tu pulgar o dedo índice sin pisar ningún traste.',
             targetMidi: 50,
             targetLabel: 'D3 (Re · Cód. 40)'
@@ -1402,15 +1402,15 @@ export const SKILL_UNITS = [
         xp: 40,
         summary: 'Aplica los códigos 10–60 tocando dos introducciones colombianas auténticas del libro.',
         objectives: [
-          'Tocar las intros de "Pueblito Viejo" y "El Año Viejo" leyendo el código Keyner'
+          'Tocar las intros de "Pueblito Viejo" y "El Año Viejo" leyendo el código numérico'
         ],
         steps: [
           {
             type: 'theory',
             theoryId: 'keyner_numeric_grid',
-            badge: 'Repertorio Libro Keyner · p.23 y p.40',
+            badge: 'Repertorio Libro «Haga Música con la Guitarra» · p.23 y p.40',
             title: 'Descifrando introducciones clásicas nota por nota',
-            body: `En el libro físico de **Keyner Ramírez**, las introducciones comienzan con frases limpias en primera posición:\n• **"Pueblito Viejo" (p.23, en Am)**: arranca con **\`32 - 21 - 20 - 32 - 30 - 43\`** (La-Do-Si-La-Sol-Fa).\n• **"El Año Viejo" (p.40, en Am)**: construye la melodía arpegiando el propio acorde de La menor: **\`50 - 42 - 32 - 21 - 20 - 32 - 21 - 20 - 23\`**.`,
+            body: `En el libro físico, las introducciones comienzan con frases limpias en primera posición:\n• **"Pueblito Viejo" (p.23, en Am)**: arranca con **\`32 - 21 - 20 - 32 - 30 - 43\`** (La-Do-Si-La-Sol-Fa).\n• **"El Año Viejo" (p.40, en Am)**: construye la melodía arpegiando el propio acorde de La menor: **\`50 - 42 - 32 - 21 - 20 - 32 - 21 - 20 - 23\`**.`,
             highlightBox: 'Observa que en "El Año Viejo", 42-32-21 son exactamente los dedos que forman Am (La Menor).',
             actionTarget: { tab: 'tabs', itemId: 'tab_keyner_el_ano_viejo', label: 'Abrir Intro El Año Viejo en TAB' }
           },
@@ -1454,7 +1454,7 @@ export const SKILL_UNITS = [
             title: 'Toca la nota "32" (La3 · inicio de Pueblito Viejo)',
             instruction: 'Pisa 3ª cuerda espacio 2 (Dedo 2) y hazla sonar con micrófono/línea o validación virtual.',
             targetMidi: 57,
-            targetLabel: 'A3 (La · Cód. Keyner 32)'
+            targetLabel: 'A3 (La · Cód. numérico 32)'
           }
         ]
       }
@@ -1606,7 +1606,7 @@ export const SKILL_UNITS = [
       },
       {
         id: 'u5_l3',
-        title: 'Merengue Vallenato (6/8) y Son con Bordoneo (* Keyner)',
+        title: 'Merengue Vallenato (6/8) y Son con Bordoneo (* del libro)',
         icon: '🔥',
         xp: 40,
         summary: 'Diferencia la alegría rápida del Merengue 6/8 y el peso profundo del Son Vallenato.',
@@ -1635,7 +1635,7 @@ export const SKILL_UNITS = [
           {
             type: 'quiz',
             theoryId: 'vallenato_airs',
-            question: '¿Qué secuencia numérica Keyner construye una bajada de bajo clásica ("bordoneo") para ir de DO MAYOR (C) hacia SOL MAYOR (G)?',
+            question: '¿Qué secuencia numérica construye una bajada de bajo clásica ("bordoneo") para ir de DO MAYOR (C) hacia SOL MAYOR (G)?',
             options: [
               '53 (Do) → 52 (Si) → 50 (La) → 60 (Mi)',
               '53 (Do) → 52 (Si) → 50 (La) → 63 (Sol)',
@@ -1711,7 +1711,7 @@ export const SKILL_UNITS = [
           {
             type: 'quiz',
             theoryId: 'cumbia_porro_groove',
-            question: 'En "El Año Viejo" (pág. 40 del libro Keyner), ¿qué únicos dos acordes alternas en toda la canción?',
+            question: 'En "El Año Viejo" (pág. 40 del libro), ¿qué únicos dos acordes alternas en toda la canción?',
             options: [
               'G - C - D',
               'Am (LA-) y E7 (5ª de La)',
@@ -1769,9 +1769,9 @@ export const SKILL_UNITS = [
           {
             type: 'theory',
             theoryId: 'pasillo_bambuco_guabina',
-            badge: 'Folclor Andino Colombiano · Keyner Ramírez',
+            badge: 'Folclor Andino Colombiano · Libro',
             title: 'Cómo acompañar Pasillos y Bambucos como un maestro huilense',
-            body: `Gran parte del tesoro del libro de **Keyner Ramírez** pertenece al folclor andino colombiano:\n• **Pasillo Colombiano (3/4 vivo)**: \`B1 ↑ ✕ ↑ B2 ↓\` — el **chasquido (✕) en el pulso 2** le da ese corte elegante e inconfundible (*Espumas*, *Oropel*, *Pescador, Lucero y Río*, *Las Acacias*).\n• **Bambuco (6/8 sincopado)**: \`B1 ↓ ✕ B2 ↓ ✕\` — cruza acentos de 3/4 contra 6/8.\n• **Guabina (3/4 dulce)**: suave y cantable con alternancia de bajos B1/B2.`,
+            body: `Gran parte del tesoro del libro pertenece al folclor andino colombiano:\n• **Pasillo Colombiano (3/4 vivo)**: \`B1 ↑ ✕ ↑ B2 ↓\` — el **chasquido (✕) en el pulso 2** le da ese corte elegante e inconfundible (*Espumas*, *Oropel*, *Pescador, Lucero y Río*, *Las Acacias*).\n• **Bambuco (6/8 sincopado)**: \`B1 ↓ ✕ B2 ↓ ✕\` — cruza acentos de 3/4 contra 6/8.\n• **Guabina (3/4 dulce)**: suave y cantable con alternancia de bajos B1/B2.`,
             highlightBox: 'Explora nuestras canciones "Espumas", "Oropel" y "Al Sur" con el rasgueo de Pasillo Andino ya activado.',
             actionTarget: { tab: 'songs', itemId: 'col_espumas', label: 'Estudiar "Espumas" (Jorge Villamil)' }
           },
@@ -1838,14 +1838,14 @@ export const SKILL_UNITS = [
             theoryId: 'cumbia_porro_groove',
             badge: 'Porro Pelayero / Sabanero · Lucho Bermúdez',
             title: 'El estallido alegre del Porro en la guitarra acompañante',
-            body: `• **Patrón Porro Sabanero**: \`B1 · ↓ ↑ ✕ ↑ B2 ↓\` — mezcla un bajo amplio inicial con dos golpes sincopados de aire sabanero.\n• En **"Carmen de Bolívar"** (libro de Keyner p.41 en \`LA+\`), alternas **A (LA+)** y **E7 (5ª LA)** mientras el requinto/vientos cantan \`22-22-23-10 · 24-10-12-10\`.`,
-            highlightBox: 'Puedes practicar la introducción exacta de "Carmen de Bolívar" en números Keyner dentro de la pestaña Tablaturas.',
-            actionTarget: { tab: 'tabs', itemId: 'tab_keyner_carmen_bolivar', label: 'Abrir TAB Carmen de Bolívar (Keyner)' }
+            body: `• **Patrón Porro Sabanero**: \`B1 · ↓ ↑ ✕ ↑ B2 ↓\` — mezcla un bajo amplio inicial con dos golpes sincopados de aire sabanero.\n• En **"Carmen de Bolívar"** (libro «Haga Música con la Guitarra» p.41 en \`LA+\`), alternas **A (LA+)** y **E7 (5ª LA)** mientras el requinto/vientos cantan \`22-22-23-10 · 24-10-12-10\`.`,
+            highlightBox: 'Puedes practicar la introducción exacta de "Carmen de Bolívar" en números del método dentro de la pestaña Tablaturas.',
+            actionTarget: { tab: 'tabs', itemId: 'tab_keyner_carmen_bolivar', label: 'Abrir TAB Carmen de Bolívar (libro)' }
           },
           {
             type: 'quiz',
             theoryId: 'cumbia_porro_groove',
-            question: 'En el Porro Sabanero ("Carmen de Bolívar" en el libro de Keyner), ¿qué papel juega el rasgueo sincopado `↓ ↑ ✕ ↑ B2 ↓`?',
+            question: 'En el Porro Sabanero ("Carmen de Bolívar" en el libro «Haga Música con la Guitarra»), ¿qué papel juega el rasgueo sincopado `↓ ↑ ✕ ↑ B2 ↓`?',
             options: [
               'Marcar los 4 tiempos iguales, sin síncopa, como una marcha',
               'Imitar la banda: golpe firme, síncopa central y rebote',
@@ -1866,7 +1866,7 @@ export const SKILL_UNITS = [
               '4ª cuerda traste 2 (Mi) seguido de 1ª traste 1 (Fa)'
             ],
             correctIndex: 0,
-            explanation: '¡Lectura Keyner ágil! 24 = 2ª cuerda traste 4 (nota de paso cromática Re# hacia Mi al aire = 10).'
+            explanation: '¡Lectura numérica ágil! 24 = 2ª cuerda traste 4 (nota de paso cromática Re# hacia Mi al aire = 10).'
           },
           {
             type: 'fretboard_find',
@@ -1959,7 +1959,7 @@ export const SKILL_UNITS = [
         title: 'El Acorde Disminuido (DIS.) en "Oropel" y Cantos Andinos',
         icon: '💎',
         xp: 45,
-        summary: 'Usa el acorde D#dim7 ("DIS." en Keyner) para enlazar tensiones dramáticas de pasillo.',
+        summary: 'Usa el acorde D#dim7 ("DIS." en el método numérico) para enlazar tensiones dramáticas de pasillo.',
         objectives: [
           'Tocar un acorde disminuido 7 y moverlo de 3 en 3 trastes',
           'Cambiar Am ⇄ E7 8 veces en 30 s'
@@ -1972,7 +1972,7 @@ export const SKILL_UNITS = [
           {
             type: 'theory',
             theoryId: 'homonymous_modulation_dim',
-            badge: 'Color Dramático · Libro Keyner p.20 (Oropel)',
+            badge: 'Color Dramático · Libro «Haga Música con la Guitarra» p.20 (Oropel)',
             title: 'Por qué los pasillos usan el misterioso acorde DIS.',
             body: `En la página 20 de *Haga Música con la Guitarra* ("Oropel" de Jorge Villamil), justo en *"Si apuestas al amor... cuántas traiciones"*, aparece marcado el símbolo **\`DIS.\`** (**Disminuido 7**, en este tono **D#dim7**):\n• Se construye apilando **terceras menores exactas** (\` + '\`0 - 3 - 6 - 9\`' + \`).\n• Su simetría le da una tensión cinematográfica irresistible que pide resolver medio tono arriba hacia **E / Em** o **B7**.\n• En guitarra: pisa \`xx1212\` en las 4 primeras cuerdas.`,
             highlightBox: 'Si deslizas la figura de `xx1212` exactamente 3 trastes hacia arriba (`xx4545`), obtienes exactamente LAS MISMAS 4 NOTAS invertidas!',
@@ -1981,7 +1981,7 @@ export const SKILL_UNITS = [
           {
             type: 'quiz',
             theoryId: 'homonymous_modulation_dim',
-            question: 'En "Oropel" (pág. 20 de Keyner Ramírez), ¿qué simboliza la abreviatura "DIS." sobre la palabra "Si apuestas al amor"?',
+            question: 'En "Oropel" (pág. 20 del libro), ¿qué simboliza la abreviatura "DIS." sobre la palabra "Si apuestas al amor"?',
             options: [
               'Diminuendo: bajar el volumen gradualmente',
               'Acorde disminuido 7 (ej. D#dim7)',
@@ -2028,15 +2028,15 @@ export const SKILL_UNITS = [
     id: 'unit_7',
     number: 7,
     title: 'Armonía Aplicada: Familias, Dominantes y Capo',
-    subtitle: 'Tabla de Relaciones de Keyner, Dominantes Secundarios, Slash Chords y Capotraste',
+    subtitle: 'Tabla de Relaciones armónicas del libro, Dominantes Secundarios, Slash Chords y Capotraste',
     color: '#FF78C4',
     borderColor: '#E052A0',
     icon: '🧠',
-    sourceBook: 'Cordantonopulos, Keyner (p.5) & Cancionero Digital',
+    sourceBook: 'Cordantonopulos, K. Ramírez Mojica (p.5) & Cancionero Digital',
     lessons: [
       {
         id: 'u7_l1',
-        title: 'Tabla "Relaciones Armónicas" de Keyner (Primitivo, Relativo, 5ª)',
+        title: 'Tabla "Relaciones Armónicas" del libro (Primitivo, Relativo, 5ª)',
         icon: '🔗',
         xp: 45,
         summary: 'Comprende cómo nacen las familias de acordes para sacar cualquier canción de oído.',
@@ -2048,9 +2048,9 @@ export const SKILL_UNITS = [
           {
             type: 'theory',
             theoryId: 'keyner_harmonic_relations',
-            badge: 'Tabla Maestra · Keyner Ramírez p.5',
+            badge: 'Tabla Maestra · Libro, p.5',
             title: 'Los pilares armónicos de todo tono Mayor y Menor',
-            body: `En la tabla de Keyner cada tonalidad se rodea de acompañantes naturales:\n• **1. Tono Primitivo (I)**: la casa musical (ej. **Sol Mayor / G**).\n• **2. Relativo (VIm)**: su pareja emotiva que comparte la misma armadura (**Mi menor / Em** para Sol; **La menor / Am** para Do).\n• **3. 5ª Siguiente (Dominante V7)**: prepara el regreso a casa (**D7** para Sol; **G7** para Do; **A7** para Re).\n• **4. Subdominante (IV)**: abre el horizonte antes de volver al V7 (**C** en Sol; **F** en Do).`,
+            body: `En la tabla del libro cada tonalidad se rodea de acompañantes naturales:\n• **1. Tono Primitivo (I)**: la casa musical (ej. **Sol Mayor / G**).\n• **2. Relativo (VIm)**: su pareja emotiva que comparte la misma armadura (**Mi menor / Em** para Sol; **La menor / Am** para Do).\n• **3. 5ª Siguiente (Dominante V7)**: prepara el regreso a casa (**D7** para Sol; **G7** para Do; **A7** para Re).\n• **4. Subdominante (IV)**: abre el horizonte antes de volver al V7 (**C** en Sol; **F** en Do).`,
             highlightBox: 'Si una canción está en G y escuchas que "cambia de color" suavemente hacia la tristeza sin salirse del tono, casi seguro fue a su Relativo Em.',
             demoChord: 'G'
           },
@@ -2566,7 +2566,7 @@ export const SKILL_UNITS = [
     color: '#CE82FF',
     borderColor: '#A55EEA',
     icon: '🚀',
-    sourceBook: 'Fran Cordón, Keyner Ramírez & Repertorio Maestro',
+    sourceBook: 'Fran Cordón, K. Ramírez Mojica & Repertorio Maestro',
     lessons: [
       {
         id: 'u9_l1',
@@ -2677,7 +2677,7 @@ export const SKILL_UNITS = [
           {
             type: 'fretboard_find',
             theoryId: 'scales_improvisation_mixolydian',
-            question: 'Marca esa nota sensible SOL# (G#) en 3ª cuerda traste 1 (código Keyner 31):',
+            question: 'Marca esa nota sensible SOL# (G#) en 3ª cuerda traste 1 (código numérico 31):',
             targetString: 3,
             targetFret: 1,
             hint: '3ª cuerda desde abajo, primer traste.'
@@ -2754,7 +2754,7 @@ export const SKILL_UNITS = [
         title: 'Gran Síntesis Intermedia: Repertorio de Misa + Parranda',
         icon: '🏆',
         xp: 75,
-        summary: 'Demuestra tu dominio integral combinando teoría, diapasón, método Keyner y oído vivo.',
+        summary: 'Demuestra tu dominio integral combinando teoría, diapasón, método numérico y oído vivo.',
         objectives: [
           'Tocar una alabanza y un aire colombiano completos',
           'Mantener 100 BPM sin metrónomo (80% de pulsos a tiempo)'
@@ -2765,14 +2765,14 @@ export const SKILL_UNITS = [
             theoryId: 'keyner_harmonic_relations',
             badge: 'Graduación Intermedia CuerdaViva!',
             title: 'Tu caja de herramientas completa de guitarrista',
-            body: `Ya cuentas con el arsenal completo del guitarrista intermedio:\n• **Lectura Triple**: Tablatura moderna, Cifrado Americano/Latino y **Método Numérico 10–60 de Keyner Ramírez**.\n• **Control Rítmico Total**: 4/4, 2/4, 3/4, 6/8, Chasquido, Arpegios Carulli y **Bajos Alternos B1/B2** en Paseo, Merengue, Cumbia, Porro y Pasillo.\n• **Armonía Funcional**: Dominantes Secundarios (\` + '\`V7/IV, V7/VI\`' + \`), Slash Chords, \` + '\`DIS.\`' + \`, Cejilla CAGED y Pentatónica/Mixolidia.`,
+            body: `Ya cuentas con el arsenal completo del guitarrista intermedio:\n• **Lectura Triple**: Tablatura moderna, Cifrado Americano/Latino y **Método Numérico 10–60**.\n• **Control Rítmico Total**: 4/4, 2/4, 3/4, 6/8, Chasquido, Arpegios Carulli y **Bajos Alternos B1/B2** en Paseo, Merengue, Cumbia, Porro y Pasillo.\n• **Armonía Funcional**: Dominantes Secundarios (\` + '\`V7/IV, V7/VI\`' + \`), Slash Chords, \` + '\`DIS.\`' + \`, Cejilla CAGED y Pentatónica/Mixolidia.`,
             highlightBox: '¡No olvides culminar el Reto de 30 Días para generar tu Diploma oficial imprimible!',
-            actionTarget: { tab: 'guitar3d', itemId: 'keyner_map', label: 'Abrir Mapa 3D Interactivo + Tablas Keyner' }
+            actionTarget: { tab: 'guitar3d', itemId: 'keyner_map', label: 'Abrir Mapa 3D Interactivo + Tabla de armonía' }
           },
           {
             type: 'quiz',
             theoryId: 'keyner_numeric_grid',
-            question: 'Para finalizar con broche de oro el Método Keyner: ¿qué cuerda, traste y nota exacta es el código "23"?',
+            question: 'Para finalizar con broche de oro el Método numérico: ¿qué cuerda, traste y nota exacta es el código "23"?',
             options: [
               '3ª cuerda traste 2 (La)',
               '2ª cuerda traste 3 (Re)',
@@ -2840,7 +2840,7 @@ export const UNIT_CAPSTONES = {
   unit_1: { task: 'Alterna Em y Am durante 8 compases de 4/4, un rasgueo por pulso a 60 BPM, sin detenerte.', songId: null },
   unit_2: { task: 'Toca "Los Pollitos Dicen" o "Alabaré" completa, cantando, con el rasgueo 4/4.', songId: 'pop_los_pollitos' },
   unit_3: { task: 'Toca "Cumpleaños Feliz" en vals 3/4 con bajo y rasgueo (BUM · chas · chas).', songId: 'pop_cumpleanos_feliz' },
-  unit_4: { task: 'Toca la melodía de "Estrellita" en TAB o la intro de "Pueblito Viejo" en código Keyner.', songId: 'pop_estrellita' },
+  unit_4: { task: 'Toca la melodía de "Estrellita" en TAB o la intro de "Pueblito Viejo" en código numérico.', songId: 'pop_estrellita' },
   unit_5: { task: 'Acompaña 16 compases de un paseo o una cumbia con su rasgueo característico.', songId: null },
   unit_6: { task: 'Toca "Los Peces en el Río" o un pasillo con la modulación de menor a mayor.', songId: 'pop_los_peces_en_el_rio' },
   unit_7: { task: 'Transporta una alabanza con capotraste y tócala completa en el nuevo tono.', songId: null },
@@ -2857,7 +2857,7 @@ export const RETO_30_DIAS = [
   { day: 3,  week: 1, title: 'El Acorde Rey: Sol Mayor (G) y Re Mayor (D)', focus: 'Aprende el dedo pivote en 2ª cuerda traste 3 para cambiar entre G y D sin mirar.', minutes: 15, songId: 'reto_alabare', xp: 25 },
   { day: 4,  week: 1, title: 'El Vaivén de Mano Derecha (Balada Básica)', focus: 'Domina el rasgueo ↓ · ↓ ↑ · ↑ ↓ ↑ ("VOY PIE-DRA TA-PIE-DRA") a 72 BPM sobre Em y G.', minutes: 15, rhythmId: 'pop_folk', xp: 25 },
   { day: 5,  week: 1, title: 'Tu Primera Alabanza: Alabaré a mi Señor', focus: 'Une G, Em, C y D7 con marcha alegre. ¡No detengas la mano derecha aunque un dedo tarde en llegar!', minutes: 20, songId: 'reto_alabare', xp: 30 },
-  { day: 6,  week: 1, title: 'Escala de Do en Método Numérico Keyner (10–60)', focus: 'Toca la escala 53-40-42-43-30-32-20-21... de Keyner Ramírez con el modo Método Keyner en Tablaturas.', minutes: 15, tabId: 'tab_keyner_escala_do', xp: 25 },
+  { day: 6,  week: 1, title: 'Escala de Do en Método Numérico (10–60)', focus: 'Toca la escala 53-40-42-43-30-32-20-21... del libro con el modo Método numérico en Tablaturas.', minutes: 15, tabId: 'tab_keyner_escala_do', xp: 25 },
   { day: 7,  week: 1, title: 'Hito Semana 1: Vive Jesús el Señor', focus: 'Toca de principio a fin "Vive Jesús" acompañando con la línea de tiempo de progresiones.', minutes: 20, songId: 'reto_vive_jesus', xp: 35 },
 
   { day: 8,  week: 2, title: 'Do Mayor (C) Cristalino y Puente a Am', focus: 'Practica el cambio de 1 solo dedo entre C y Am + Dm y G7 (Círculo de Do).', minutes: 15, songId: 'ms_tan_cerca_de_mi', xp: 25 },
@@ -2871,18 +2871,18 @@ export const RETO_30_DIAS = [
   { day: 15, week: 3, title: 'Arpegio Clásico p-i-m-a-m-i de Carulli', focus: 'Asigna cada dedo a su cuerda fija y practica el estudio de arpegios sin mirar tu mano derecha.', minutes: 15, tabId: 'tab_carulli_arpegio', rhythmId: 'arp_44_pima', xp: 30 },
   { day: 16, week: 3, title: 'Hora Santa en Arpegio: Nadie Te Ama Como Yo', focus: 'Acompaña con delicadeza en arpegio y puntea la introducción de Martín Valverde.', minutes: 20, songId: 'ms_nadie_te_ama', tabId: 'tab_nadie_te_ama', xp: 35 },
   { day: 17, week: 3, title: 'Dios Está Aquí y el Círculo de Re (Bm)', focus: 'Usa Bm7 abierto o tu primera media cejilla para tocar y puntear "Dios Está Aquí".', minutes: 20, songId: 'ms_dios_esta_aqui', tabId: 'tab_dios_esta_aqui', xp: 35 },
-  { day: 18, week: 3, title: 'Pasillo Libro Keyner: Espumas y Oropel (DIS.)', focus: 'Explora el acorde Disminuido (DIS.) y el rasgueo de Pasillo Andino en las piezas de Jorge Villamil.', minutes: 20, songId: 'col_espumas', tabId: 'tab_keyner_espumas', xp: 35 },
+  { day: 18, week: 3, title: 'Pasillo Libro «Haga Música con la Guitarra»: Espumas y Oropel (DIS.)', focus: 'Explora el acorde Disminuido (DIS.) y el rasgueo de Pasillo Andino en las piezas de Jorge Villamil.', minutes: 20, songId: 'col_espumas', tabId: 'tab_keyner_espumas', xp: 35 },
   { day: 19, week: 3, title: '¡Bienvenido a Valledupar! El Paseo Vallenato', focus: 'Aprende el patrón B1 ↑ ✕ ↑ B2 ↑ ↓ ↑ acompañado por nuestra Caja Vallenata y Guacharaca.', minutes: 20, rhythmId: 'paseo_vallenato', tabId: 'tab_bajeo_vallenato', xp: 35 },
   { day: 20, week: 3, title: 'Tu Primer Vallenato Completo: Los Caminos de la Vida', focus: 'Combina el círculo menor vallenato (Am-Dm-G-C-E7) con el punteo icónico de Omar Geles.', minutes: 25, songId: 'val_caminos_vida', tabId: 'tab_caminos_vida', xp: 40 },
   { day: 21, week: 3, title: 'Hito Semana 3: La Gota Fría y Matilde Lina', focus: 'Disfruta el diálogo I ↔ V7 de Rafael Escalona y Leandro Díaz con punteos tradicionales.', minutes: 25, songId: 'val_gota_fria', tabId: 'tab_gota_fria', xp: 40 },
 
   { day: 22, week: 4, title: 'Calentamiento Intermedio: La Arañita 1-2-3-4 (Becerra)', focus: 'Fortalece el meñique y la coordinación de ambas manos a 80 y 96 BPM.', minutes: 15, tabId: 'tab_aranita_becerra', xp: 30 },
   { day: 23, week: 4, title: 'Cejilla sin Dolor: Conquistando F y Bm Completos', focus: 'Aplica el giro lateral del índice y el peso del brazo en "Ángeles de Dios" o "Renuévame".', minutes: 20, songId: 'reto_renuevame', xp: 40 },
-  { day: 24, week: 4, title: 'Cumbia Colombiana: La Piragua y El Año Viejo (Keyner)', focus: 'Siente el contratiempo del tambor llamador y toca el bordoneo clásico de cumbia y parranda.', minutes: 20, songId: 'col_la_piragua', tabId: 'tab_keyner_el_ano_viejo', xp: 40 },
+  { day: 24, week: 4, title: 'Cumbia Colombiana: La Piragua y El Año Viejo (libro)', focus: 'Siente el contratiempo del tambor llamador y toca el bordoneo clásico de cumbia y parranda.', minutes: 20, songId: 'col_la_piragua', tabId: 'tab_keyner_el_ano_viejo', xp: 40 },
   { day: 25, week: 4, title: 'Vallenato Lírico & Vals: Pueblito Viejo y Ausencia Sentimental', focus: 'Domina la modulación Am → A de José A. Morales y el paseo poético de Silvio Brito.', minutes: 25, songId: 'col_pueblito_viejo', tabId: 'tab_keyner_pueblito_viejo', xp: 45 },
   { day: 26, week: 4, title: 'Porro Festivo: Carmen de Bolívar y Colombia Tierra Querida', focus: 'Ejecuta las modulaciones de Lucho Bermúdez con rasgueo brillante de porro sabanero.', minutes: 20, songId: 'col_carmen_de_bolivar', tabId: 'tab_keyner_carmen_bolivar', xp: 40 },
   { day: 27, week: 4, title: 'Merengue Vallenato (6/8) y Bambuco Andino', focus: 'Acelera tu muñeca derecha alternando 6/8 caribeño (Casa en el Aire) y síncopa andina.', minutes: 20, songId: 'val_casa_en_el_aire', rhythmId: 'merengue_vallenato', xp: 40 },
   { day: 28, week: 4, title: 'Mapa Pentatónico e Improvisación en el Mástil', focus: 'Aprende la Caja 1 Pentatónica en el traste 5 y juega 3 rondas de "Caza-Notas" con tu guitarra.', minutes: 20, tabId: 'tab_mapa_pentatonico', actionTab: 'fretboard', xp: 45 },
-  { day: 29, week: 4, title: 'Transposición, Capotraste y Tabla de Keyner en Vivo', focus: 'Toma 2 alabanzas y 1 vallenato y transpórtalos al tono ideal de tu propia voz.', minutes: 20, songId: 'col_oropel', xp: 40 },
+  { day: 29, week: 4, title: 'Transposición, Capotraste y Tabla de armonía en Vivo', focus: 'Toma 2 alabanzas y 1 vallenato y transpórtalos al tono ideal de tu propia voz.', minutes: 20, songId: 'col_oropel', xp: 40 },
   { day: 30, week: 4, title: '🏆 Gran Concierto Final: Alabanza, Pasillo y Folclor', focus: '¡Toca un repertorio continuo de 2 Alabanzas Católicas + 2 Clásicos Colombianos para graduarte!', minutes: 30, songId: 'val_sin_medir_distancias', xp: 100 }
 ];

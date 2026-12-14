@@ -1079,6 +1079,50 @@ FINAL
 [Am]A la nanita nana... nanita nana... nanita ea [Dm]mi Jesús tiene [Am]sueño bendito
 [E7]sea... bendito [Am]sea...`
   },
+
+  {
+    id: 'col_vamos_pastorcitos',
+    title: 'Vamos, Vamos Pastorcitos',
+    author: 'Villancico tradicional · atribuido a Fray Tomás Becerra (Libro Keyner Ramírez p.100)',
+    category: 'popular',
+    occasion: 'Navidad',
+    sourceMethod: 'keyner',
+    liturgicalType: 'Villancico · Vals rápido',
+    key: 'A',
+    rhythmId: 'vals',
+    bpm: 150,
+    difficulty: 2,
+    featured: true,
+    keynerIntro: '10-10-10-10-12-10-12-10-12-10-14 · 23 · 23-23-23-23-10-23-10-23-10-23-12 · 22 · 10-10-10-10-12-10 · 10-10-15-14-14-12 · 17-15-14-15-14-12-12-10 · 10-10-10-12-14-12-10-23-22-20-32 (Cód. Keyner)',
+    youtubeQuery: 'vamos vamos pastorcitos villancico guitarra acordes',
+    theoryNote: 'Vals rápido en La Mayor: LA+ (A) y 5ª de La (E7) sostienen casi toda la canción. En "veremos todos al Dios del amor" aparece la 5ª de Re (A7), dominante secundaria que lleva a RE+ (D, subdominante): I – V7/IV – IV. Activa la notación "Método Keyner" para ver LA+, 5LA, 5RE y RE+.',
+    progressionLoop: ['A', 'E7', 'A', 'A7', 'D', 'A', 'E7', 'A'],
+    content: `ESTROFA 1
+[A]Vamos, vamos, vamos, vamos
+pastor[E7]citos... vamos, vamos,
+vamos, vamos a Be[A]lén... y
+veremos [A7]todos al Dios del a[D]mor...
+con los perfumes del [A]alma...
+y los home[E7]najes de la adora[A]ción...
+
+ESTROFA 2
+En el [A]portal... de Belén...
+hay estrellas, sol y [E7]luna, la Virgen
+y San Jo[A]sé... la Virgen y San
+Jo[E7]sé y el Niño Dios en la [A]cuna...
+
+CORO
+Vamos, vamos, [A]vamos, vamos pastor[E7]citos... vamos, vamos, vamos, vamos
+a Be[A]lén... y veremos [A7]todos al Dios del a[D]mor... con los perfumes del [A]alma
+y los home[E7]najes de la adora[A]ción... entre tanto, San José... lo acaricia en
+sus [E7]brazos... y la Virgen Ma[A]ría... y la Virgen Ma[E7]ría... lo acaricia en su
+re[A]gazo... Vamos, vamos, vamos, vamos pastor[E7]citos...
+
+ESTROFA 3
+Pastor[A]citos... gran noticia... grata nueva... os voy a [E7]dar... que tres Reyes
+del o[A]riente... que tres Reyes del o[E7]riente... se dirigen al por[A]tal...
+Vamos, vamos, vamos, vamos pastor[E7]citos... [A]`
+  },
   // ==========================================================================
   // CANCIONES PARA TODOS (DOMINIO PÚBLICO / TRADICIONALES)
   // Repertorio que todo guitarrista debería saber tocar en una reunión.

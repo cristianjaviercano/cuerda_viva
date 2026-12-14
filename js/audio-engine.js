@@ -232,6 +232,13 @@ class AudioEngine {
       return;
     }
 
+    // Rasgueado apagando (Keyner): rasgueo corto y seco + golpe de palma
+    if (stepCode === 'XA') {
+      stringMidis.filter(n => n > 0).forEach((m, k) => this.playMidi(m, 0.09, 0.26, 'nylon', t + k * 0.01));
+      this.playPalmMuteChasquido(t + 0.02);
+      return;
+    }
+
     if (stepCode === 'B' || stepCode === 'B1' || stepCode === 'p') {
       let m = stringMidis[bass1StringIdx];
       if (!m || m < 0) m = stringMidis.find(n => n > 0) || 48;

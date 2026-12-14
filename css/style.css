@@ -4980,3 +4980,14 @@ button, select, input {
 .cof-inline-toggle { display: inline-flex; margin-left: 8px; }
 .cof-source { text-align: center; }
 .cof-source a { color: var(--duo-blue-dark); }
+
+/* ---- Ritmos del Método Keyner (signos del libro) ---- */
+.keyner-book-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 14px; padding: 10px 12px; border: 2px dashed #C7D2FE; border-radius: 14px; background: #EEF2FF; color: #3730A3; }
+.keyner-signs { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.keyner-sign { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 10px; background: #FFFFFF; border: 2px solid #A5B4FC; font-size: 1.25rem; font-weight: 800; line-height: 1; }
+.keyner-sign-bajo { color: #0369A1; }
+.keyner-sign-apagado, .keyner-sign-rasgApagando { color: #B91C1C; border-style: dashed; }
+.keyner-sign-pausa { font-family: Georgia, serif; }
+.keyner-sign-imami { font-size: .85rem; letter-spacing: .04em; }
+.keyner-song-rhythm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.keyner-song-rhythm .keyner-sign { min-width: 28px; height: 28px; font-size: 1.05rem; }

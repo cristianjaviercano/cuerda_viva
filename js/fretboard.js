@@ -19,6 +19,7 @@ import {
 } from './music-theory.js';
 import { CHORDS_DB, getChordData, renderChordSVG } from './chords-db.js';
 import { audioEngine } from './audio-engine.js';
+import { KEYNER_CHORD_TABLE } from './keyner-rhythms.js';
 import { pitchDetector } from './pitch-detector.js';
 
 // Filtros del diccionario → categorías reales de CHORDS_DB
@@ -38,6 +39,7 @@ export const KEYNER_FIFTHS = [
   { chord: 'A#7', of: 'MIb' }, { chord: 'F7', of: 'SIb' }, { chord: 'C7', of: 'FA' }
 ];
 const KEYNER_FIFTH_OF = Object.fromEntries(KEYNER_FIFTHS.map(f => [f.chord, f.of]));
+const KEYNER_TABLE_LABEL = Object.fromEntries(KEYNER_CHORD_TABLE.flatMap(g => g.chords));
 
 const TOTAL_FRETS = 15; // 0 (al aire) hasta traste 15
 const INLAY_FRETS = new Set([3, 5, 7, 9, 12, 15]);
@@ -391,6 +393,11 @@ export class FretboardStudio {
     if (this.dictFilter === 'all') {
       return entries;
     }
+    if (this.dictFilter === 'keyner') {
+      return KEYNER_CHORD_TABLE.flatMap(g => g.chords)
+        .filter(([ch]) => CHORDS_DB[ch])
+        .map(([ch]) => [ch, CHORDS_DB[ch]]);
+    }
     if (this.dictFilter === 'quintas') {
       return KEYNER_FIFTHS
         .filter(f => CHORDS_DB[f.chord])
@@ -593,6 +600,7 @@ export class FretboardStudio {
                 ['top12', '🏅 Top 12 Cancionero'],
                 ['Mayor', '☀️ Mayores'],
                 ['Menor', '🌙 Menores'],
+                ['keyner', '📕 Tabla Keyner (p. 20-21)'],
                 ['quintas', '5️⃣ Quintas (Keyner)'],
                 ['Séptima', '⚡ Séptimas (7)'],
                 ['Especial', '🪜 Puentes / Slash'],
@@ -603,6 +611,8 @@ export class FretboardStudio {
             </div>
           </div>
 
+          ${this.dictFilter === 'keyner' ? `
+            <p class="muted-hint fb-quintas-hint">Tabla de acordes del libro de Keyner (pp. 20-21): para cada tono, su <strong>Mayor (+)</strong>, su <strong>Menor (-)</strong> y su <strong>5ª</strong>. Aprende los tres juntos: casi todas las canciones del libro usan solo esa familia.</p>` : ''}
           ${this.dictFilter === 'quintas' ? `
             <p class="muted-hint fb-quintas-hint">En el libro de Keyner, la <strong>5ª DE X</strong> es el acorde de séptima (dominante) que lleva a <strong>X+</strong> o <strong>X-</strong>: 5ª de Sol = Re7, 5ª de La = Mi7. Están ordenadas por el círculo de quintas; usa <em>🔍 Variantes</em> para ver la posición abierta y la de cejilla.</p>` : ''}
           <div class="fb-chord-cards-grid">
@@ -612,7 +622,9 @@ export class FretboardStudio {
                 <div class="duo-chord-dict-item" data-dictchord="${chKey}">
                   <div class="dict-item-head">
                     <span class="dict-chord-badge" style="background:${col.bg};color:${col.text}">${chKey}</span>
-                    ${this.dictFilter === 'quintas' && KEYNER_FIFTH_OF[chKey]
+                    ${this.dictFilter === 'keyner' && KEYNER_TABLE_LABEL[chKey]
+                      ? `<span class="dict-rank-tag">${KEYNER_TABLE_LABEL[chKey]}</span>`
+                      : this.dictFilter === 'quintas' && KEYNER_FIFTH_OF[chKey]
                       ? `<span class="dict-rank-tag">5ª DE ${KEYNER_FIFTH_OF[chKey]}</span>`
                       : chObj.top12Rank ? `<span class="dict-rank-tag">Top #${chObj.top12Rank}</span>` : `<span class="dict-cat-tag">${chObj.category}</span>`}
                   </div>

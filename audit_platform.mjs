@@ -1266,6 +1266,19 @@ async function runAudit() {
       'El Mástil tiene el filtro "Quintas (Keyner)" con las 12 quintas ordenadas por el círculo');
   }
 
+  // ---- 19. Intro Keyner → notas (lectura en piano) ----
+  {
+    const { keynerIntroToNotes } = await import('./js/music-theory.js');
+    assert(keynerIntroToNotes('10-23-32-41-52-60') === 'Mi4-Re4-La3-Re#3-Si2-Mi2', 'Intro Keyner a notas: cuerda+traste → nota con octava real (10 = Mi4, 60 = Mi2)');
+    assert(keynerIntroToNotes('23 · 22-20 (BIS) (Cód. Keyner)') === 'Re4 · Do#4-Si3 (BIS) (Cód. Keyner)', 'Conserva separadores y textos (BIS) al convertir');
+    assert(keynerIntroToNotes('17', { american: true }) === 'B4', 'Opción en cifrado americano (17 = B4)');
+    const withIntro = MASTER_SONGS.filter(sg => sg.keynerIntro);
+    assert(withIntro.length >= 9 && withIntro.every(sg => !/\b[1-6]\d{1,2}\b/.test(keynerIntroToNotes(sg.keynerIntro))),
+      `Las ${withIntro.length} intros Keyner se convierten completas a notas (sin códigos sin traducir)`);
+    const ssSrc = fs.readFileSync(path.join(__dirname, 'js/song-studio.js'), 'utf8');
+    assert(/data-intro-toggle/.test(ssSrc) && /keyner-intro-notes/.test(ssSrc), 'La ficha de la canción tiene el botón para pasar de números a notas');
+  }
+
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);
   console.log('='.repeat(72));

@@ -171,6 +171,20 @@ export function parseKeynerFretCode(code) {
   return { stringNum, fret, s: stringNum, f: fret, code: s, midi: getFretMidi(stringNum, fret) };
 }
 
+/**
+ * Convierte la intro numérica de Keyner (cuerda+traste, p. ej. "23-10") a nombres
+ * de nota con su octava real (Do4 = Do central del piano). Conserva separadores
+ * y textos como "(BIS)". La guitarra suena en esas alturas exactas.
+ */
+export function keynerIntroToNotes(text, { american = false } = {}) {
+  return String(text || '').replace(/\b[1-6]\d{1,2}\b/g, code => {
+    const p = parseKeynerFretCode(code);
+    if (!p) return code;
+    const info = midiToNoteInfo(p.midi);
+    return `${american ? info.note : info.noteEs}${info.octave}`;
+  });
+}
+
 export function formatKeynerChordSymbol(chord) {
   if (!chord) return '';
   const norm = normalizeChordToAmerican(chord);

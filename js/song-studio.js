@@ -27,6 +27,7 @@ import {
   transposeChord,
   getNoteColor,
   formatChordLabel,
+  keynerIntroToNotes,
   parseChord,
   NOTES
 } from './music-theory.js';
@@ -420,7 +421,12 @@ export class SongStudio {
 
               ${song.keynerIntro ? `
                 <div class="harmonic-insight-banner" style="background:#EEF2FF;border-color:#C7D2FE;color:#3730A3;">
-                  <span>📕 <strong>Intro Numérica Libro Keyner:</strong> <code>${h(song.keynerIntro)}</code></span>
+                  <span>📕 <strong>Intro Libro Keyner:</strong>
+                    <code class="keyner-intro-num">${h(song.keynerIntro)}</code>
+                    <code class="keyner-intro-notes hidden">${h(keynerIntroToNotes(song.keynerIntro).replace(/\s*\(Cód\. Keyner\)/, ""))}</code>
+                    <button type="button" class="duo-btn btn-outline btn-xs" data-intro-toggle aria-pressed="false">🎹 Ver en notas</button>
+                    <small class="muted-hint keyner-intro-notes hidden">Alturas reales: Do4 = Do central del piano. Cuerda+traste → nota (23 = 2ª cuerda, traste 3 = Re4).</small>
+                  </span>
                 </div>
               ` : ''}
 
@@ -530,6 +536,14 @@ export class SongStudio {
   }
 
   _bindEvents() {
+    this.container.querySelectorAll('[data-intro-toggle]').forEach(btn => btn.addEventListener('click', () => {
+      const box = btn.closest('.harmonic-insight-banner');
+      const showNotes = btn.getAttribute('aria-pressed') !== 'true';
+      box.querySelectorAll('.keyner-intro-notes').forEach(el => el.classList.toggle('hidden', !showNotes));
+      box.querySelector('.keyner-intro-num')?.classList.toggle('hidden', showNotes);
+      btn.setAttribute('aria-pressed', String(showNotes));
+      btn.textContent = showNotes ? '🔢 Ver en números' : '🎹 Ver en notas';
+    }));
     const searchInput = this.container.querySelector('#ss-search-input');
     if (searchInput) {
       searchInput.addEventListener('input', () => {

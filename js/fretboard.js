@@ -21,6 +21,24 @@ import { CHORDS_DB, getChordData, renderChordSVG } from './chords-db.js';
 import { audioEngine } from './audio-engine.js';
 import { pitchDetector } from './pitch-detector.js';
 
+// Filtros del diccionario → categorías reales de CHORDS_DB
+const DICT_FILTER_GROUPS = {
+  Mayor: ['Mayor'],
+  Menor: ['Menor'],
+  'Séptima': ['Dominante 7', 'Séptima / Color'],
+  Especial: ['Bajo Invertido', 'Disminuido']
+};
+
+// Las "quintas" del Método Keyner: la 5ª DE X es el acorde dominante (7) que
+// resuelve en X+ o X-. Ordenadas por el círculo de quintas.
+export const KEYNER_FIFTHS = [
+  { chord: 'G7', of: 'DO' }, { chord: 'D7', of: 'SOL' }, { chord: 'A7', of: 'RE' },
+  { chord: 'E7', of: 'LA' }, { chord: 'B7', of: 'MI' }, { chord: 'F#7', of: 'SI' },
+  { chord: 'C#7', of: 'FA#' }, { chord: 'G#7', of: 'DO#' }, { chord: 'D#7', of: 'LAb' },
+  { chord: 'A#7', of: 'MIb' }, { chord: 'F7', of: 'SIb' }, { chord: 'C7', of: 'FA' }
+];
+const KEYNER_FIFTH_OF = Object.fromEntries(KEYNER_FIFTHS.map(f => [f.chord, f.of]));
+
 const TOTAL_FRETS = 15; // 0 (al aire) hasta traste 15
 const INLAY_FRETS = new Set([3, 5, 7, 9, 12, 15]);
 const STRING_NAMES_1_TO_6 = [
@@ -373,7 +391,13 @@ export class FretboardStudio {
     if (this.dictFilter === 'all') {
       return entries;
     }
-    return entries.filter(([, d]) => d.category === this.dictFilter);
+    if (this.dictFilter === 'quintas') {
+      return KEYNER_FIFTHS
+        .filter(f => CHORDS_DB[f.chord])
+        .map(f => [f.chord, CHORDS_DB[f.chord]]);
+    }
+    const groups = DICT_FILTER_GROUPS[this.dictFilter] || [this.dictFilter];
+    return entries.filter(([, d]) => groups.includes(String(d.category).trim()));
   }
 
   render() {
@@ -569,6 +593,7 @@ export class FretboardStudio {
                 ['top12', '🏅 Top 12 Cancionero'],
                 ['Mayor', '☀️ Mayores'],
                 ['Menor', '🌙 Menores'],
+                ['quintas', '5️⃣ Quintas (Keyner)'],
                 ['Séptima', '⚡ Séptimas (7)'],
                 ['Especial', '🪜 Puentes / Slash'],
                 ['all', '📖 Todos']
@@ -578,6 +603,8 @@ export class FretboardStudio {
             </div>
           </div>
 
+          ${this.dictFilter === 'quintas' ? `
+            <p class="muted-hint fb-quintas-hint">En el libro de Keyner, la <strong>5ª DE X</strong> es el acorde de séptima (dominante) que lleva a <strong>X+</strong> o <strong>X-</strong>: 5ª de Sol = Re7, 5ª de La = Mi7. Están ordenadas por el círculo de quintas; usa <em>🔍 Variantes</em> para ver la posición abierta y la de cejilla.</p>` : ''}
           <div class="fb-chord-cards-grid">
             ${dictEntries.map(([chKey, chObj]) => {
               const col = NOTE_COLORS[chKey.replace(/m.*|7.*|sus.*|add.*|maj.*|\/.*/g, '')] || NOTE_COLORS.C;
@@ -585,7 +612,9 @@ export class FretboardStudio {
                 <div class="duo-chord-dict-item" data-dictchord="${chKey}">
                   <div class="dict-item-head">
                     <span class="dict-chord-badge" style="background:${col.bg};color:${col.text}">${chKey}</span>
-                    ${chObj.top12Rank ? `<span class="dict-rank-tag">Top #${chObj.top12Rank}</span>` : `<span class="dict-cat-tag">${chObj.category}</span>`}
+                    ${this.dictFilter === 'quintas' && KEYNER_FIFTH_OF[chKey]
+                      ? `<span class="dict-rank-tag">5ª DE ${KEYNER_FIFTH_OF[chKey]}</span>`
+                      : chObj.top12Rank ? `<span class="dict-rank-tag">Top #${chObj.top12Rank}</span>` : `<span class="dict-cat-tag">${chObj.category}</span>`}
                   </div>
                   <div class="dict-chord-es-name">${chObj.nameEs}</div>
                   <div class="dict-svg-wrap">

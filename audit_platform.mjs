@@ -1240,6 +1240,32 @@ async function runAudit() {
   assert(DRAW_STEPS.length === 4 && DRAW_STEPS[0].reveal.join(' ') === 'F C G D A E B' && DRAW_STEPS[3].minors, 'Método para dibujar el círculo en 4 pasos (Fa-Do-Sol-Re-La-Mi-Si → bemoles → enarmonías → menores)');
   assert(CIRCLE_SOURCE.author === 'Pablo Fernández-Cid' && BOOKS.some(b => /ciclo de quintas/i.test(b.title)), 'La fuente del círculo de quintas está acreditada en la sección y en Créditos');
 
+  // ---- 18. Mástil: las 12 quintas (dominantes) del Método Keyner ----
+  console.log('\n[18] Mástil: quintas Keyner y filtros del diccionario...');
+  {
+    const PCN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const OPEN_PC = [4, 9, 2, 7, 11, 4];
+    for (const root of PCN) {
+      const name = `${root}7`;
+      const d = CHORDS_DB[name];
+      assert(d && d.category === 'Dominante 7' && d.voicings.length >= 2, `CHORDS_DB tiene ${name} (5ª de ${PCN[(PCN.indexOf(root) + 5) % 12]}) con posición abierta/sin cejilla y alternativa`);
+      const r = PCN.indexOf(root);
+      const want = new Set([r, (r + 4) % 12, (r + 7) % 12, (r + 10) % 12]);
+      const ok = (d?.voicings || []).every(v => {
+        const pcs = v.frets.map((f, i) => (f < 0 ? null : (OPEN_PC[i] + f) % 12)).filter(x => x !== null);
+        return pcs.every(pc => want.has(pc)) && [r, (r + 4) % 12, (r + 10) % 12].every(pc => pcs.includes(pc));
+      });
+      assert(ok, `Todas las digitaciones de ${name} suenan fundamental, 3ª y 7ª sin notas ajenas`);
+    }
+    const fbSrc = fs.readFileSync(path.join(__dirname, 'js/fretboard.js'), 'utf8');
+    const groupsSrc = fbSrc.match(/const DICT_FILTER_GROUPS = \{([\s\S]*?)\};/)?.[1] || '';
+    const covered = new Set([...groupsSrc.matchAll(/'([^']+)'/g)].map(m => m[1]));
+    const cats = new Set(Object.values(CHORDS_DB).map(c => c.category));
+    assert([...cats].every(c => covered.has(c)), `Cada categoría del diccionario (${[...cats].join(', ')}) aparece en algún filtro del Mástil`);
+    assert((fbSrc.match(/\{ chord: '[A-G]#?7', of: '[^']+' \}/g) || []).length === 12 && /'quintas', '5️⃣ Quintas \(Keyner\)'/.test(fbSrc),
+      'El Mástil tiene el filtro "Quintas (Keyner)" con las 12 quintas ordenadas por el círculo');
+  }
+
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);
   console.log('='.repeat(72));

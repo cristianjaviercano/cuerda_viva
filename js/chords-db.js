@@ -184,7 +184,8 @@ export const CHORDS_DB = {
     category: 'Dominante 7',
     tip: 'Agrega el meñique (dedo 4) en 3ª cuerda traste 3 sobre Do Mayor. Llama con fuerza a Fa Mayor (V7/IV) en "Pescador de Hombres".',
     voicings: [
-      { label: 'Abierta Clásica', frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0], baseFret: 1, barre: null, bass1: 5, bass2: 4 }
+      { label: 'Abierta Clásica', frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0], baseFret: 1, barre: null, bass1: 5, bass2: 4 },
+      { label: 'Forma La7 · Cejilla Tr. 3', frets: [-1, 3, 5, 3, 5, 3], fingers: [0, 1, 3, 1, 4, 1], baseFret: 3, barre: { fret: 3, from: 5, to: 1 }, bass1: 5, bass2: 4 }
     ]
   },
   'D7': {
@@ -192,7 +193,8 @@ export const CHORDS_DB = {
     category: 'Dominante 7',
     tip: 'Triángulo invertido respecto a Re Mayor. Dominante de Sol Mayor (Matilde Lina, Ausencia Sentimental) y V7/IV en "Dios está aquí".',
     voicings: [
-      { label: 'Abierta Clásica', frets: [-1, 0, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3], baseFret: 1, barre: null, bass1: 4, bass2: 5 }
+      { label: 'Abierta Clásica', frets: [-1, 0, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3], baseFret: 1, barre: null, bass1: 4, bass2: 5 },
+      { label: 'Forma La7 · Cejilla Tr. 5', frets: [-1, 5, 7, 5, 7, 5], fingers: [0, 1, 3, 1, 4, 1], baseFret: 5, barre: { fret: 5, from: 5, to: 1 }, bass1: 5, bass2: 4 }
     ]
   },
   'E7': {
@@ -209,7 +211,8 @@ export const CHORDS_DB = {
     category: 'Dominante 7',
     tip: 'Dominante de Sib Mayor.',
     voicings: [
-      { label: 'Cejilla Traste 1', frets: [1, 3, 1, 2, 1, 1], fingers: [1, 3, 1, 2, 1, 1], baseFret: 1, barre: { fret: 1, from: 6, to: 1 }, bass1: 6, bass2: 5 }
+      { label: 'Cejilla Traste 1', frets: [1, 3, 1, 2, 1, 1], fingers: [1, 3, 1, 2, 1, 1], baseFret: 1, barre: { fret: 1, from: 6, to: 1 }, bass1: 6, bass2: 5 },
+      { label: 'Forma Re7 (sin cejilla, Tr. 3)', frets: [-1, -1, 3, 5, 4, 5], fingers: [0, 0, 1, 3, 2, 4], baseFret: 3, barre: null, bass1: 4, bass2: 3 }
     ]
   },
   'F#7': {
@@ -217,7 +220,8 @@ export const CHORDS_DB = {
     category: 'Dominante 7',
     tip: 'Dominante de Si Menor ("Dulce Doncella", "El Señor es mi Pastor").',
     voicings: [
-      { label: 'Cejilla Traste 2', frets: [2, 4, 2, 3, 2, 2], fingers: [1, 3, 1, 2, 1, 1], baseFret: 2, barre: { fret: 2, from: 6, to: 1 }, bass1: 6, bass2: 5 }
+      { label: 'Cejilla Traste 2', frets: [2, 4, 2, 3, 2, 2], fingers: [1, 3, 1, 2, 1, 1], baseFret: 2, barre: { fret: 2, from: 6, to: 1 }, bass1: 6, bass2: 5 },
+      { label: 'Forma Re7 (sin cejilla, Tr. 4)', frets: [-1, -1, 4, 6, 5, 6], fingers: [0, 0, 1, 3, 2, 4], baseFret: 4, barre: null, bass1: 4, bass2: 3 }
     ]
   },
   'G7': {
@@ -225,7 +229,8 @@ export const CHORDS_DB = {
     category: 'Dominante 7',
     tip: 'Tensión brillante que pide resolver a Do Mayor (Alicia Adorada, Pescador de Hombres).',
     voicings: [
-      { label: 'Abierta Clásica', frets: [3, 2, 0, 0, 0, 1], fingers: [3, 2, 0, 0, 0, 1], baseFret: 1, barre: null, bass1: 6, bass2: 4 }
+      { label: 'Abierta Clásica', frets: [3, 2, 0, 0, 0, 1], fingers: [3, 2, 0, 0, 0, 1], baseFret: 1, barre: null, bass1: 6, bass2: 4 },
+      { label: 'Forma Mi7 · Cejilla Tr. 3', frets: [3, 5, 3, 4, 3, 3], fingers: [1, 3, 1, 2, 1, 1], baseFret: 3, barre: { fret: 3, from: 6, to: 1 }, bass1: 6, bass2: 5 }
     ]
   },
   'A7': {
@@ -234,7 +239,8 @@ export const CHORDS_DB = {
     top12Rank: 9,
     tip: 'Deja la 3ª cuerda al aire en medio de La Mayor. Dominante de Re Mayor y Re Menor ("Cien Ovejas", "Obsesión").',
     voicings: [
-      { label: 'Abierta Clásica', frets: [0, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0], baseFret: 1, barre: null, bass1: 5, bass2: 6 }
+      { label: 'Abierta Clásica', frets: [0, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0], baseFret: 1, barre: null, bass1: 5, bass2: 6 },
+      { label: 'Forma Mi7 · Cejilla Tr. 5', frets: [5, 7, 5, 6, 5, 5], fingers: [1, 3, 1, 2, 1, 1], baseFret: 5, barre: { fret: 5, from: 6, to: 1 }, bass1: 6, bass2: 5 }
     ]
   },
   'B7': {
@@ -243,14 +249,52 @@ export const CHORDS_DB = {
     top12Rank: 12,
     tip: '¡Sin cejilla! Resuelve con fuerza a Mi Menor o Mi Mayor ("Cinco panes y dos peces", "A edificar la iglesia").',
     voicings: [
-      { label: 'Abierta sin Cejilla', frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4], baseFret: 1, barre: null, bass1: 5, bass2: 4 }
+      { label: 'Abierta sin Cejilla', frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4], baseFret: 1, barre: null, bass1: 5, bass2: 4 },
+      { label: 'Forma La7 · Cejilla Tr. 2', frets: [-1, 2, 4, 2, 4, 2], fingers: [0, 1, 3, 1, 4, 1], baseFret: 2, barre: { fret: 2, from: 5, to: 1 }, bass1: 5, bass2: 4 }
+    ]
+  },
+
+  'A#7': {
+    nameEs: 'Si Bemol Séptima (Bb7)',
+    category: 'Dominante 7',
+    tip: '5ª de Mib: prepara Mi bemol Mayor. Forma de La7 con cejilla en el traste 1.',
+    voicings: [
+      { label: 'Forma La7 · Cejilla Tr. 1', frets: [-1, 1, 3, 1, 3, 1], fingers: [0, 1, 3, 1, 4, 1], baseFret: 1, barre: { fret: 1, from: 5, to: 1 }, bass1: 5, bass2: 4 },
+      { label: 'Forma Mi7 · Cejilla Tr. 6', frets: [6, 8, 6, 7, 6, 6], fingers: [1, 3, 1, 2, 1, 1], baseFret: 6, barre: { fret: 6, from: 6, to: 1 }, bass1: 6, bass2: 5 }
+    ]
+  },
+  'D#7': {
+    nameEs: 'Mi Bemol Séptima (Eb7)',
+    category: 'Dominante 7',
+    tip: '5ª de Lab: prepara La bemol Mayor. La forma de Re7 subida un traste evita la cejilla.',
+    voicings: [
+      { label: 'Forma Re7 (sin cejilla, Tr. 1)', frets: [-1, -1, 1, 3, 2, 3], fingers: [0, 0, 1, 3, 2, 4], baseFret: 1, barre: null, bass1: 4, bass2: 3 },
+      { label: 'Forma La7 · Cejilla Tr. 6', frets: [-1, 6, 8, 6, 8, 6], fingers: [0, 1, 3, 1, 4, 1], baseFret: 6, barre: { fret: 6, from: 5, to: 1 }, bass1: 5, bass2: 4 }
+    ]
+  },
+  'G#7': {
+    nameEs: 'Sol Sostenido Séptima (Ab7)',
+    category: 'Dominante 7',
+    tip: '5ª de Do#: prepara Do# menor (relativa de Mi Mayor) y Reb Mayor. Forma de Mi7 con cejilla en el traste 4.',
+    voicings: [
+      { label: 'Forma Mi7 · Cejilla Tr. 4', frets: [4, 6, 4, 5, 4, 4], fingers: [1, 3, 1, 2, 1, 1], baseFret: 4, barre: { fret: 4, from: 6, to: 1 }, bass1: 6, bass2: 5 },
+      { label: 'Forma Re7 (sin cejilla, Tr. 6)', frets: [-1, -1, 6, 8, 7, 8], fingers: [0, 0, 1, 3, 2, 4], baseFret: 6, barre: null, bass1: 4, bass2: 3 }
+    ]
+  },
+  'C#7': {
+    nameEs: 'Do Sostenido Séptima (Db7)',
+    category: 'Dominante 7',
+    tip: '5ª de Fa#: prepara Fa# menor (relativa de La Mayor) y Fa# Mayor. Forma de La7 con cejilla en el traste 4.',
+    voicings: [
+      { label: 'Forma La7 · Cejilla Tr. 4', frets: [-1, 4, 6, 4, 6, 4], fingers: [0, 1, 3, 1, 4, 1], baseFret: 4, barre: { fret: 4, from: 5, to: 1 }, bass1: 5, bass2: 4 },
+      { label: 'Forma Do7 (Tr. 2)', frets: [-1, 4, 3, 4, 2, -1], fingers: [0, 3, 2, 4, 1, 0], baseFret: 2, barre: null, bass1: 5, bass2: 4 }
     ]
   },
 
   // ======================== SÉPTIMAS MENORES / MAJ7 / SUS ========================
   'Am7': {
     nameEs: 'La Menor 7',
-    category: ' Séptima / Color',
+    category: 'Séptima / Color',
     tip: 'Acorde suave para Adoración y transiciones vallenatas.',
     voicings: [
       { label: 'Abierta Suave', frets: [0, 0, 2, 0, 1, 0], fingers: [0, 0, 2, 0, 1, 0], baseFret: 1, barre: null, bass1: 5, bass2: 4 }

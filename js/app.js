@@ -73,7 +73,7 @@ const LEVEL_TITLES = [
   { minXp: 350,  level: 3, title: 'Cantor del Altar 🕯️' },
   { minXp: 650,  level: 4, title: 'Guitarrista Vallenato 🪗' },
   { minXp: 1050, level: 5, title: 'Juglar del Caribe 🌴' },
-  { minXp: 1550, level: 6, title: 'Maestro CAGED & Keyner 🏆' }
+  { minXp: 1550, level: 6, title: 'Maestro CAGED & Método Numérico 🏆' }
 ];
 
 function escapeHTML(str) {
@@ -475,7 +475,7 @@ class CuerdaVivaApp {
         <div class="skill-tree-column">
           <div class="duo-card welcome-hero-banner">
             <div class="welcome-hero-left">
-              <span class="badge-vivid badge-green">✨ 9 Unidades · 36 Lecciones · Repaso Teórico Obligatorio · Método Keyner 10-60</span>
+              <span class="badge-vivid badge-green">✨ 9 Unidades · 36 Lecciones · Repaso Teórico Obligatorio · Método Numérico 10-60</span>
               <h1>¡Hola ${escapeHTML(activeUser?.name || 'Guitarrista')}! Tu Ruta de Guitarra Viva</h1>
               <p>Acompaña <strong>Alabanzas Católicas</strong>, <strong>Vallenatos</strong>, <strong>Pasillos</strong>, <strong>Cumbias y Porros</strong> con micrófono o línea directa, modelos <strong>3D</strong> y registro completo de tu avance.</p>
               <div class="hero-quick-ctas">
@@ -483,7 +483,7 @@ class CuerdaVivaApp {
                   ▶ Continuar Lección (${doneCount}/${totalLessons})
                 </button>
                 <button class="duo-btn btn-purple" id="hero-btn-3d">
-                  📐 Anatomía 3D &amp; Keyner
+                  📐 Anatomía 3D &amp; Método Numérico
                 </button>
                 <button class="duo-btn btn-blue" id="hero-btn-connect">
                   🎙️ Afinar Guitarra
@@ -647,11 +647,11 @@ class CuerdaVivaApp {
             <div class="quick-launch-list">
               <button class="quick-launch-item" data-qjump="guitar3d" data-qid="keyner_map">
                 <span class="ql-emo">📐</span>
-                <div><strong>Guitarra 3D &amp; Keyner 10-60</strong><small>Partes, postura y diapasón táctil</small></div>
+                <div><strong>Guitarra 3D &amp; Numérico 10-60</strong><small>Partes, postura y diapasón táctil</small></div>
               </button>
               <button class="quick-launch-item" data-qjump="songs" data-qid="col_pueblito_viejo">
                 <span class="ql-emo">📕</span>
-                <div><strong>Pueblito Viejo (Keyner)</strong><small>Vals con intro numérica + TAB</small></div>
+                <div><strong>Pueblito Viejo (libro)</strong><small>Vals con intro numérica + TAB</small></div>
               </button>
               <button class="quick-launch-item" data-qjump="songs" data-qid="ms_dios_esta_aqui">
                 <span class="ql-emo">🙌</span>
@@ -1836,7 +1836,7 @@ class CuerdaVivaApp {
               <div class="lmf-row ${s === step.targetString ? 'lmf-row-focus' : ''}">
                 <span class="lmf-str-lbl">${s}ª</span>
                 ${Array.from({ length: 10 }, (_, f) => `
-                  <button class="lmf-cell-btn" data-s="${s}" data-f="${f}" title="${s}ª cuerda espacio ${f} (Keyner ${toKeynerFretCode(s, f)})">●</button>
+                  <button class="lmf-cell-btn" data-s="${s}" data-f="${f}" title="${s}ª cuerda espacio ${f} (Cód. ${toKeynerFretCode(s, f)})">●</button>
                 `).join('')}
               </div>
             `).join('')}
@@ -1877,7 +1877,7 @@ class CuerdaVivaApp {
         }
 
         footer.className = 'lesson-footer-bar state-correct';
-        feedbackEl.innerHTML = `<strong>🎯 ¡Diana perfecta!</strong> <span>${step.targetString}ª cuerda traste ${step.targetFret} (Cód. Keyner ${toKeynerFretCode(step.targetString, step.targetFret)}) = ${targetInfo.note} (${NOTES_ES[targetInfo.note]}).</span>`;
+        feedbackEl.innerHTML = `<strong>🎯 ¡Diana perfecta!</strong> <span>${step.targetString}ª cuerda traste ${step.targetFret} (Cód. numérico ${toKeynerFretCode(step.targetString, step.targetFret)}) = ${targetInfo.note} (${NOTES_ES[targetInfo.note]}).</span>`;
         primaryBtn.disabled = false;
         primaryBtn.textContent = 'CONTINUAR';
         primaryBtn.className = 'duo-btn btn-green btn-lg';
@@ -2705,7 +2705,7 @@ class CuerdaVivaApp {
         <div class="duo-card challenge-hero-card">
           <div class="ch-hero-top">
             <div>
-              <span class="badge-vivid badge-purple">📅 Bono 4 Cancionero Digital + Folclor Colombiano + Keyner</span>
+              <span class="badge-vivid badge-purple">📅 Bono 4 Cancionero Digital + Folclor Colombiano + Método Numérico</span>
               <h2 class="section-vivid-title">🏆 Reto Guiado de 30 Días de Guitarra</h2>
               <p class="tab-subtitle">15 a 25 minutos diarios estructurados paso a paso: de afinar y dominar la anatomía 3D a tocar alabanzas completas, paseos vallenatos, pasillos, cumbias y porros.</p>
             </div>
@@ -2723,7 +2723,7 @@ class CuerdaVivaApp {
           <div class="ch-week-pills">
             ${[
               ['all', '🗓️ Los 30 Días'],
-              [1, '🌱 Semana 1: Despegue, Keyner y Alabanza'],
+              [1, '🌱 Semana 1: Despegue, Método Numérico y Alabanza'],
               [2, '⛪ Semana 2: Círculo de Do, 6/8 y Vals'],
               [3, '🪗 Semana 3: Arpegios, Pasillo y Vallenato'],
               [4, '🚀 Semana 4: Cejilla, Cumbia, Porro y Escalas']

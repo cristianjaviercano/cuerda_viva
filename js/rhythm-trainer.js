@@ -22,8 +22,8 @@ export const STEP_META = {
   'i':  { symbol: 'i', label: 'Índice',    hand: '3ª cuerda (Sol)', color: '#CE82FF', border: '#A55EEA', text: '#FFFFFF', desc: 'Dedo índice pulsa la 3ª cuerda hacia la palma.' },
   'm':  { symbol: 'm', label: 'Medio',     hand: '2ª cuerda (Si)', color: '#FF9600', border: '#D67B00', text: '#FFFFFF', desc: 'Dedo medio pulsa la 2ª cuerda.' },
   'a':  { symbol: 'a', label: 'Anular',    hand: '1ª cuerda (Mi)', color: '#FF78C4', border: '#E052A0', text: '#FFFFFF', desc: 'Dedo anular pulsa la 1ª cuerda aguda.' },
-  'ima': { symbol: '⇑', label: 'Acorde', hand: 'Índice·Medio·Anular', color: '#7C3AED', border: '#5B21B6', text: '#FFFFFF', desc: 'Signo ↑ de Keyner: los dedos i-m-a pulsan juntos las cuerdas agudas (pellizco).' },
-  'XA': { symbol: '⇣⇡', label: 'Rasg. apagando', hand: 'Rasgueo + palma', color: '#B91C1C', border: '#7F1D1D', text: '#FFFFFF', desc: 'Signo de Keyner: rasgueas y apagas al mismo tiempo con la palma.' },
+  'ima': { symbol: '⇑', label: 'Acorde', hand: 'Índice·Medio·Anular', color: '#7C3AED', border: '#5B21B6', text: '#FFFFFF', desc: 'Signo ↑ del libro: los dedos i-m-a pulsan juntos las cuerdas agudas (pellizco).' },
+  'XA': { symbol: '⇣⇡', label: 'Rasg. apagando', hand: 'Rasgueo + palma', color: '#B91C1C', border: '#7F1D1D', text: '#FFFFFF', desc: 'Signo del libro: rasgueas y apagas al mismo tiempo con la palma.' },
   '-':  { symbol: '·', label: 'Aire',      hand: 'Mano sigue', color: '#E2E8F0', border: '#CBD5E1', text: '#64748B', desc: 'No tocas las cuerdas, pero tu mano sigue el vaivén constante.' }
 };
 
@@ -224,7 +224,7 @@ export const RHYTHM_PATTERNS = {
     counts: ['1', 'y', '2', 'y', '3', 'y'],
     syllables: ['PA', 'SI', 'LLO', 'Y', 'BA-JO', 'CA-E'],
     percussion: ['caja_bajo', 'shaker', 'caja_slap', 'shaker', 'caja_bajo', 'guacharaca'],
-    usage: 'Ritmo estrella del libro "Haga Música con la Guitarra" (Keyner Ramírez): Espumas, Oropel, Pescador Lucero y Río, Las Acacias.',
+    usage: 'Ritmo estrella del libro "Haga Música con la Guitarra" (K. Ramírez Mojica): Espumas, Oropel, Pescador Lucero y Río, Las Acacias.',
     exampleChords: ['Em', 'B7', 'Am', 'Em']
   },
   bambuco_colombiano: {
@@ -413,7 +413,7 @@ export class RhythmTrainer {
             <button class="duo-pill pill-orange ${this.currentCategory === 'vallenato' ? 'active' : ''}" data-rcat="vallenato">🪗 Vallenato, Pasillo, Cumbia y Porro</button>
             <button class="duo-pill pill-blue ${this.currentCategory === 'liturgico' ? 'active' : ''}" data-rcat="liturgico">🕊️ Alabanza, Misa y Adoración</button>
             <button class="duo-pill pill-purple ${this.currentCategory === 'arpegio' ? 'active' : ''}" data-rcat="arpegio">🎶 Arpegios Clásicos</button>
-            <button class="duo-pill ${this.currentCategory === 'keyner' ? 'active' : ''}" data-rcat="keyner">📕 Método Keyner (${allPatterns.filter(p => p.category === 'keyner').length})</button>
+            <button class="duo-pill ${this.currentCategory === 'keyner' ? 'active' : ''}" data-rcat="keyner">📕 Ritmos del libro (${allPatterns.filter(p => p.category === 'keyner').length})</button>
           </div>
 
           <div class="rhythm-cards-strip">

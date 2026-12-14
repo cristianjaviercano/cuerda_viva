@@ -222,7 +222,7 @@ export class TabPlayer {
             <button class="duo-pill pill-green ${this.currentCategory === 'navidad' ? 'active' : ''}" data-cat="navidad">🎄 Navidad</button>
             <button class="duo-pill pill-blue ${this.currentCategory === 'catolica' ? 'active' : ''}" data-cat="catolica">🕊️ Alabanzas Católicas</button>
             <button class="duo-pill pill-purple ${this.currentCategory === 'metodo' ? 'active' : ''}" data-cat="metodo">🎓 Ejercicios de Métodos</button>
-            <button class="duo-pill pill-teal ${this.currentCategory === 'keyner' ? 'active' : ''}" data-cat="keyner">📕 Método Keyner 10-60 (${keynerCount})</button>
+            <button class="duo-pill pill-teal ${this.currentCategory === 'keyner' ? 'active' : ''}" data-cat="keyner">📕 Método Numérico 10-60 (${keynerCount})</button>
           </div>
 
           <div class="tab-song-strip">
@@ -291,7 +291,7 @@ export class TabPlayer {
               <label>Mostrar:</label>
               <select id="tab-display-select" class="duo-select">
                 <option value="fret_note" ${this.displayMode === 'fret_note' ? 'selected' : ''}>Traste + Nota</option>
-                <option value="keyner" ${this.displayMode === 'keyner' ? 'selected' : ''}>🔢 Método Keyner (10-60)</option>
+                <option value="keyner" ${this.displayMode === 'keyner' ? 'selected' : ''}>🔢 Método Numérico (10-60)</option>
                 <option value="fret" ${this.displayMode === 'fret' ? 'selected' : ''}>Solo N.º Traste</option>
                 <option value="finger" ${this.displayMode === 'finger' ? 'selected' : ''}>Dedo Mano Izq.</option>
               </select>
@@ -372,12 +372,12 @@ export class TabPlayer {
                       <button
                         class="tab-fret-pill ${isActive ? 'pill-current' : ''}"
                         style="--pill-bg:${nInfo.color.bg}; --pill-border:${nInfo.color.border}; --pill-txt:${nInfo.color.text};"
-                        title="${strObj.lbl}, Traste ${st.f} (Cód. Keyner: ${keynerCode}) · ${nInfo.noteEs}${nInfo.octave} - Dedo ${st.finger || 'aire'}"
+                        title="${strObj.lbl}, Traste ${st.f} (Cód. numérico: ${keynerCode}) · ${nInfo.noteEs}${nInfo.octave} - Dedo ${st.finger || 'aire'}"
                       >
                         <span class="pill-main">${badgeText}</span>
                         ${subText ? `<span class="pill-sub">${subText}</span>` : ''}
                       </button>
-                      ${st.tech ? `<span class="tab-tech-tag" title="${st.tech === '*' ? 'Bajo de paso (*) Método Keyner' : st.tech}">${st.tech}</span>` : ''}
+                      ${st.tech ? `<span class="tab-tech-tag" title="${st.tech === '*' ? 'Bajo de paso (*) Método numérico' : st.tech}">${st.tech}</span>` : ''}
                     </div>
                   `;
                 }).join('')}
@@ -412,7 +412,7 @@ export class TabPlayer {
               <span id="tab-neck-guide-text">
                 👉 <strong>Paso ${this.activeStepIdx + 1}/${tab.steps.length}:</strong>
                 Cuerda <b>${currentStep.s}ª</b> · Traste <b>${currentStep.f}</b> ·
-                <span class="badge-vivid badge-purple" style="padding:2px 8px;font-size:0.78rem;">Cód. Keyner ${currentStep.s}${currentStep.f}</span> ·
+                <span class="badge-vivid badge-purple" style="padding:2px 8px;font-size:0.78rem;">Cód. numérico ${currentStep.s}${currentStep.f}</span> ·
                 Nota <span class="inline-note-chip" style="background:${currentNoteInfo.color.bg};color:${currentNoteInfo.color.text}">${currentNoteInfo.noteEs} (${currentNoteInfo.note})</span> ·
                 ${currentStep.finger ? `Usa <b>Dedo ${currentStep.finger}</b>` : '<b>Cuerda al aire (0)</b>'}
               </span>
@@ -627,7 +627,7 @@ export class TabPlayer {
         neckText.innerHTML = `
           👉 <strong>Paso ${this.activeStepIdx + 1}/${this.currentTab.steps.length}:</strong>
           Cuerda <b>${step.s}ª</b> · Traste <b>${step.f}</b> ·
-          <span class="badge-vivid badge-purple" style="padding:2px 8px;font-size:0.78rem;">Cód. Keyner ${step.s}${step.f}</span> ·
+          <span class="badge-vivid badge-purple" style="padding:2px 8px;font-size:0.78rem;">Cód. numérico ${step.s}${step.f}</span> ·
           Nota <span class="inline-note-chip" style="background:${info.color.bg};color:${info.color.text}">${info.noteEs} (${info.note})</span> ·
           ${step.finger ? `Usa <b>Dedo ${step.finger}</b>` : '<b>Cuerda al aire (0)</b>'}
         `;

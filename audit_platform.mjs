@@ -1263,8 +1263,8 @@ async function runAudit() {
     const covered = new Set([...groupsSrc.matchAll(/'([^']+)'/g)].map(m => m[1]));
     const cats = new Set(Object.values(CHORDS_DB).map(c => c.category));
     assert([...cats].every(c => covered.has(c)), `Cada categoría del diccionario (${[...cats].join(', ')}) aparece en algún filtro del Mástil`);
-    assert((fbSrc.match(/\{ chord: '[A-G]#?7', of: '[^']+' \}/g) || []).length === 12 && /'quintas', '5️⃣ Quintas \(Keyner\)'/.test(fbSrc),
-      'El Mástil tiene el filtro "Quintas (Keyner)" con las 12 quintas ordenadas por el círculo');
+    assert((fbSrc.match(/\{ chord: '[A-G]#?7', of: '[^']+' \}/g) || []).length === 12 && /'quintas', '5️⃣ Quintas \(5ª DE\)'/.test(fbSrc),
+      'El Mástil tiene el filtro "Quintas (5ª DE)" con las 12 quintas ordenadas por el círculo');
   }
 
   // ---- 19. Intro Keyner → notas (lectura en piano) ----
@@ -1298,6 +1298,19 @@ async function runAudit() {
     const table = K.KEYNER_CHORD_TABLE.flatMap(g => g.chords);
     assert(table.length === 25 && table.every(([ch]) => CHORDS_DB[ch]), 'La tabla de acordes del libro (pp. 20-21: Mayor, Menor y 5ª de cada tono) existe completa en el diccionario');
     assert(K.KEYNER_CHORD_TABLE.filter(g => g.chords.length === 3).every(g => /^5ª DE/.test(g.chords[2][1])), 'Cada tono de la tabla incluye su 5ª con el nombre del libro');
+  }
+
+  // ---- 21. El nombre del autor del libro solo aparece en citas de fuente ----
+  {
+    const citeOk = /^\s*(\/\/|\*|\/\*)|^\s*(author|artist|sourceBook):|K\. Ramírez Mojica|<strong>Keyner Ramírez Mojica<\/strong>/;
+    const offenders = [];
+    for (const f of fs.readdirSync(path.join(__dirname, 'js')).filter(n => n.endsWith('.js') && n !== 'credits.js').map(n => `js/${n}`).concat(['index.html'])) {
+      fs.readFileSync(path.join(__dirname, f), 'utf8').split('\n').forEach((line, i) => {
+        if (/(?<![A-Za-z_])Keyner(?![A-Za-z_])/.test(line) && !citeOk.test(line)) offenders.push(`${f}:${i + 1}`);
+      });
+    }
+    assert(offenders.length === 0, `"Keyner" no se usa como etiqueta de la app, solo en citas de fuente${offenders.length ? ` (revisar: ${offenders.slice(0, 5).join(', ')})` : ''}`);
+    assert(BOOKS.some(b => /Ramírez Mojica/.test(b.author || '')), 'La cita completa del libro (autor y título) sigue en Créditos');
   }
 
   console.log('\n' + '='.repeat(72));

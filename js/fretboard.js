@@ -376,7 +376,7 @@ export class FretboardStudio {
         ${info.note}${info.octave} · ${NOTES_ES[info.note]}
       </div>
       <div class="fb-insp-details">
-        <strong>${s}ª cuerda · Traste ${f === 0 ? '0 (Al aire)' : f} · <span class="badge-vivid badge-purple">Cód. Keyner ${toKeynerFretCode(s, f)}</span></strong>
+        <strong>${s}ª cuerda · Traste ${f === 0 ? '0 (Al aire)' : f} · <span class="badge-vivid badge-purple">Cód. numérico ${toKeynerFretCode(s, f)}</span></strong>
         <span>Frecuencia: ${freq} Hz · MIDI ${midi}</span>
         ${unisons.length ? `<span class="fb-unison-hint">🔁 Misma altura exacta en: ${unisons.join(' · ')}</span>` : '<span class="fb-unison-hint">✨ Nota única en este registro del mástil</span>'}
       </div>
@@ -600,8 +600,8 @@ export class FretboardStudio {
                 ['top12', '🏅 Top 12 Cancionero'],
                 ['Mayor', '☀️ Mayores'],
                 ['Menor', '🌙 Menores'],
-                ['keyner', '📕 Tabla Keyner (p. 20-21)'],
-                ['quintas', '5️⃣ Quintas (Keyner)'],
+                ['keyner', '📕 Tabla del libro (p. 20-21)'],
+                ['quintas', '5️⃣ Quintas (5ª DE)'],
                 ['Séptima', '⚡ Séptimas (7)'],
                 ['Especial', '🪜 Puentes / Slash'],
                 ['all', '📖 Todos']
@@ -612,9 +612,9 @@ export class FretboardStudio {
           </div>
 
           ${this.dictFilter === 'keyner' ? `
-            <p class="muted-hint fb-quintas-hint">Tabla de acordes del libro de Keyner (pp. 20-21): para cada tono, su <strong>Mayor (+)</strong>, su <strong>Menor (-)</strong> y su <strong>5ª</strong>. Aprende los tres juntos: casi todas las canciones del libro usan solo esa familia.</p>` : ''}
+            <p class="muted-hint fb-quintas-hint">Tabla de acordes del libro «Haga Música con la Guitarra» (pp. 20-21): para cada tono, su <strong>Mayor (+)</strong>, su <strong>Menor (-)</strong> y su <strong>5ª</strong>. Aprende los tres juntos: casi todas las canciones del libro usan solo esa familia.</p>` : ''}
           ${this.dictFilter === 'quintas' ? `
-            <p class="muted-hint fb-quintas-hint">En el libro de Keyner, la <strong>5ª DE X</strong> es el acorde de séptima (dominante) que lleva a <strong>X+</strong> o <strong>X-</strong>: 5ª de Sol = Re7, 5ª de La = Mi7. Están ordenadas por el círculo de quintas; usa <em>🔍 Variantes</em> para ver la posición abierta y la de cejilla.</p>` : ''}
+            <p class="muted-hint fb-quintas-hint">En el libro «Haga Música con la Guitarra», la <strong>5ª DE X</strong> es el acorde de séptima (dominante) que lleva a <strong>X+</strong> o <strong>X-</strong>: 5ª de Sol = Re7, 5ª de La = Mi7. Están ordenadas por el círculo de quintas; usa <em>🔍 Variantes</em> para ver la posición abierta y la de cejilla.</p>` : ''}
           <div class="fb-chord-cards-grid">
             ${dictEntries.map(([chKey, chObj]) => {
               const col = NOTE_COLORS[chKey.replace(/m.*|7.*|sus.*|add.*|maj.*|\/.*/g, '')] || NOTE_COLORS.C;

@@ -289,7 +289,7 @@ export class SongStudio {
             <button class="mini-pill ${this.filterGroup === 'navidad' ? 'active' : ''}" data-sgrp="navidad">🎄 Navidad</button>
             <button class="mini-pill ${this.filterGroup === 'catolica' ? 'active' : ''}" data-sgrp="catolica">🕊️ Católicas</button>
             <button class="mini-pill ${this.filterGroup === 'vallenato' ? 'active' : ''}" data-sgrp="vallenato">🪗 Vallenato/Folclor</button>
-            <button class="mini-pill ${this.filterGroup === 'keyner' ? 'active' : ''}" data-sgrp="keyner">📕 Libro Keyner</button>
+            <button class="mini-pill ${this.filterGroup === 'keyner' ? 'active' : ''}" data-sgrp="keyner">📕 Libro «Haga Música con la Guitarra»</button>
             <button class="mini-pill ${this.filterGroup === 'easy' ? 'active' : ''}" data-sgrp="easy">🌱 Sin Cejilla</button>
             <button class="mini-pill ${this.filterGroup === 'all' ? 'active' : ''}" data-sgrp="all">📚 Todas (${this.songs.length})</button>
           </div>
@@ -364,7 +364,7 @@ export class SongStudio {
                   <option value="dual" ${this.notationMode === 'dual' ? 'selected' : ''}>C (Do) — Doble</option>
                   <option value="american" ${this.notationMode === 'american' ? 'selected' : ''}>C, Am, G7 — Americano</option>
                   <option value="latin" ${this.notationMode === 'latin' ? 'selected' : ''}>Do, Lam, Sol7 — Español</option>
-                  <option value="keyner" ${this.notationMode === 'keyner' ? 'selected' : ''}>🔢 DO+, LA-, 5ª LA (Keyner)</option>
+                  <option value="keyner" ${this.notationMode === 'keyner' ? 'selected' : ''}>🔢 DO+, LA-, 5ª LA</option>
                 </select>
               </div>
 
@@ -422,9 +422,9 @@ export class SongStudio {
 
               ${song.keynerIntro ? `
                 <div class="harmonic-insight-banner" style="background:#EEF2FF;border-color:#C7D2FE;color:#3730A3;">
-                  <span>📕 <strong>Intro Libro Keyner:</strong>
+                  <span>📕 <strong>Intro Libro «Haga Música con la Guitarra»:</strong>
                     <code class="keyner-intro-num">${h(song.keynerIntro)}</code>
-                    <code class="keyner-intro-notes hidden">${h(keynerIntroToNotes(song.keynerIntro).replace(/\s*\(Cód\. Keyner\)/, ""))}</code>
+                    <code class="keyner-intro-notes hidden">${h(keynerIntroToNotes(song.keynerIntro).replace(/\s*\(Cód\. numérico\)/, ""))}</code>
                     <button type="button" class="duo-btn btn-outline btn-xs" data-intro-toggle aria-pressed="false">🎹 Ver en notas</button>
                     <small class="muted-hint keyner-intro-notes hidden">Alturas reales: Do4 = Do central del piano. Cuerda+traste → nota (23 = 2ª cuerda, traste 3 = Re4).</small>
                   </span>
@@ -528,7 +528,7 @@ export class SongStudio {
                 <small class="muted-hint">${h(pat.usage)}</small>
                 ${pat.keynerSigns ? `
                   <div class="keyner-song-rhythm">
-                    <span class="badge-vivid badge-purple">📕 Ritmo del libro: ${h(pat.name.replace(/^\d+\.\s*/, '').replace(' (Keyner)', ''))}</span>
+                    <span class="badge-vivid badge-purple">📕 Ritmo del libro: ${h(pat.name.replace(/^\d+\.\s*/, '').replace(' (libro)', ''))}</span>
                     <span class="keyner-signs">${pat.keynerSigns.map(sg => `<span class="keyner-sign keyner-sign-${sg}">${h(keynerSignsGlyphs([sg]))}</span>`).join('')}</span>
                   </div>` : ''}
               </div>

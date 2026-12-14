@@ -785,8 +785,8 @@ export const TABS_DB = [
   // ==========================================================================
   {
     id: 'tab_keyner_escala_do',
-    title: 'Escala de Do Mayor en 2 Octavas (Libro Keyner p.7)',
-    artist: 'Keyner Ramírez Mojica — Haga Música con la Guitarra',
+    title: 'Escala de Do Mayor en 2 Octavas («Haga Música con la Guitarra», p.7)',
+    artist: 'K. Ramírez Mojica — Haga Música con la Guitarra',
     category: 'metodo',
     sourceMethod: 'keyner',
     subgenre: 'Método Numérico 10-60',
@@ -795,9 +795,9 @@ export const TABS_DB = [
     difficulty: 1,
     recommendedInstrument: 'nylon',
     youtubeQuery: 'escala do mayor guitarra primera posicion dos octavas',
-    description: 'Ejercicio fundamental de la página 7 del libro "Haga Música con la Guitarra": 53-40-42-43-30-32-20-21-23-10-11-13-15-17-18. Activa "Mostrar → Método Keyner (10-60)" para leer cada número igual que en el libro físico.',
+    description: 'Ejercicio fundamental de la página 7 del libro "Haga Música con la Guitarra": 53-40-42-43-30-32-20-21-23-10-11-13-15-17-18. Activa "Mostrar → Método Numérico (10-60)" para leer cada número igual que en el libro físico.',
     tips: [
-      'Regla de Keyner: primer dígito = cuerda (1 a 6); segundo/tercer dígito = espacio o traste (ej. 53 = 5ª cuerda espacio 3).',
+      'Regla del libro: primer dígito = cuerda (1 a 6); segundo/tercer dígito = espacio o traste (ej. 53 = 5ª cuerda espacio 3).',
       'Del espacio 1 al 4 usa el dedo correspondiente (D1..D4); a partir del 15-17-18 desliza tu mano izquierda hacia arriba.'
     ],
     steps: [
@@ -836,8 +836,8 @@ export const TABS_DB = [
 
   {
     id: 'tab_keyner_pueblito_viejo',
-    title: 'Pueblito Viejo — Intro Libro Keyner (p.23)',
-    artist: 'José A. Morales — Arr. Keyner Ramírez',
+    title: 'Pueblito Viejo — Intro Libro «Haga Música con la Guitarra» (p.23)',
+    artist: 'José A. Morales — arr. K. Ramírez Mojica',
     category: 'vallenato',
     sourceMethod: 'keyner',
     subgenre: 'Vals / Pasillo Colombiano',
@@ -848,7 +848,7 @@ export const TABS_DB = [
     youtubeQuery: 'pueblito viejo guitarra punteo introduccion tutorial',
     description: 'Transcripción fiel de la página 23 de "Haga Música con la Guitarra": 32-21-20-32-30-43 · 43-42-40 · 32-20-32-30-43-42 · 42-40-53 · 42-32-30-43-42-40.',
     tips: [
-      'Cambia arriba "Mostrar → Método Keyner (10-60)" para comparar directamente cada código con tu libro físico.',
+      'Cambia arriba "Mostrar → Método Numérico (10-60)" para comparar directamente cada código con tu libro físico.',
       'Observa el paso cromático descendente en la 4ª cuerda: 43 (Fa) → 42 (Mi) → 40 (Re) → 53 (Do).'
     ],
     steps: [
@@ -891,8 +891,8 @@ export const TABS_DB = [
 
   {
     id: 'tab_keyner_oropel',
-    title: 'Oropel — Intro Libro Keyner (p.20)',
-    artist: 'Jorge Villamil — Arr. Keyner Ramírez',
+    title: 'Oropel — Intro Libro «Haga Música con la Guitarra» (p.20)',
+    artist: 'Jorge Villamil — arr. K. Ramírez Mojica',
     category: 'vallenato',
     sourceMethod: 'keyner',
     subgenre: 'Vals / Pasillo Huilense',
@@ -901,7 +901,7 @@ export const TABS_DB = [
     difficulty: 2,
     recommendedInstrument: 'nylon',
     youtubeQuery: 'oropel jorge villamil guitarra introduccion punteo',
-    description: 'Intro clásica en Mi Menor tomada textualmente del método numérico de Keyner Ramírez (pág. 20): 52-52-52-20-30-32-30-44-30-32-30-44-42.',
+    description: 'Intro clásica en Mi Menor tomada textualmente del método numérico (pág. 20): 52-52-52-20-30-32-30-44-30-32-30-44-42.',
     tips: [
       'Pon atención al código 44 (4ª cuerda espacio 4 = Fa#) para mantener el color auténtico de Mi menor melódico.',
       'Mantén el dedo 1 cerca del espacio 1–2 y alcanza 44 con el dedo 4 (meñique) sin tensar la muñeca.'
@@ -940,8 +940,8 @@ export const TABS_DB = [
 
   {
     id: 'tab_keyner_espumas',
-    title: 'Espumas — Intro Pasillo Libro Keyner (p.28)',
-    artist: 'Jorge Villamil — Arr. Keyner Ramírez',
+    title: 'Espumas — Intro Pasillo Libro «Haga Música con la Guitarra» (p.28)',
+    artist: 'Jorge Villamil — arr. K. Ramírez Mojica',
     category: 'vallenato',
     sourceMethod: 'keyner',
     subgenre: 'Pasillo Clásico en La Mayor',
@@ -950,7 +950,7 @@ export const TABS_DB = [
     difficulty: 2,
     recommendedInstrument: 'requinto',
     youtubeQuery: 'espumas pasillo guitarra introduccion punteo tutorial',
-    description: 'Uno de los pasillos más bellos del repertorio colombiano (pág. 28 de Keyner Ramírez): 10-10-10-12-12-10-10-23 · 23-12-12-10-10-23-23-10 · 32-32-32-31-20-32-44-23-22.',
+    description: 'Uno de los pasillos más bellos del repertorio colombiano (pág. 28 del libro): 10-10-10-12-12-10-10-23 · 23-12-12-10-10-23-23-10 · 32-32-32-31-20-32-44-23-22.',
     tips: [
       'Fíjate en las notas sobre el acorde 5ª de La (E7): alternas 12 (Fa#) con 10 (Mi) y 23 (Re).',
       'La bajada final 32 → 31 (Sol#) → 20 → 32 → 44 (Fa#) → 23 → 22 (Do#) resuelve directo sobre La Mayor (LA+).'
@@ -989,7 +989,7 @@ export const TABS_DB = [
   {
     id: 'tab_keyner_pescador_lucero',
     title: 'Pescador, Lucero y Río — Intro Pasillo (p.31)',
-    artist: 'José A. Morales — Arr. Keyner Ramírez',
+    artist: 'José A. Morales — arr. K. Ramírez Mojica',
     category: 'vallenato',
     sourceMethod: 'keyner',
     subgenre: 'Pasillo en Re Mayor',
@@ -998,7 +998,7 @@ export const TABS_DB = [
     difficulty: 2,
     recommendedInstrument: 'nylon',
     youtubeQuery: 'pescador lucero y rio guitarra introduccion punteo',
-    description: 'Intro romántica de la pág. 31 del libro de Keyner Ramírez: 32-20-21-20-32-21 · 10-23 · 23-21 · 20 · 23-22-10-23-20-32 · 44-32-23-10-23-22.',
+    description: 'Intro romántica de la pág. 31 del libro «Haga Música con la Guitarra»: 32-20-21-20-32-21 · 10-23 · 23-21 · 20 · 23-22-10-23-20-32 · 44-32-23-10-23-22.',
     tips: [
       'Cuidado con el cambio de 21 (Do natural) a 22 (Do sostenido), propio del giro entre Re menor y Re mayor.',
       'Usa "🔁 Marcar Inicio A / Fin B" sobre los compases centrales si quieres dominar el arpegio 44-32-23-10.'
@@ -1035,8 +1035,8 @@ export const TABS_DB = [
 
   {
     id: 'tab_keyner_carmen_bolivar',
-    title: 'Carmen de Bolívar — Intro Porro Libro Keyner (p.41)',
-    artist: 'Lucho Bermúdez — Arr. Keyner Ramírez',
+    title: 'Carmen de Bolívar — Intro Porro Libro «Haga Música con la Guitarra» (p.41)',
+    artist: 'Lucho Bermúdez — arr. K. Ramírez Mojica',
     category: 'vallenato',
     sourceMethod: 'keyner',
     subgenre: 'Porro Sabanero en La Mayor',
@@ -1045,9 +1045,9 @@ export const TABS_DB = [
     difficulty: 2,
     recommendedInstrument: 'accordion',
     youtubeQuery: 'carmen de bolivar punteo guitarra porro tutorial',
-    description: 'Melodía alegre de viento-madera adaptada a guitarra en la página 41 del libro de Keyner Ramírez: 22-22-23-10 · 24-10-12-10 · 52-42-31-23 · 22-20.',
+    description: 'Melodía alegre de viento-madera adaptada a guitarra en la página 41 del libro «Haga Música con la Guitarra»: 22-22-23-10 · 24-10-12-10 · 52-42-31-23 · 22-20.',
     tips: [
-      'Fíjate cómo el arreglo de Keyner Ramírez utiliza la figura abierta de La Mayor (LA+) y 5ª de La (E7).',
+      'Fíjate cómo el arreglo del libro utiliza la figura abierta de La Mayor (LA+) y 5ª de La (E7).',
       'Practica el motivo 52-42-31-23 arpegiando sobre las cuerdas de E7 hasta que suene con sabor sabanero.'
     ],
     steps: [
@@ -1085,8 +1085,8 @@ export const TABS_DB = [
 
   {
     id: 'tab_keyner_el_ano_viejo',
-    title: 'El Año Viejo — Intro Parranda Libro Keyner (p.40)',
-    artist: 'Crescencio Salcedo — Arr. Keyner Ramírez',
+    title: 'El Año Viejo — Intro Parranda Libro «Haga Música con la Guitarra» (p.40)',
+    artist: 'Crescencio Salcedo — arr. K. Ramírez Mojica',
     category: 'vallenato',
     sourceMethod: 'keyner',
     subgenre: 'Porro / Cumbia Decembrina',
@@ -1095,9 +1095,9 @@ export const TABS_DB = [
     difficulty: 1,
     recommendedInstrument: 'accordion',
     youtubeQuery: 'el ano viejo guitarra punteo introduccion tutorial',
-    description: 'Clásico inolvidable de Colombia transcrito del método Keyner Ramírez (pág. 40): 50-42-32-21-20-32-21-20-23 · 20 · 52-42-31-20-20-23-21-10.',
+    description: 'Clásico inolvidable de Colombia transcrito del libro (pág. 40): 50-42-32-21-20-32-21-20-23 · 20 · 52-42-31-20-20-23-21-10.',
     tips: [
-      'Armonizada por completo con solo dos acordes de la tabla de Keyner: La Menor (LA-) y su 5ª de La (E7).',
+      'Armonizada por completo con solo dos acordes de la tabla del libro: La Menor (LA-) y su 5ª de La (E7).',
       'Nota cómo el arpegio 50-42-32-21 forma el acorde exacto de La Menor mientras cantas la melodía.'
     ],
     steps: [

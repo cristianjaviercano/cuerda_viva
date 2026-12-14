@@ -703,7 +703,7 @@ export class ComposerStudio {
             <select id="cmp-notation-select" class="duo-select full-w">
               <option value="latin" ${this.draft.notation === 'latin' ? 'selected' : ''}>[DO] · [RE] · [MIm] (Cancionero Católico)</option>
               <option value="american" ${this.draft.notation === 'american' ? 'selected' : ''}>[C] · [D] · [Em] (Cifrado Americano)</option>
-              <option value="keyner" ${this.draft.notation === 'keyner' ? 'selected' : ''}>[DO+] · [LA-] · [5ª DO] (Método Keyner)</option>
+              <option value="keyner" ${this.draft.notation === 'keyner' ? 'selected' : ''}>[DO+] · [LA-] · [5ª DO] (cifrado + / - / 5ª)</option>
             </select>
           </div>
         </div>

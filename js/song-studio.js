@@ -14,7 +14,8 @@ import { loadAllSongs, MASTER_SONGS, isChristmasSong } from './songs-db.js';
 function h(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
-import { RHYTHM_PATTERNS } from './rhythm-trainer.js';
+import { RHYTHM_PATTERNS, STEP_META } from './rhythm-trainer.js';
+import { keynerSignsGlyphs } from './keyner-rhythms.js';
 import { renderChordSVG, getChordData } from './chords-db.js';
 import { audioEngine } from './audio-engine.js';
 import { pitchDetector } from './pitch-detector.js';
@@ -190,7 +191,7 @@ export class SongStudio {
   _tickProgression() {
     if (!this.isPlayingProg) return;
     const song = this.selectedSong;
-    const pat = RHYTHM_PATTERNS[song.rhythmId] || RHYTHM_PATTERNS.pop_folk;
+    const pat = RHYTHM_PATTERNS[song.keynerRhythmId] || RHYTHM_PATTERNS[song.rhythmId] || RHYTHM_PATTERNS.pop_folk;
     const bpm = this.bpmOverride || song.bpm || pat.bpm || 84;
     const stepDurSec = 60 / bpm / (pat.subdivision || 2);
 
@@ -249,7 +250,7 @@ export class SongStudio {
     if (!this.container) return;
     const filtered = this._getFilteredSongs();
     const song = this.selectedSong;
-    const pat = RHYTHM_PATTERNS[song.rhythmId] || RHYTHM_PATTERNS.pop_folk;
+    const pat = RHYTHM_PATTERNS[song.keynerRhythmId] || RHYTHM_PATTERNS[song.rhythmId] || RHYTHM_PATTERNS.pop_folk;
     const bpm = this.bpmOverride || song.bpm || pat.bpm || 84;
 
     const allChords = extractSongChords(song.content, this.transpose);
@@ -522,9 +523,14 @@ export class SongStudio {
 
                 <h4 style="margin-top:14px;">🥁 Patrón de Mano Derecha Sugerido</h4>
                 <div class="mini-strum-preview">
-                  ${pat.steps.map(st => `<span class="mini-st-box">${st === 'D' ? '↓' : (st === 'U' ? '↑' : (st === 'X' ? '✕' : st))}</span>`).join('')}
+                  ${pat.steps.map(st => `<span class="mini-st-box">${STEP_META[st]?.symbol || st}</span>`).join('')}
                 </div>
-                <small class="muted-hint">${pat.usage}</small>
+                <small class="muted-hint">${h(pat.usage)}</small>
+                ${pat.keynerSigns ? `
+                  <div class="keyner-song-rhythm">
+                    <span class="badge-vivid badge-purple">📕 Ritmo del libro: ${h(pat.name.replace(/^\d+\.\s*/, '').replace(' (Keyner)', ''))}</span>
+                    <span class="keyner-signs">${pat.keynerSigns.map(sg => `<span class="keyner-sign keyner-sign-${sg}">${h(keynerSignsGlyphs([sg]))}</span>`).join('')}</span>
+                  </div>` : ''}
               </div>
             </div>
           </div>

@@ -8,6 +8,7 @@
 import { audioEngine } from './audio-engine.js';
 import { renderChordSVG } from './chords-db.js';
 import { formatChordLabel } from './music-theory.js';
+import { buildKeynerPatterns, KEYNER_SIGNS } from './keyner-rhythms.js';
 
 export const STEP_META = {
   'D':  { symbol: '↓', label: 'Bajada',    hand: 'i·m·a ↓', color: '#58CC02', border: '#46A302', text: '#FFFFFF', desc: 'Rasguea de grave a aguda moviendo la muñeca suelta.' },
@@ -21,6 +22,8 @@ export const STEP_META = {
   'i':  { symbol: 'i', label: 'Índice',    hand: '3ª cuerda (Sol)', color: '#CE82FF', border: '#A55EEA', text: '#FFFFFF', desc: 'Dedo índice pulsa la 3ª cuerda hacia la palma.' },
   'm':  { symbol: 'm', label: 'Medio',     hand: '2ª cuerda (Si)', color: '#FF9600', border: '#D67B00', text: '#FFFFFF', desc: 'Dedo medio pulsa la 2ª cuerda.' },
   'a':  { symbol: 'a', label: 'Anular',    hand: '1ª cuerda (Mi)', color: '#FF78C4', border: '#E052A0', text: '#FFFFFF', desc: 'Dedo anular pulsa la 1ª cuerda aguda.' },
+  'ima': { symbol: '⇑', label: 'Acorde', hand: 'Índice·Medio·Anular', color: '#7C3AED', border: '#5B21B6', text: '#FFFFFF', desc: 'Signo ↑ de Keyner: los dedos i-m-a pulsan juntos las cuerdas agudas (pellizco).' },
+  'XA': { symbol: '⇣⇡', label: 'Rasg. apagando', hand: 'Rasgueo + palma', color: '#B91C1C', border: '#7F1D1D', text: '#FFFFFF', desc: 'Signo de Keyner: rasgueas y apagas al mismo tiempo con la palma.' },
   '-':  { symbol: '·', label: 'Aire',      hand: 'Mano sigue', color: '#E2E8F0', border: '#CBD5E1', text: '#64748B', desc: 'No tocas las cuerdas, pero tu mano sigue el vaivén constante.' }
 };
 
@@ -284,7 +287,10 @@ export const RHYTHM_PATTERNS = {
   }
 };
 
-const EDIT_CYCLE = ['D', 'U', 'B1', 'B2', 'X', 'p', 'i', 'm', 'a', '-'];
+// Los 18 ritmos del libro de Keyner Ramírez ("De los Ritmos", pp. 16-19)
+Object.assign(RHYTHM_PATTERNS, buildKeynerPatterns());
+
+const EDIT_CYCLE = ['D', 'U', 'B1', 'B2', 'X', 'ima', 'XA', 'p', 'i', 'm', 'a', '-'];
 
 export class RhythmTrainer {
   constructor(containerEl, onAwardXP = null) {
@@ -407,6 +413,7 @@ export class RhythmTrainer {
             <button class="duo-pill pill-orange ${this.currentCategory === 'vallenato' ? 'active' : ''}" data-rcat="vallenato">🪗 Vallenato, Pasillo, Cumbia y Porro</button>
             <button class="duo-pill pill-blue ${this.currentCategory === 'liturgico' ? 'active' : ''}" data-rcat="liturgico">🕊️ Alabanza, Misa y Adoración</button>
             <button class="duo-pill pill-purple ${this.currentCategory === 'arpegio' ? 'active' : ''}" data-rcat="arpegio">🎶 Arpegios Clásicos</button>
+            <button class="duo-pill ${this.currentCategory === 'keyner' ? 'active' : ''}" data-rcat="keyner">📕 Método Keyner (${allPatterns.filter(p => p.category === 'keyner').length})</button>
           </div>
 
           <div class="rhythm-cards-strip">
@@ -438,6 +445,13 @@ export class RhythmTrainer {
               </button>
             </div>
           </div>
+
+          ${pat.keynerSigns ? `
+            <div class="keyner-book-strip">
+              <span class="badge-vivid badge-purple">📕 Así lo escribe el libro</span>
+              <span class="keyner-signs">${pat.keynerSigns.map(sg => `<span class="keyner-sign keyner-sign-${sg}" title="${KEYNER_SIGNS[sg].name}: ${KEYNER_SIGNS[sg].how}">${KEYNER_SIGNS[sg].glyph}</span>`).join('')}</span>
+              <em>${pat.bookText}</em>
+            </div>` : ''}
 
           <!-- Fila de Casillas 3D de Rasgueo (Clickeables para personalizar) -->
           <div class="strum-tiles-grid" style="grid-template-columns: repeat(${this.customSteps.length}, minmax(74px, 1fr));">
@@ -523,7 +537,7 @@ export class RhythmTrainer {
 
           <!-- Leyenda Visual del Método Entre Cuerdas & Bono 2 -->
           <div class="stroke-legend-strip">
-            ${['B1', 'B2', 'D', 'U', 'X', 'p'].map(k => {
+            ${(pat.category === 'keyner' ? ['B1', 'B2', 'ima', 'D', 'X', 'XA'] : ['B1', 'B2', 'D', 'U', 'X', 'p']).map(k => {
               const m = STEP_META[k];
               return `
                 <div class="legend-item-pill">

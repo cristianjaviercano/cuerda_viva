@@ -405,7 +405,8 @@ async function runAudit() {
     assert(RHYTHM_PATTERNS[rid] !== undefined, `RHYTHM_PATTERNS contiene el patrón rítmico: "${rid}"`);
     assert(RHYTHM_PATTERNS[rid].steps && RHYTHM_PATTERNS[rid].steps.length >= 4, `Patrón "${rid}" tiene pasos de rasgueo definidos`);
   }
-  assert(Object.keys(RHYTHM_PATTERNS).length === 18, `Existen exactamente 18 patrones de rasgueo y percusión`);
+  assert(Object.values(RHYTHM_PATTERNS).filter(p => p.category !== 'keyner').length === 18, `Existen exactamente 18 patrones de rasgueo y percusión generales`);
+  assert(Object.values(RHYTHM_PATTERNS).filter(p => p.category === 'keyner').length === 18, `Existen los 18 ritmos del libro de Keyner ("De los Ritmos")`);
 
   // Verificar Guitarra 3D
   assert(GUITAR_PARTS_3D.length === 10, `GUITAR_PARTS_3D tiene 10 piezas anatómicas definidas`);
@@ -1277,6 +1278,26 @@ async function runAudit() {
       `Las ${withIntro.length} intros Keyner se convierten completas a notas (sin códigos sin traducir)`);
     const ssSrc = fs.readFileSync(path.join(__dirname, 'js/song-studio.js'), 'utf8');
     assert(/data-intro-toggle/.test(ssSrc) && /keyner-intro-notes/.test(ssSrc), 'La ficha de la canción tiene el botón para pasar de números a notas');
+  }
+
+  // ---- 20. Ritmos y tabla de acordes del libro de Keyner ----
+  {
+    const K = await import('./js/keyner-rhythms.js');
+    const { STEP_META } = await import('./js/rhythm-trainer.js');
+    const kp = Object.values(RHYTHM_PATTERNS).filter(p => p.category === 'keyner');
+    assert(K.KEYNER_RHYTHMS.map(r => r.n).join(',') === Array.from({ length: 18 }, (_, i) => i + 1).join(','), 'Los 18 ritmos del libro están numerados 1–18 en su orden');
+    assert(kp.every(p => p.steps.every(st => STEP_META[st])), 'Cada signo de Keyner se traduce a un golpe que el laboratorio sabe tocar');
+    assert(kp.every(p => p.steps.length === p.counts.length && p.steps.length === p.syllables.length && p.steps.length === p.percussion.length && p.bookText), 'Cada ritmo Keyner trae conteo, sílabas, percusión y el texto del libro');
+    const sig = id => RHYTHM_PATTERNS[id].steps.join(' ');
+    assert(sig('keyner_vals') === 'B1 ima ima' && sig('keyner_pasillo') === 'B1 B2 ima' && sig('keyner_ranchera') === 'B1 D D',
+      'Vals = bajo y dos acordes; Pasillo = dos bajos y un acorde; Ranchera = bajo y dos rasgueos');
+    assert(sig('keyner_vallenato').startsWith('B1 ima X ima D ima X') && sig('keyner_balada_arpegiada') === 'B1 i m a m i',
+      'Vallenato (bajo, acorde, apagado, acorde, rasgueado, acorde, apagado) y Balada arpegiada I.M.A.M.I.');
+    const kSongs = MASTER_SONGS.filter(sg => sg.sourceMethod === 'keyner');
+    assert(kSongs.length >= 10 && kSongs.every(sg => RHYTHM_PATTERNS[sg.keynerRhythmId]?.category === 'keyner'), `Las ${kSongs.length} canciones del libro están enlazadas a su ritmo de Keyner`);
+    const table = K.KEYNER_CHORD_TABLE.flatMap(g => g.chords);
+    assert(table.length === 25 && table.every(([ch]) => CHORDS_DB[ch]), 'La tabla de acordes del libro (pp. 20-21: Mayor, Menor y 5ª de cada tono) existe completa en el diccionario');
+    assert(K.KEYNER_CHORD_TABLE.filter(g => g.chords.length === 3).every(g => /^5ª DE/.test(g.chords[2][1])), 'Cada tono de la tabla incluye su 5ª con el nombre del libro');
   }
 
   console.log('\n' + '='.repeat(72));

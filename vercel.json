@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "server.js": {
-      "includeFiles": "{index.html,css/**,js/**,assets/**,data/**,Metodos/**}"
+      "includeFiles": "{index.html,sw.js,manifest.webmanifest,css/**,js/**,assets/**,data/**,Metodos/**}"
     }
   }
 }

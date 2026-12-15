@@ -254,6 +254,7 @@ button, select, input {
 
 .chip-flame { color: var(--duo-orange-dark); border-color: #FED7AA; background: #FFF7ED; }
 .chip-heart { color: var(--duo-red); border-color: #FECACA; background: #FEF2F2; cursor: pointer; }
+.chip-install { color: #1D4ED8; border-color: #BFDBFE; background: #EFF6FF; cursor: pointer; font-family: inherit; }
 .chip-xp    { color: #B45309; border-color: #FDE68A; background: #FFFBEB; }
 
 .lvl-pill {

@@ -1313,6 +1313,23 @@ async function runAudit() {
     assert(BOOKS.some(b => /Ramírez Mojica/.test(b.author || '')), 'La cita completa del libro (autor y título) sigue en Créditos');
   }
 
+  // ---- 22. Intros de los villancicos del libro como tablatura ----
+  {
+    const codesOf = txt => (txt.replace(/\(Cód\. numérico\)|\(BIS\)|Entonación:/g, '').match(/\b[1-6]\d{1,2}\b/g) || []);
+    const xmas = MASTER_SONGS.filter(sg => sg.occasion === 'Navidad' && sg.keynerIntro);
+    assert(xmas.length >= 8, `Hay ${xmas.length} villancicos del libro con intro numérica`);
+    for (const sg of xmas) {
+      const t = TABS_DB.find(x => x.id === sg.linkedTabId);
+      assert(t && t.sourceMethod === 'keyner' && t.occasion === 'Navidad' && t.linkedSongId === sg.id, `"${sg.title}" tiene su intro como TAB navideña vinculada`);
+      if (!t) continue;
+      const valid = t.steps.every(e => e.s >= 1 && e.s <= 6 && e.f >= 0 && e.f <= 12 && e.dur > 0 && e.lyric === `${e.s}${e.f}`);
+      assert(valid, `TAB "${t.id}": cada nota coincide con su código numérico (cuerda + traste)`);
+      const intro = codesOf(sg.keynerIntro);
+      const tabCodes = t.steps.map(e => e.lyric);
+      assert(intro.every((c, i) => tabCodes[i] === c), `TAB "${t.id}" reproduce la intro del libro en orden (${intro.length} notas)`);
+    }
+  }
+
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);
   console.log('='.repeat(72));

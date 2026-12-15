@@ -1692,6 +1692,215 @@ hoy es Navi[C]dad...
 
 ACORDES DEL CORO
 [C] [C] [F] [C] [D7] [G7] [C]`
+  },
+
+  {
+    id: 'col_cantad_cantad',
+    title: 'Cantad, Cantad, Cantad',
+    author: 'Villancico popular tradicional (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.99)',
+    category: 'popular',
+    occasion: 'Navidad',
+    sourceMethod: 'keyner',
+    liturgicalType: 'Villancico · Corrido',
+    key: 'D',
+    rhythmId: 'marcha',
+    keynerRhythmId: 'keyner_corrido',
+    bpm: 104,
+    difficulty: 2,
+    featured: true,
+    keynerIntro: '32-12 · 12-12-12-12-12-12-10-12-13-15 · 12 · 15-13-12-10-10-10-10-10 · 17-15-14-15 · 12 · 32-12 · 12-12-12-12-12-10-12-13-15 · 12 · 15-13-12-10 · 10-10-10-10 · 17-15-14-15-12 · 10-23 (Cód. numérico)',
+    youtubeQuery: 'cantad cantad cantad villancico guitarra acordes',
+    theoryNote: 'Corrido en 2/4 con solo dos acordes: RE+ (D, tónica) y 5ª de Re (A7, dominante). Ideal para practicar el cambio D ↔ A7 en "Je...sús". Activa el cifrado "DO+, LA-, 5ª" para ver RE+ y 5RE.',
+    progressionLoop: ['D', 'A7', 'D', 'A7', 'D'],
+    content: `ESTROFA 1
+Can[D]tad, cantad, cantad que la
+Nochebuena... ya se lle[A7]gó... ya se
+Llegó... ya se [D]llegó... que linda, linda
+Noche tan serena... jamás
+Se [A7]vio... jamás se, jamás se [D]vio...
+[A7]Ja...[D]más. ¿Quién nace en esta [A7]noche,
+Noche de a[D]mor?... [A7]Je...[D]sús...
+¿Quién llena cielo y tierra
+De resp[A7]lan...[D]dor?... [A7]Je...[D]sús...
+
+ESTROFA 2
+Je[D]sús, Jesús, encanto de mi vida... que naces [A7]hoy en un pesebre por mi a[D]mor
+Tus ojos son luceros que me hechizan... y roban [A7]hoy con tu mirar mi
+Cora[D]zón... [A7]Je...[D]sús...
+¿Qué pides, Niño A[A7]mado, con tu re[D]ír? [A7]A...[D]mor. ¿Qué pides, Niño a[A7]mado,
+Con tu llo[D]rar? [A7]A...[D]mor. A[D]mor, amor, amor, mira Niño Amado... todo mi
+[A7]Amor, todo mi amor es para [D]ti, amarte quiero siempre sin medida, ir al
+[A7]Edén... ir al Edén y amarte a[D]llí... [A7]sin [D]fin...`
+  },
+
+  {
+    id: 'col_los_zagales',
+    title: 'Los Zagales',
+    author: 'Villancico popular tradicional (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.102)',
+    category: 'popular',
+    occasion: 'Navidad',
+    sourceMethod: 'keyner',
+    liturgicalType: 'Villancico · Balada',
+    key: 'G',
+    rhythmId: 'balada_pop',
+    keynerRhythmId: 'keyner_balada',
+    bpm: 84,
+    difficulty: 2,
+    featured: true,
+    keynerIntro: '23-23-13-13 · 23-23-13-13 · 17-15-15-15-17-15-13 · 23-23-13-13 · 23-23-13-13 · 17-15-15-15-17-15-13 · 110-110-17-17 · 110-110-17-17 · 110-18-18-18-110-18-17 · 110-110-17-17 · 110-110-17-17 · 110-18-18-18-110-18-17 (Cód. numérico)',
+    youtubeQuery: 'los zagales y zagalas villancico guitarra acordes',
+    theoryNote: 'Balada en Sol Mayor: SOL+ (G), DO+ (C, subdominante) y 5ª de Sol (D7, dominante): I – IV – V7. La intro sube a la cuerda 1, traste 10 (código 110). Activa el cifrado "DO+, LA-, 5ª" para ver SOL+, DO+ y 5SOL.',
+    progressionLoop: ['G', 'D7', 'G', 'C', 'G', 'D7', 'G'],
+    content: `ESTROFA 1
+Los za[G]gales... y zagalas... al [D7]Niño
+Vamos a [G]ver, con pitillos... y
+Tambores, mos[D7]trándole gran pla[G]cer.
+Los zagales... y zagalas... al [D7]Niño
+Vamos a [G]ver... con pitillos... y
+Tambores, mos[D7]trándole gran pla[G]cer.
+
+ESTROFA 2
+¿Por [G]qué tan doliente lloras...?
+¿Por [C]qué, mi Niño, por [G]qué...?
+Si [C]quieres venir a mi [G]alma...
+Ven, que [D7]yo te arrulla[G]ré...
+
+CORO
+Los za[G]gales... y zagalas... al [D7]Niño vamos a [G]ver... con pitillos... y tambores,
+Mos[D7]trándole gran pla[G]cer... los zagales y zagalas al [D7]Niño vamos a [G]ver...
+Con pitillos... y tambores... mos[D7]trándole gran pla[G]cer...
+
+FINAL
+En [G]el portal de Belén... hay es[C]trellas, sol y [G]luna... la [C]Virgen y San Jo[G]sé... y
+El [D7]Niño Dios, que está en la [G]cuna... los zagales y zagalas... (hasta el final)`
+  },
+
+  {
+    id: 'col_anton_tiruliruliru',
+    title: 'Antón Tiruliruliru',
+    author: 'Villancico popular tradicional (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.104)',
+    category: 'popular',
+    occasion: 'Navidad',
+    sourceMethod: 'keyner',
+    liturgicalType: 'Villancico · Vals',
+    key: 'D',
+    rhythmId: 'vals',
+    keynerRhythmId: 'keyner_vals',
+    bpm: 132,
+    difficulty: 2,
+    featured: true,
+    keynerIntro: '15-12 · 12-10-12-13-15 · 12 · 15-13 · 13-12-13-15-12 · 15-12 · 12-10-12-13-15 · 12 · 15-13 · 13-12-13-15-12 · 23-17-17-17-15-15 · 15-13-13-15-12 · 23-17-17-17-15-15 · 15-13-13-15-12 (Cód. numérico)',
+    youtubeQuery: 'anton tiruliruliru villancico guitarra acordes',
+    theoryNote: 'Vals en Re Mayor con I – IV – V7: RE+ (D), SOL+ (G) y 5ª de Re (A7). La parte "Duérmete Niño chiquito" cambia a tiempo de marcha (2/4). Activa el cifrado "DO+, LA-, 5ª" para ver RE+, SOL+ y 5RE.',
+    progressionLoop: ['D', 'A7', 'D', 'G', 'D', 'A7', 'D'],
+    content: `ESTRIBILLO
+An[D]tón tiruliruliru... an[A7]tón... tiruliru[D]lá...
+Antón tiruliruliru... an[A7]tón... tiruliru[D]lá...
+Je[G]sús al pe[D]sebre... va[A7]mos a ado[D]rar...
+Je[G]sús al pe[D]sebre... va[A7]mos a ado[D]rar...
+
+ESTROFA (EN TIEMPO DE MARCHA)
+(En tiempo de marcha)
+Duérmete [G]Niño chi[D]quito...
+[A7]Que la noche viene
+[D]Ya... cierra pron[G]to sus o[D]jitos...
+[A7]Que el viento te arrulla[D]rá...
+An[D]tón tiruliruliru... an[A7]tón... tiruliru[D]lá...
+
+FINAL
+Duérmete [G]Niño chi[D]quito... [A7]que... tu madre vela[D]rá... cierra pron[G]to sus
+O[D]jitos... [A7]porque la entristece[D]rás... Antón tiruliruliru... an[A7]tón, tiruliru[D]rá...`
+  },
+
+  {
+    id: 'col_campanas_de_navidad',
+    title: 'Campanas de Navidad',
+    author: 'Melodía de «Jingle Bells», J. L. Pierpont (1857) · letra popular (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.108)',
+    category: 'popular',
+    occasion: 'Navidad',
+    sourceMethod: 'keyner',
+    liturgicalType: 'Villancico · Marcha',
+    key: 'G',
+    rhythmId: 'marcha',
+    keynerRhythmId: 'keyner_corrido',
+    bpm: 120,
+    difficulty: 1,
+    featured: true,
+    keynerIntro: '40-40-40-20-32-30-40 · 40-40-40-20-32-30-42 · 42-42-42-21-20-32-23-23-23-10-23-21-32-30 (BIS) (Cód. numérico)',
+    youtubeQuery: 'campanas de navidad llego navidad villancico guitarra',
+    theoryNote: 'Marcha en Sol Mayor con I – IV – V7: SOL+ (G), DO+ (C) y 5ª de Sol (D7). La intro se toca en los bajos (cuerdas 4 y 3). Activa el cifrado "DO+, LA-, 5ª" para ver SOL+, DO+ y 5SOL.',
+    progressionLoop: ['G', 'C', 'G', 'D7', 'G'],
+    content: `CORO
+Navi[G]dad... Navidad... llegó Navidad...
+[C]La alegría en [G]este día... [D7]hay que
+Disfru[G]tar... Navidad... Navidad...
+Llegó Navidad... [C]la alegría en [G]este
+Día... [D7]hay que disfru[G]tar... (BIS)`
+  },
+
+  {
+    id: 'col_gozos_ven_a_nuestras_almas',
+    title: 'Gozos: Ven a Nuestras Almas',
+    author: 'Popular tradicional, Novena de Aguinaldos (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.108)',
+    category: 'popular',
+    occasion: 'Navidad',
+    sourceMethod: 'keyner',
+    liturgicalType: 'Gozos · Novena · Marcha lenta',
+    key: 'Dm',
+    rhythmId: 'marcha',
+    keynerRhythmId: 'keyner_corrido',
+    bpm: 80,
+    difficulty: 2,
+    featured: true,
+    keynerIntro: 'Entonación: 15 · 11 · 23 (Cód. numérico)',
+    youtubeQuery: 'gozos novena ven a nuestras almas guitarra acordes',
+    theoryNote: 'Marcha lenta en Re menor: RE- (Dm, tónica), 5ª de Re (A7, dominante) y SOL- (Gm, subdominante menor), precedida de su propia dominante 5ª de Sol (D7): i – V7/iv – iv – i – V7 – i. Activa el cifrado "DO+, LA-, 5ª" para ver RE-, SOL-, 5RE y 5SOL.',
+    progressionLoop: ['Dm', 'A7', 'Dm', 'D7', 'Gm', 'Dm', 'A7', 'Dm'],
+    content: `ESTRIBILLO
+[Dm]Ven... ven... ven... ven a nuestras
+[A7]Almas... Jesús, ven, ven... ven, ven...
+Ven a nuestras [Dm]almas... Jesús, ven, [D7]ven
+A nuestras [Gm]almas... no tardes [Dm]tanto,
+No tardes [A7]tanto, Jesús, ven, [Dm]ven.`
+  },
+
+  {
+    id: 'col_zagalillo',
+    title: 'Zagalillo',
+    author: 'Villancico popular tradicional (fuente: K. Ramírez Mojica, «Haga Música con la Guitarra», p.109)',
+    category: 'popular',
+    occasion: 'Navidad',
+    sourceMethod: 'keyner',
+    liturgicalType: 'Villancico · Vals lento',
+    key: 'Em',
+    rhythmId: 'vals',
+    keynerRhythmId: 'keyner_vals',
+    bpm: 84,
+    difficulty: 3,
+    featured: true,
+    keynerIntro: '10-12-13-12-10-24-10-12-17 · 10-12-13-12-10-24-10-13-21 · 15-17-18-18-18-18-17-15-13-17 · 15-13-12 · 12-12-17 · 12-13-10 (BIS) (Cód. numérico)',
+    youtubeQuery: 'zagalillo villancico guitarra acordes',
+    theoryNote: 'Vals lento en Mi menor con cambio al homónimo Mi Mayor: MI- (Em) y MI+ (E) comparten la 5ª de Mi (B7). La 5ª de La (E7) lleva a LA- (Am) en la parte menor y a LA+ (A) en la mayor. Activa el cifrado "DO+, LA-, 5ª" para ver MI-, MI+, 5MI y 5LA.',
+    progressionLoop: ['Em', 'E7', 'Am', 'Em', 'B7', 'Em', 'E', 'B7', 'E', 'E7', 'A', 'E', 'B7', 'E'],
+    content: `ESTROFA 1 (Mi menor)
+Zaga[Em]lillo del valle venid... pastorcillos
+Del [E7]monte lle[Am]gad... la esperanza de
+Un Dios prome[Em]tido... ya ven[B7]drá...
+Ya vendrá... ya ven[Em]drá... (BIS)
+
+ESTROFA 2 (Mi Mayor)
+La espe[E]ranza, la gloria y la [B7]dicha...
+La tendremos en Él... ¿quién lo [E]duda...?
+Desdichado de a[E7]quel que no a[A]cuda...
+Con la [E]fe... que le [B7]debe ani[E]mar... (BIS)
+
+ESTROFA 3 (Mi menor)
+Zaga[Em]lillo del valle venid... pastorcillos del [E7]monte lle[Am]gad... la esperanza de
+Un Dios prome[Em]tido... ya ven[B7]drá... ya vendrá, ya ven[Em]drá...
+
+ESTROFA 4 (Mi Mayor)
+Nace[E]rá en un establo, za[B7]gala... pastorcitos, venid, ado[E]remos... hoy venimos
+Y [E7]luego vol[A]vemos... y ma[E]ñana nos [B7]puede sal[E]var... (BIS)`
   }
 ];
 

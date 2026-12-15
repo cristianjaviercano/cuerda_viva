@@ -2,6 +2,7 @@
 // js/fretboard.js
 // Estudio Interactivo de Mástil Cromático (15 Trastes) + Diccionario Visual Bono 1:
 // - Colores vivos por nota (Boomwhackers / Estilo Duolingo)
+// - Ruta del Mástil: ejercicios cuerda a cuerda con código numérico, compás y metrónomo
 // - Modos: Explorar Libre, Escalas/Pentatónicas/Mixolidio, Sistema CAGED,
 //          Espejo en Vivo (Micrófono/Línea → Mástil) y Juego "Caza-Notas 60s"
 // - Diccionario Completo de Acordes (Top 12 Litúrgico + Cejillas + Slash Chords)
@@ -21,6 +22,10 @@ import { CHORDS_DB, getChordData, renderChordSVG } from './chords-db.js';
 import { audioEngine } from './audio-engine.js';
 import { KEYNER_CHORD_TABLE } from './keyner-rhythms.js';
 import { pitchDetector } from './pitch-detector.js';
+import {
+  ROUTE_LEVELS, buildRouteNotes, routeExerciseById, loadRouteProgress, saveRouteResult,
+  isLevelUnlocked, starsForAccuracy, suggestedFinger
+} from './fretboard-route.js';
 
 // Filtros del diccionario → categorías reales de CHORDS_DB
 const DICT_FILTER_GROUPS = {
@@ -60,7 +65,7 @@ export class FretboardStudio {
     this.onOpenChordModal = callbacks.onOpenChordModal || null;
     this.onRequestMicSetup = callbacks.onRequestMicSetup || null;
 
-    this.mode = 'explore'; // 'explore' | 'scales' | 'caged' | 'mirror' | 'game'
+    this.mode = 'route'; // 'route' | 'explore' | 'scales' | 'caged' | 'mirror' | 'game'
     this.labelStyle = 'dual'; // 'dual' | 'american' | 'latin'
     this.onlyNaturals = false;
 
@@ -87,6 +92,15 @@ export class FretboardStudio {
     this.gameTimer = null;
     this.lastGameMicHit = 0;
 
+    // Ruta del Mástil (ejercicios cuerda a cuerda con compás)
+    this.routeProgress = loadRouteProgress();
+    this.routeExId = this._firstPendingRouteExercise();
+    this.routeBpm = null;           // null = tempo sugerido del ejercicio
+    this.routeGuide = true;         // la app toca la nota guía mientras practicas
+    this.routeOpenLevel = null;     // nivel desplegado en la lista
+    this.routeRun = null;           // ejecución en curso
+    this.routeLastResult = null;
+
     // Diccionario inferior
     this.dictFilter = 'top12'; // 'top12' | 'Mayor' | 'Menor' | 'Séptima' | 'Especial' | 'all'
   }
@@ -100,6 +114,7 @@ export class FretboardStudio {
     if (this.mode === 'game' && mode !== 'game') {
       this._stopGame(false);
     }
+    if (mode !== 'route') this.stopRoute();
     this.mode = mode;
     this.render();
   }
@@ -135,6 +150,12 @@ export class FretboardStudio {
   _isNoteVisible(s, f) {
     const midi = getFretMidi(s, f);
     const info = midiToNoteInfo(midi);
+
+    if (this.mode === 'route') {
+      const code = `${s}${f}`;
+      const show = this._routeData().notes.some(n => n.code === code);
+      return { show, info, routeCode: show ? code : null };
+    }
 
     if (this.mode === 'explore') {
       if (this.onlyNaturals && info.note.includes('#')) return { show: false, info };
@@ -211,6 +232,282 @@ export class FretboardStudio {
     }
 
     this._updateInspectorNote();
+  }
+
+  // ==================== RUTA DEL MÁSTIL ====================
+  _firstPendingRouteExercise() {
+    for (let li = 0; li < ROUTE_LEVELS.length; li++) {
+      if (!isLevelUnlocked(li, this.routeProgress)) break;
+      const ex = ROUTE_LEVELS[li].exercises.find(e => !(this.routeProgress[e.id]?.stars > 0));
+      if (ex) return ex.id;
+    }
+    return ROUTE_LEVELS[0].exercises[0].id;
+  }
+
+  _routeData() {
+    const found = routeExerciseById(this.routeExId) || { level: ROUTE_LEVELS[0], ex: ROUTE_LEVELS[0].exercises[0] };
+    if (!this._routeCache || this._routeCache.id !== found.ex.id) {
+      this._routeCache = { id: found.ex.id, ...found, ...buildRouteNotes(found.ex) };
+    }
+    return this._routeCache;
+  }
+
+  _routeBpm() {
+    return this.routeBpm || this._routeData().ex.bpm;
+  }
+
+  _renderRoutePanel() {
+    const { level, ex, notes } = this._routeData();
+    const prog = this.routeProgress;
+    const levelIdx = ROUTE_LEVELS.indexOf(level);
+    const openLevel = this.routeOpenLevel ?? level.id;
+    const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+    const bars = [];
+    notes.forEach((n, i) => { (bars[n.bar] ||= []).push({ n, i }); });
+    const run = this.routeRun;
+    const micOn = pitchDetector.isListening;
+    const res = this.routeLastResult && this.routeLastResult.exId === ex.id ? this.routeLastResult : null;
+    const doneCount = ROUTE_LEVELS.flatMap(l => l.exercises).filter(e => prog[e.id]?.stars > 0).length;
+    const totalCount = ROUTE_LEVELS.flatMap(l => l.exercises).length;
+
+    return `
+      <div class="route-wrap">
+        <aside class="route-levels">
+          <div class="route-progress-head">🪜 Tu avance: <strong>${doneCount}/${totalCount}</strong> ejercicios</div>
+          ${ROUTE_LEVELS.map((lvl, li) => {
+            const unlocked = isLevelUnlocked(li, prog);
+            const done = lvl.exercises.filter(e => prog[e.id]?.stars > 0).length;
+            const isOpen = openLevel === lvl.id;
+            return `
+              <div class="route-level ${unlocked ? '' : 'locked'} ${isOpen ? 'open' : ''}">
+                <button class="route-level-btn" data-rlevel="${lvl.id}" ${unlocked ? '' : 'disabled'}>
+                  <span>${lvl.icon} ${lvl.title}</span>
+                  <small>${unlocked ? `${done}/${lvl.exercises.length}` : '🔒'}</small>
+                </button>
+                ${isOpen && unlocked ? `
+                  <div class="route-ex-list">
+                    ${lvl.exercises.map(e => `
+                      <button class="route-ex-btn ${e.id === ex.id ? 'active' : ''}" data-rex="${e.id}">
+                        <span>${e.title}</span>
+                        <em class="route-stars ${prog[e.id]?.stars ? 'got' : ''}">${stars(prog[e.id]?.stars || 0)}</em>
+                      </button>`).join('')}
+                  </div>` : ''}
+                ${!unlocked ? `<p class="route-lock-hint">Completa ${Math.ceil(ROUTE_LEVELS[li - 1].exercises.length / 2)} ejercicios del nivel anterior para abrirlo.</p>` : ''}
+              </div>`;
+          }).join('')}
+        </aside>
+
+        <section class="route-player">
+          <div class="route-player-head">
+            <div>
+              <span class="badge-vivid badge-green">${level.icon} ${level.title}</span>
+              <h3 class="route-ex-title">${ex.title}</h3>
+            </div>
+            <div class="route-meter-pill" title="Compás">Compás <strong>${ex.meter}/4</strong></div>
+          </div>
+          <p class="route-goal">${levelIdx >= 0 ? level.goal : ''}</p>
+
+          <div class="route-score" id="route-score">
+            ${bars.map((bar, bi) => `
+              <div class="route-bar">
+                <span class="route-bar-num">${bi + 1}</span>
+                ${bar.map(({ n, i }) => n.rest ? `<span class="route-note rest" data-ni="${i}"><b>𝄽</b></span>` : `
+                  <span class="route-note" data-ni="${i}" style="flex:${n.beats}">
+                    <b>${n.code}</b>
+                    <small>${this._formatNote(midiToNoteInfo(n.midi).note)}</small>
+                    <i>${n.f === 0 ? 'aire' : `d${suggestedFinger(n.f)}`}</i>
+                    ${n.lyric ? `<u>${n.lyric}</u>` : ''}
+                  </span>`).join('')}
+              </div>`).join('')}
+          </div>
+
+          <div class="route-beats" id="route-beats">
+            ${Array.from({ length: ex.meter }, (_, b) => `<span class="route-beat ${b === 0 ? 'accent' : ''}">${b + 1}</span>`).join('')}
+            <span class="route-status" id="route-status">${run ? '' : 'Listo: primero escucha, luego toca con el metrónomo.'}</span>
+          </div>
+
+          <div class="route-controls">
+            <button class="duo-btn btn-blue btn-sm" id="route-listen" ${run ? 'disabled' : ''}>👂 Escuchar</button>
+            <button class="duo-btn btn-green btn-sm" id="route-play" ${run ? 'disabled' : ''}>🎸 Tocar conmigo</button>
+            <button class="duo-btn btn-outline btn-sm" id="route-stop" ${run ? '' : 'disabled'}>⏹ Parar</button>
+            <label class="route-tempo">♩ = <input type="range" id="route-bpm" min="40" max="160" step="2" value="${this._routeBpm()}" ${run ? 'disabled' : ''} /> <strong id="route-bpm-val">${this._routeBpm()}</strong></label>
+            <label class="duo-checkbox route-guide"><input type="checkbox" id="route-guide" ${this.routeGuide ? 'checked' : ''} /> <span>Guía sonora</span></label>
+          </div>
+
+          <div class="route-mic-row">
+            ${micOn
+              ? '<span class="badge-vivid badge-green">🎙️ Micrófono activo: cada nota que toques a tiempo se marca en verde.</span>'
+              : `<span class="badge-vivid badge-orange">Sin micrófono: modo guiado (sigue el cursor).</span> <button id="route-mic" class="duo-btn btn-blue btn-xs">🎙️ Activar micrófono para calificar</button>`}
+          </div>
+          ${ex.tip ? `<p class="route-tip">💡 ${ex.tip}</p>` : ''}
+          <div class="route-result" id="route-result">${res ? res.html : ''}</div>
+        </section>
+      </div>`;
+  }
+
+  _attachRouteListeners() {
+    if (this.mode !== 'route') return;
+    const q = sel => this.container.querySelector(sel);
+    this.container.querySelectorAll('[data-rlevel]').forEach(btn => btn.addEventListener('click', () => {
+      this.routeOpenLevel = this.routeOpenLevel === btn.dataset.rlevel ? '' : btn.dataset.rlevel;
+      this.render();
+    }));
+    this.container.querySelectorAll('[data-rex]').forEach(btn => btn.addEventListener('click', () => {
+      this.stopRoute();
+      this.routeExId = btn.dataset.rex;
+      this.routeBpm = null;
+      this.render();
+    }));
+    q('#route-listen')?.addEventListener('click', () => this.startRoute('listen'));
+    q('#route-play')?.addEventListener('click', () => this.startRoute('play'));
+    q('#route-stop')?.addEventListener('click', () => { this.stopRoute(); this.render(); });
+    q('#route-bpm')?.addEventListener('input', (e) => {
+      this.routeBpm = Number(e.target.value);
+      const v = q('#route-bpm-val');
+      if (v) v.textContent = String(this.routeBpm);
+    });
+    q('#route-guide')?.addEventListener('change', (e) => { this.routeGuide = e.target.checked; });
+    q('#route-mic')?.addEventListener('click', async () => {
+      if (this.onRequestMicSetup) this.onRequestMicSetup();
+      else { await pitchDetector.start(); this.render(); }
+    });
+  }
+
+  /** mode: 'listen' (la app toca todo) | 'play' (tú tocas con metrónomo; con micrófono se califica) */
+  startRoute(mode) {
+    this.stopRoute();
+    const ctx = audioEngine.init();
+    const { ex, notes, totalBeats } = this._routeData();
+    const bpm = this._routeBpm();
+    const spb = 60 / bpm;
+    const pickup = ex.pickup || 0;
+    const endBeat = pickup + Math.ceil((totalBeats - pickup) / ex.meter - 1e-9) * ex.meter;
+    const withMic = mode === 'play' && pitchDetector.isListening;
+    // Con micrófono la guía sonora confundiría la calificación (la app se escucharía a sí misma).
+    const guide = mode === 'listen' || (this.routeGuide && !withMic);
+    const t0 = ctx.currentTime + 0.2 + ex.meter * spb; // un compás de entrada
+
+    this.routeLastResult = null;
+    this.routeRun = {
+      mode, withMic, guide, spb, t0, endBeat, meter: ex.meter, pickup,
+      nextClick: -ex.meter, nextNote: 0, hits: new Set(), lastIdx: -1, lastBeat: null
+    };
+    this.render();
+
+    const run = this.routeRun;
+    if (withMic) {
+      pitchDetector.onPitch('fretboard-route', (pitch) => {
+        const cur = (ctx.currentTime - run.t0) / run.spb;
+        notes.forEach((n, i) => {
+          if (n.rest || run.hits.has(i)) return;
+          const inWindow = cur >= n.beat - 0.35 && cur < n.beat + Math.max(n.beats, 0.5) + 0.15;
+          const samePitch = pitch.midi === n.midi || (pitch.midi % 12 === n.midi % 12 && Math.abs(pitch.midi - n.midi) === 12);
+          if (inWindow && samePitch) {
+            run.hits.add(i);
+            this.container.querySelector(`.route-note[data-ni="${i}"]`)?.classList.add('hit');
+          }
+        });
+      });
+    }
+
+    const tick = () => {
+      if (this.routeRun !== run) return;
+      const now = ctx.currentTime;
+      const horizon = now + 0.15;
+      // Metrónomo (programado con anticipación para que sea exacto)
+      while (run.nextClick < run.endBeat && run.t0 + run.nextClick * spb < horizon) {
+        const rel = ((run.nextClick - pickup) % ex.meter + ex.meter) % ex.meter;
+        audioEngine.playClick(rel === 0, run.t0 + run.nextClick * spb);
+        run.nextClick++;
+      }
+      // Notas guía
+      while (run.nextNote < notes.length && run.t0 + notes[run.nextNote].beat * spb < horizon) {
+        const n = notes[run.nextNote];
+        if (guide && !n.rest) audioEngine.playMidi(n.midi, Math.min(n.beats * spb * 0.95, 1.6), mode === 'listen' ? 0.55 : 0.38, null, run.t0 + n.beat * spb);
+        run.nextNote++;
+      }
+      // Visual: tiempo del compás, nota actual y mástil
+      const cur = (now - run.t0) / spb;
+      const beatInBar = Math.floor(((Math.floor(cur) - pickup) % ex.meter + ex.meter) % ex.meter);
+      if (Math.floor(cur) !== run.lastBeat) {
+        run.lastBeat = Math.floor(cur);
+        this.container.querySelectorAll('.route-beat').forEach((el, b) => el.classList.toggle('on', b === beatInBar));
+        const st = this.container.querySelector('#route-status');
+        if (st) st.textContent = cur < 0 ? `Entrada: ${Math.ceil(-cur)}…` : (mode === 'listen' ? 'Escuchando…' : (withMic ? 'Tocando · calificando con micrófono' : 'Tocando · sigue el cursor'));
+      }
+      const idx = notes.findIndex(n => cur >= n.beat && cur < n.beat + n.beats);
+      if (idx !== run.lastIdx) {
+        if (run.lastIdx >= 0) {
+          const prevEl = this.container.querySelector(`.route-note[data-ni="${run.lastIdx}"]`);
+          prevEl?.classList.remove('now');
+          if (withMic && !notes[run.lastIdx].rest && !run.hits.has(run.lastIdx)) {
+            // Se da un margen corto después de la nota antes de marcarla como fallada.
+            const missIdx = run.lastIdx;
+            setTimeout(() => { if (!run.hits.has(missIdx)) this.container.querySelector(`.route-note[data-ni="${missIdx}"]`)?.classList.add('miss'); }, 150);
+          }
+        }
+        this.container.querySelectorAll('.fb-note-chip.route-now').forEach(el => el.classList.remove('route-now'));
+        if (idx >= 0) {
+          const el = this.container.querySelector(`.route-note[data-ni="${idx}"]`);
+          el?.classList.add('now');
+          el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+          const n = notes[idx];
+          if (!n.rest) this.container.querySelector(`.fb-note-chip[data-s="${n.s}"][data-f="${n.f}"]`)?.classList.add('route-now');
+        }
+        run.lastIdx = idx;
+      }
+      if (cur >= run.endBeat) {
+        this._finishRoute(run);
+        return;
+      }
+      run.raf = requestAnimationFrame(tick);
+    };
+    run.raf = requestAnimationFrame(tick);
+  }
+
+  stopRoute() {
+    const run = this.routeRun;
+    if (!run) return;
+    if (run.raf) cancelAnimationFrame(run.raf);
+    pitchDetector.offPitch('fretboard-route');
+    this.routeRun = null;
+  }
+
+  _finishRoute(run) {
+    const { ex, notes } = this._routeData();
+    this.stopRoute();
+    if (run.mode === 'listen') {
+      this.routeLastResult = { exId: ex.id, html: '👂 Ya la escuchaste. Ahora pulsa <strong>🎸 Tocar conmigo</strong> y sigue el cursor.' };
+      this.render();
+      return;
+    }
+    const playable = notes.filter(n => !n.rest).length;
+    const accuracy = run.withMic ? run.hits.size / playable : null;
+    const stars = starsForAccuracy(accuracy ?? 0, run.withMic);
+    const prevStars = this.routeProgress[ex.id]?.stars || 0;
+    if (stars > 0) this.routeProgress = saveRouteResult(ex.id, stars, accuracy ?? 0);
+    const xp = stars > 0 ? (run.withMic ? 5 + stars * 5 : 5) : 0;
+    if (xp && this.onAwardXP) this.onAwardXP(xp, `Ruta del Mástil: ${ex.title}`);
+    if (stars >= 2 || (stars > 0 && prevStars === 0)) audioEngine.playLessonFanfare();
+    else if (stars === 0) audioEngine.playError();
+
+    const pct = accuracy !== null ? Math.round(accuracy * 100) : null;
+    const msg = run.withMic
+      ? (stars > 0
+        ? `🎯 Precisión: <strong>${pct}%</strong> (${run.hits.size}/${playable} notas a tiempo) · ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}`
+        : `🎯 Precisión: <strong>${pct}%</strong>. Baja el tempo y vuelve a intentarlo: necesitas 50% para la primera estrella.`)
+      : `✅ Ejercicio completado en modo guiado (★). Activa el micrófono para ganar hasta ★★★.`;
+    const nextHint = stars > 0 ? this._nextRouteHint(ex.id) : '';
+    this.routeLastResult = { exId: ex.id, html: `${msg}${nextHint}` };
+    this.render();
+  }
+
+  _nextRouteHint(exId) {
+    const all = ROUTE_LEVELS.flatMap((l, li) => l.exercises.map(e => ({ e, li })));
+    const i = all.findIndex(x => x.e.id === exId);
+    const next = all[i + 1];
+    if (!next || !isLevelUnlocked(next.li, this.routeProgress)) return '';
+    return ` <button class="duo-btn btn-green btn-xs" data-rex="${next.e.id}">Siguiente: ${next.e.title} ▶</button>`;
   }
 
   // ==================== JUEGO CAZA-NOTAS 60s ====================
@@ -434,6 +731,7 @@ export class FretboardStudio {
           </div>
 
           <div class="fb-mode-pills">
+            <button class="duo-pill ${this.mode === 'route' ? 'active' : ''}" data-fbmode="route">🪜 Ruta del Mástil</button>
             <button class="duo-pill ${this.mode === 'explore' ? 'active' : ''}" data-fbmode="explore">🌈 Explorar Notas</button>
             <button class="duo-pill ${this.mode === 'scales' ? 'active' : ''}" data-fbmode="scales">🗺️ Escalas y Mapas</button>
             <button class="duo-pill ${this.mode === 'caged' ? 'active' : ''}" data-fbmode="caged">📐 Acordes CAGED</button>
@@ -443,6 +741,8 @@ export class FretboardStudio {
 
           <!-- Sub-barra contextual según el modo -->
           <div class="fb-subcontrols-bar">
+            ${this.mode === 'route' ? this._renderRoutePanel() : ''}
+
             ${this.mode === 'explore' ? `
               <label class="duo-checkbox">
                 <input type="checkbox" id="fb-only-naturals" ${this.onlyNaturals ? 'checked' : ''} />
@@ -545,6 +845,7 @@ export class FretboardStudio {
                     const wireThickness = 1 + (s - 1) * 0.45;
                     let badgeText = this._formatNote(state.info.note);
                     if (state.blind) badgeText = '?';
+                    if (state.routeCode) badgeText = `<b class="fb-route-code">${state.routeCode}</b>${this._formatNote(state.info.note)}`;
                     if (this.mode === 'caged' && state.show && state.finger) {
                       badgeText = `${state.info.note} (D${state.finger})`;
                     }
@@ -708,6 +1009,8 @@ export class FretboardStudio {
         this.render();
       }
     });
+
+    this._attachRouteListeners();
 
     this.container.querySelector('#fb-start-game')?.addEventListener('click', () => {
       this.startGame();

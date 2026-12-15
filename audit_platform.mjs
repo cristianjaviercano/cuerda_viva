@@ -1366,6 +1366,38 @@ async function runAudit() {
     assert(!/Metodos|\.pdf/i.test(fs.readFileSync(path.join(__dirname, 'vercel.json'), 'utf8')), 'El despliegue (vercel.json) no incluye la carpeta Metodos ni PDF');
   }
 
+  // ---- 25. Ruta del Mástil: ejercicios cuerda a cuerda con compás ----
+  {
+    const R = await import('./js/fretboard-route.js');
+    const all = R.ROUTE_LEVELS.flatMap(l => l.exercises);
+    assert(R.ROUTE_LEVELS.length >= 6 && all.length >= 30, `Ruta del Mástil: ${R.ROUTE_LEVELS.length} niveles y ${all.length} ejercicios`);
+    assert(new Set(all.map(e => e.id)).size === all.length, 'Cada ejercicio de la ruta tiene un id único');
+    const order = R.ROUTE_LEVELS.map(l => l.id).join('>');
+    assert(order === 'aire>dedos>brincos>puntos>canciones>libro', `La ruta sube de dificultad: ${order}`);
+    for (const ex of all) {
+      let built = null;
+      try { built = R.buildRouteNotes(ex); } catch (err) { built = null; }
+      const notes = built?.notes || [];
+      const okNotes = notes.length > 0 && notes.every(n => n.rest || (n.s >= 1 && n.s <= 6 && n.f >= 0 && n.f <= 15 && n.midi === getFretMidi(n.s, n.f) && n.beats > 0));
+      let okBars = true;
+      if (ex.bars) ex.bars.forEach((_, i) => { if (Math.abs(notes.filter(n => n.bar === i).reduce((a, n) => a + n.beats, 0) - ex.meter) > 1e-9) okBars = false; });
+      assert(built && okNotes && okBars && [3, 4].includes(ex.meter) && ex.bpm >= 40 && ex.bpm <= 160,
+        `Ejercicio "${ex.id}": notas válidas (cuerda 1-6, traste 0-15)${ex.bars ? ', cada compás suma ' + ex.meter + ' tiempos' : ', TAB ' + ex.tabId} y tempo 40-160`);
+    }
+    const firstLevel = R.ROUTE_LEVELS[0].exercises.flatMap(e => R.buildRouteNotes(e).notes);
+    assert(firstLevel.every(n => n.rest || n.f === 0), 'Nivel 1: solo cuerdas al aire');
+    const dedos = R.ROUTE_LEVELS[1].exercises.flatMap(e => R.buildRouteNotes(e).notes);
+    assert(dedos.every(n => n.f <= 4) && dedos.every(n => R.suggestedFinger(n.f) === n.f), 'Nivel 2: primera posición, un dedo por traste (dedo = traste)');
+    const puntos = R.ROUTE_LEVELS[3].exercises.flatMap(e => R.buildRouteNotes(e).notes);
+    assert(puntos.some(n => n.f === 12) && [5, 7, 9].every(f => puntos.some(n => n.f === f)), 'Nivel 4 recorre los puntos del mástil (5, 7, 9 y 12)');
+    const cumple = R.ROUTE_LEVELS[4].exercises[0];
+    assert(cumple.tabId === 'tab_cumpleanos_feliz', 'Nivel 5 empieza con Cumpleaños Feliz');
+    assert(R.ROUTE_LEVELS[5].exercises.every(e => TABS_DB.find(t => t.id === e.tabId)?.sourceMethod === 'keyner'), 'Nivel 6 usa solo melodías del libro (código numérico)');
+    assert(R.isLevelUnlocked(0, {}) && !R.isLevelUnlocked(1, {}) && R.isLevelUnlocked(1, { aire_agudas: { stars: 1 }, aire_bajos: { stars: 1 } }), 'Los niveles se abren al completar la mitad del anterior');
+    assert(R.starsForAccuracy(0.95, true) === 3 && R.starsForAccuracy(0.8, true) === 2 && R.starsForAccuracy(0.4, true) === 0 && R.starsForAccuracy(0, false) === 1, 'Estrellas: 3/2/1 según precisión con micrófono; 1 en modo guiado');
+    assert(/data-fbmode="route"/.test(fs.readFileSync(path.join(__dirname, 'js/fretboard.js'), 'utf8')), 'El Mástil tiene el modo "Ruta del Mástil"');
+  }
+
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);
   console.log('='.repeat(72));

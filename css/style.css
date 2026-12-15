@@ -4992,3 +4992,61 @@ button, select, input {
 .keyner-sign-imami { font-size: .85rem; letter-spacing: .04em; }
 .keyner-song-rhythm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
 .keyner-song-rhythm .keyner-sign { min-width: 28px; height: 28px; font-size: 1.05rem; }
+
+/* ==================== RUTA DEL MÁSTIL (cuerda a cuerda con compás) ==================== */
+.route-wrap { display: grid; grid-template-columns: minmax(230px, 300px) 1fr; gap: 16px; width: 100%; align-items: start; }
+.route-levels { display: flex; flex-direction: column; gap: 8px; max-height: 560px; overflow-y: auto; padding-right: 4px; }
+.route-progress-head { font-weight: 800; color: var(--ink-body); font-size: 0.9rem; }
+.route-level { border: 2px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-card); overflow: hidden; }
+.route-level.open { border-color: var(--duo-green); }
+.route-level.locked { opacity: 0.6; }
+.route-level-btn { width: 100%; display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 12px; background: none; border: 0; font: inherit; font-weight: 800; color: var(--ink-main); text-align: left; cursor: pointer; }
+.route-level-btn:disabled { cursor: not-allowed; }
+.route-level-btn small { color: var(--ink-muted); white-space: nowrap; }
+.route-ex-list { display: flex; flex-direction: column; padding: 0 8px 8px; gap: 4px; }
+.route-ex-btn { display: flex; justify-content: space-between; gap: 6px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 2px solid transparent; background: var(--bg-soft); font: inherit; font-weight: 700; font-size: 0.86rem; color: var(--ink-body); text-align: left; cursor: pointer; }
+.route-ex-btn.active { border-color: var(--duo-blue); background: #E0F2FE; color: var(--ink-main); }
+.route-stars { font-style: normal; color: var(--border-3d); letter-spacing: 1px; white-space: nowrap; }
+.route-stars.got { color: var(--duo-yellow-dark); }
+.route-lock-hint { margin: 0 12px 10px; font-size: 0.8rem; color: var(--ink-muted); }
+.route-player { border: 2px solid var(--border-light); border-radius: var(--radius-lg); padding: 14px; background: var(--bg-card); min-width: 0; }
+.route-player-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.route-ex-title { margin: 6px 0 0; font-size: 1.25rem; color: var(--ink-main); }
+.route-meter-pill { border: 2px solid var(--border-3d); border-radius: var(--radius-pill); padding: 4px 12px; font-weight: 800; color: var(--ink-body); white-space: nowrap; }
+.route-goal { color: var(--ink-body); margin: 8px 0 12px; font-size: 0.92rem; }
+.route-score { display: flex; gap: 0; overflow-x: auto; padding: 6px 2px 10px; scroll-snap-type: x proximity; }
+.route-bar { position: relative; display: flex; gap: 4px; padding: 16px 8px 4px; border-left: 3px solid var(--ink-muted); min-width: max-content; }
+.route-bar:last-child { border-right: 5px double var(--ink-muted); }
+.route-bar-num { position: absolute; top: 0; left: 4px; font-size: 0.7rem; color: var(--ink-muted); font-weight: 700; }
+.route-note { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 46px; padding: 6px 6px 4px; border-radius: 10px; border: 2px solid var(--border-light); background: var(--bg-soft); transition: transform .08s, background .12s; }
+.route-note b { font-family: var(--font-mono); font-size: 1.15rem; color: var(--ink-main); }
+.route-note small { font-weight: 800; color: var(--ink-body); font-size: 0.75rem; }
+.route-note i { font-style: normal; font-size: 0.68rem; color: var(--ink-muted); }
+.route-note u { text-decoration: none; font-size: 0.72rem; color: var(--duo-purple-dark); font-weight: 700; }
+.route-note.rest { background: transparent; border-style: dashed; }
+.route-note.now { border-color: var(--duo-blue); background: #E0F2FE; transform: translateY(-3px) scale(1.06); box-shadow: 0 4px 0 var(--duo-blue-dark); }
+.route-note.hit { border-color: var(--duo-green); background: #DCFCE7; }
+.route-note.miss { border-color: var(--duo-red); background: #FEE2E2; }
+.route-beats { display: flex; align-items: center; gap: 6px; margin: 6px 0 10px; flex-wrap: wrap; }
+.route-beat { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--border-3d); font-weight: 800; color: var(--ink-muted); }
+.route-beat.accent { border-color: var(--duo-orange); }
+.route-beat.on { background: var(--duo-blue); border-color: var(--duo-blue-dark); color: #fff; }
+.route-beat.accent.on { background: var(--duo-orange); border-color: var(--duo-orange-dark); }
+.route-status { margin-left: 6px; font-weight: 700; color: var(--ink-body); font-size: 0.88rem; }
+.route-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.route-tempo { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--ink-body); }
+.route-tempo input { width: 120px; }
+.route-mic-row { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.route-tip { margin: 10px 0 0; font-size: 0.9rem; color: var(--ink-body); background: #FFFBEB; border-left: 4px solid var(--duo-yellow); padding: 8px 10px; border-radius: 8px; }
+.route-result:not(:empty) { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #F0FDF4; border: 2px solid #BBF7D0; font-weight: 700; color: var(--ink-main); }
+.fb-route-code { display: block; font-family: var(--font-mono); font-size: 0.95em; line-height: 1; }
+.fb-note-chip.route-now { outline: 4px solid var(--duo-blue); outline-offset: 2px; transform: scale(1.18); z-index: 3; animation: route-pulse .5s ease-in-out infinite alternate; }
+@keyframes route-pulse { from { box-shadow: 0 0 0 0 rgba(28, 176, 246, .6); } to { box-shadow: 0 0 0 8px rgba(28, 176, 246, 0); } }
+@media (max-width: 900px) {
+  .route-wrap { grid-template-columns: 1fr; }
+  .route-levels { max-height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb-note-chip.route-now { animation: none; }
+  .route-note.now { transform: none; }
+}

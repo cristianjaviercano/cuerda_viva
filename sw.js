@@ -2,7 +2,7 @@
 // Estrategia: red primero (siempre la versión más reciente) y, si no hay señal, la copia guardada.
 // Las rutas /api/ (perfiles y composiciones) nunca se guardan en caché.
 // Al agregar un archivo a js/ hay que listarlo aquí (la auditoría lo verifica) y subir CACHE_VERSION.
-const CACHE_VERSION = 'cuerdaviva-v1';
+const CACHE_VERSION = 'cuerdaviva-v2';
 
 const APP_SHELL = [
   '/',
@@ -19,6 +19,7 @@ const APP_SHELL = [
   '/js/composer-studio.js',
   '/js/credits.js',
   '/js/curriculum-db.js',
+  '/js/fretboard-route.js',
   '/js/fretboard.js',
   '/js/glossary.js',
   '/js/guitar-3d.js',

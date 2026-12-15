@@ -1330,6 +1330,32 @@ async function runAudit() {
     }
   }
 
+  // ---- 23. App instalable (PWA): manifiesto, íconos y uso sin conexión ----
+  {
+    const read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+    const manifest = JSON.parse(read('manifest.webmanifest'));
+    assert(manifest.display === 'standalone' && manifest.start_url && manifest.scope === '/' && manifest.lang === 'es', 'Manifiesto: se abre como app (standalone) en español');
+    const pngSize = f => { const b = fs.readFileSync(path.join(__dirname, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+    for (const ic of manifest.icons) {
+      const f = ic.src.replace(/^\//, '');
+      const ok = fs.existsSync(path.join(__dirname, f)) && pngSize(f).join('x') === ic.sizes;
+      assert(ok, `Ícono ${ic.src} existe y mide ${ic.sizes}`);
+    }
+    assert(manifest.icons.some(i => i.purpose === 'maskable') && manifest.icons.some(i => i.sizes === '512x512'), 'Manifiesto con ícono 512 y versión "maskable" (Android)');
+    const idx = read('index.html');
+    assert(/rel="manifest" href="\/manifest\.webmanifest"/.test(idx) && /rel="apple-touch-icon"/.test(idx), 'index.html enlaza el manifiesto y el ícono para iPad/iPhone');
+    assert(/id="btn-install-app"/.test(idx), 'Botón "Instalar" en la barra superior');
+    const sw = read('sw.js');
+    const shell = [...sw.matchAll(/'(\/[^']*)'/g)].map(m => m[1]);
+    const jsFiles = fs.readdirSync(path.join(__dirname, 'js')).filter(n => n.endsWith('.js')).map(n => `/js/${n}`);
+    const missing = jsFiles.filter(f => !shell.includes(f));
+    assert(missing.length === 0, `El service worker guarda todos los módulos JS para usar la app sin conexión${missing.length ? ` (faltan: ${missing.join(', ')})` : ''}`);
+    const brokenShell = shell.filter(p => p !== '/' && !fs.existsSync(path.join(__dirname, p)));
+    assert(brokenShell.length === 0, `Todos los archivos precargados del service worker existen${brokenShell.length ? ` (rotos: ${brokenShell.join(', ')})` : ''}`);
+    assert(/startsWith\('\/api\/'\)/.test(sw), 'El service worker nunca guarda en caché las rutas /api/ (datos de perfiles)');
+    assert(/\{[^}]*sw\.js[^}]*manifest\.webmanifest/.test(read('vercel.json')), 'vercel.json incluye sw.js y el manifiesto en el despliegue');
+  }
+
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);
   console.log('='.repeat(72));

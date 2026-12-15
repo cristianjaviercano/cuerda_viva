@@ -49,6 +49,7 @@ import { renderCreditsHTML } from './credits.js';
 import { CircleOfFifthsView } from './circle-view.js';
 import { MASTER_SONGS, loadAllSongs, isChristmasSong, isChristmasSeason } from './songs-db.js';
 import { TABS_DB } from './tabs-db.js';
+import { registerServiceWorker, setupInstallButton } from './pwa.js';
 import {
   analyzeItems,
   buildItemBank,
@@ -266,6 +267,11 @@ class CuerdaVivaApp {
     this._refreshUserTopbarPill();
     this.renderLearnView();
     this.renderChallengeView();
+
+    // App instalable (PWA): botón "Instalar" y accesos directos del ícono (?nav=tabs, ?nav=songs…)
+    setupInstallButton(document.getElementById('btn-install-app'), (title, detail) => this._showXPToast(title, detail, true));
+    const navParam = new URLSearchParams(window.location.search).get('nav');
+    if (navParam && document.querySelector(`#main-nav [data-nav="${CSS.escape(navParam)}"]`)) this.switchView(navParam);
   }
 
   // ==================== GAMIFICACIÓN Y TOASTS ====================
@@ -3111,6 +3117,8 @@ class CuerdaVivaApp {
     });
   }
 }
+
+registerServiceWorker();
 
 window.addEventListener('DOMContentLoaded', () => {
   const app = new CuerdaVivaApp();

@@ -49,3 +49,7 @@ data/users_db.json
 data/compositions_db.json
 # Almacén local de perfiles y composiciones (modo sin Vercel Blob)
 data/store/
+
+# Libros y métodos de referencia (material con derechos de autor: solo en copia local, nunca en el repositorio ni en el despliegue)
+Metodos/
+*.pdf

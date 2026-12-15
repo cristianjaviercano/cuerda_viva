@@ -1356,6 +1356,16 @@ async function runAudit() {
     assert(/\{[^}]*sw\.js[^}]*manifest\.webmanifest/.test(read('vercel.json')), 'vercel.json incluye sw.js y el manifiesto en el despliegue');
   }
 
+  // ---- 24. Los libros de referencia (PDF con derechos) no se publican ----
+  {
+    const { execSync } = await import('child_process');
+    let tracked = [];
+    try { tracked = execSync('git ls-files', { cwd: __dirname, encoding: 'utf8' }).split('\n'); } catch (_) { /* sin git: se omite */ }
+    const pdfs = tracked.filter(f => /\.pdf$/i.test(f) || f.startsWith('Metodos/'));
+    assert(pdfs.length === 0, `El repositorio no contiene PDF de libros de referencia${pdfs.length ? ` (${pdfs.slice(0, 3).join(', ')})` : ''}`);
+    assert(!/Metodos|\.pdf/i.test(fs.readFileSync(path.join(__dirname, 'vercel.json'), 'utf8')), 'El despliegue (vercel.json) no incluye la carpeta Metodos ni PDF');
+  }
+
   console.log('\n' + '='.repeat(72));
   console.log(`🎉 AUDITORÍA CULMINADA CON ÉXITO: ${passedChecks}/${totalChecks} VERIFICACIONES PASADAS`);
   console.log('='.repeat(72));

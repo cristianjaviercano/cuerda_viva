@@ -3,7 +3,7 @@
 // Biblioteca Curada de Tablaturas Interactivas:
 // 1. Punteos y Bajeos de Vallenatos y Folclor Colombiano
 // 2. Intros, Melodías y Arpegios de Alabanzas y Adoración Católica
-// 3. Estudios Técnicos Progresivos de los 5 Libros en /Metodos
+// 3. Estudios Técnicos Progresivos de los 5 libros de método (ver Créditos)
 // ============================================================================
 
 // Estructura de cada evento (step) en una tablatura:
@@ -615,7 +615,7 @@ export const TABS_DB = [
   },
 
   // ==========================================================================
-  // CATEGORÍA 3: ESTUDIOS TÉCNICOS DE LOS MÉTODOS (/Metodos)
+  // CATEGORÍA 3: ESTUDIOS TÉCNICOS DE LOS MÉTODOS (ver Créditos)
   // ==========================================================================
   {
     id: 'tab_cuerdas_1_y_2_camavaro',
